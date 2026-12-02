@@ -71,6 +71,279 @@ export const POSTS: BlogPost[] = [
    * exam content — which keeps them accurate and safely indexable.
    * Add a new one each month; keep publishedAt current.
    * ---------------------------------------------------------------- */
+
+  /*
+   * January 2027 set (2 Dec 2026). Published a month early on purpose: the
+   * SERP for "ielts cue cards january 2027" on 2 Dec was four prep blogs
+   * (ieltsfever 1.2k words, englishwithroop 1.7k, ieltsmate, alfaielts), no
+   * official domain and no tables, and no page targeted "writing task 1
+   * january 2027" at all. First-mover pages win these monthly queries.
+   *
+   * Sources read 2 Dec: ieltsfever and englishwithroop Jan–Apr 2027 expected
+   * cue card lists (topics only), ieltspracticeonline's 10 Task 2 questions
+   * reported 1–27 Nov 2026 (titles and types only), howtodoielts' 27 Nov
+   * Task 1 report. All wording is ours. ieltsmate's "40–50% of cards carry
+   * over" figure is unsourced and deliberately not repeated.
+   *
+   * TODO mid-January 2027: replace forecast rows with cards candidates
+   * actually report from the new pool, and set updatedAt.
+   */
+  {
+    slug: "recent-ielts-speaking-questions-january-2027",
+    seoTitle: "IELTS Cue Cards January 2027: Speaking Questions & Answers",
+    title: "IELTS Speaking questions January 2027: cue cards, Part 1 & Part 3",
+    excerpt:
+      "IELTS cue cards for January 2027, the start of the Jan–Apr pool: which Sep–Dec cards carry over, forecast new cards, Part 1 and Part 3 with model answers.",
+    category: "Speaking",
+    date: "December 2026",
+    publishedAt: "2026-12-02",
+    readMins: 9,
+    keywords: [
+      "ielts cue cards january 2027",
+      "ielts speaking questions january 2027",
+      "ielts cue cards january to april 2027",
+      "ielts speaking topics january 2027",
+      "ielts speaking part 1 questions january 2027",
+      "new ielts cue cards 2027",
+      "ielts speaking forecast january 2027",
+      "ielts speaking questions 2027 with answers",
+      "ielts practice",
+    ],
+    sections: [
+      { paragraphs: ["IELTS Speaking cue cards are widely reported to change in January, so a test on or after 1 January 2027 is expected to draw on a new January–April 2027 pool. IELTS never confirms the date or the cards. In past cycles a share of the old cards has carried over into the new pool, so the safest preparation is the cards most likely to survive, plus the new cards that prep sites forecast.", "This page is a forecast, published before the pool opens. It marks which cards appear both in this cycle's September–December pool and in the published January–April 2027 forecasts, and which ones are new. Every card has a practice link. Part 1 frames, Part 3 questions and model answers follow the table. We will replace forecast cards with reported ones once candidates start describing the new pool in January."] },
+      { heading: "What changes in January, and what does not", bullets: ["Part 1 opener: unchanged. Work or study, home and hometown come first in almost every test, in every pool.", "Part 2 cue cards: the part that changes. Expect a mix of cards carried over from September–December and new ones.", "Part 3: follows whichever cue card you get, so it changes with Part 2.", "The first two weeks of January are the least documented of the whole cycle. Candidate reports arrive slowly, so prepare card types, not exact wording.", "Testing in December? Use the December list instead. The September–December pool stays in place until the new one starts."] },
+      { heading: "January 2027 cue cards: carried over and forecast", paragraphs: ["Status 'Carried over' means the card is in our September–December lists and also in published January–April 2027 forecasts. 'Forecast' means it appears in those forecasts only. All cards are in our own wording."], table: {
+        headers: ["Type", "Cue card (our wording)", "Status", "One story that covers it"],
+        practice: { next: "/practice/speaking/speaking_part2", label: "Record a cue card, scored free", column: 1 },
+        rows: [
+          ["Person", "Describe a person you met only once and would like to know better.", "Carried over", "A stranger on a train, a guest at a wedding"],
+          ["Person", "Describe a happy person you know.", "Carried over", "A friend or relative who lifts the mood"],
+          ["Person", "Describe a person who inspired you to try something new.", "Forecast", "A teacher, relative or creator who got you started"],
+          ["Person", "Describe a friend who is a good leader.", "Forecast", "A friend who organised a trip or a project"],
+          ["Person", "Describe a person who taught you a useful skill.", "Forecast", "A parent teaching you to drive or cook"],
+          ["Person", "Describe an older person you know well.", "Forecast", "A grandparent or an elderly neighbour"],
+          ["Person", "Describe a person who is famous in your local area.", "Forecast", "A shopkeeper, doctor or local sportsperson"],
+          ["Person", "Describe a person you know who talks a lot.", "Forecast", "A cousin, a colleague, a classmate"],
+          ["Place", "Describe a quiet place you like to go to.", "Carried over", "A library, a park, a rooftop"],
+          ["Place", "Describe a place in your city that has changed recently.", "Forecast", "A market, a lake front, a new metro station"],
+          ["Place", "Describe a noisy place you have been to.", "Forecast", "A wedding hall, a station, a stadium"],
+          ["Place", "Describe a time you went to a crowded place.", "Forecast", "A festival, a sale, a concert"],
+          ["Place", "Describe a café or restaurant you like to visit.", "Forecast", "Your usual tea stall or café"],
+          ["Object", "Describe something you saved money to buy.", "Forecast", "A phone, a bike, a laptop"],
+          ["Object", "Describe a gift you would like to buy for a friend.", "Forecast", "Something tied to a friend's hobby"],
+          ["Object", "Describe a piece of technology you find difficult to use.", "Forecast", "A smart TV, a banking app, a camera"],
+          ["Object", "Describe a photo you are proud of.", "Forecast", "A trip, a graduation, a family event"],
+          ["Media", "Describe a useful app on your phone.", "Carried over", "A map, banking or learning app"],
+          ["Experience", "Describe a time you helped someone.", "Carried over", "A neighbour, a stranger, a classmate"],
+          ["Experience", "Describe a time you were very busy.", "Carried over", "Exam season, a wedding, a launch at work"],
+          ["Experience", "Describe a time you lost something valuable.", "Forecast", "A wallet, a phone, a document"],
+          ["Experience", "Describe a conversation you found boring.", "Forecast", "A long family dinner, a sales call"],
+          ["Activity", "Describe something you do that wastes your time.", "Forecast", "Scrolling, long commutes, TV series"],
+          ["Activity", "Describe something you do that saves you time.", "Forecast", "Meal prep, online banking, a shortcut"],
+          ["Activity", "Describe a skill you learned as a child.", "Forecast", "Swimming, cycling, an instrument"],
+          ["Activity", "Describe a course that impressed you.", "Forecast", "A school subject, a workshop, an online course"],
+        ],
+      } },
+      { heading: "Five stories that cover most of this list", paragraphs: ["Twenty-six cards look like a lot. In practice five well-prepared stories, each told with a different focus, cover almost all of them."], table: {
+        headers: ["Prepare this story", "Cards it covers"],
+        rows: [
+          ["An older relative who taught you something", "Older person you know, a person who taught you a skill, a person who inspired you, a happy person"],
+          ["A trip to a busy event in your city", "A crowded place, a noisy place, a place that has changed, a time you were very busy"],
+          ["Something you saved up for", "Something you saved money to buy, a piece of technology, a photo you are proud of, a useful app"],
+          ["A day something went wrong", "A time you lost something valuable, a time you helped someone, a person you met only once"],
+          ["A skill you picked up", "A skill you learned as a child, a course that impressed you, something that saves you time"],
+        ],
+      } },
+      { heading: "Part 2 model answer: a place in your city that has changed", paragraphs: ["Card: Describe a place in your city that has changed recently. You should say where it is, what it was like before, how it has changed, and explain how you feel about the change.", "Model: \"The place I'd pick is the stretch of riverfront about ten minutes from my home. When I was at school it was honestly a bit of a no-go area: broken railings, piles of rubbish, and the only people there after dark were trucks dumping construction waste. Around three years ago the city started rebuilding it, and now it's almost unrecognisable. There's a wide walking path, proper lighting, a cycling lane and a row of small food stalls that open in the evening. What surprised me most is who uses it. On a Sunday morning you'll see retired men doing yoga, families with toddlers, and college students practising for dance competitions, all in the same space. I do have mixed feelings, though. The fishing families who used to live along the bank were moved further out, and I don't think that part was handled fairly. But overall, I'd say the city got something it badly needed: a free public place where people actually want to spend time.\"", "Why it works: a clear before-and-after, specific details (the yoga, the food stalls), and a balanced final opinion. That last part is what lifts an answer from Band 6 to 7, because it shows you can qualify a view instead of just describing."] },
+      { heading: "Part 1 topics to practise for January 2027", paragraphs: ["Part 1 frames are the least predictable part of a new pool, and no forecast is reliable this early. These frames recur across cycles and suit a January test. Practise answering each in about 20 seconds:"], bullets: ["Winter and cold weather: do you like the cold? What do people in your city do in winter?", "New Year: how do you usually celebrate it? Do you make New Year resolutions?", "Morning routine: are you a morning person? Has your routine changed in recent years?", "Saving money: do you find it easy to save? What do you save for?", "Photos: do you take many photos? Do you prefer photos on your phone or printed?", "Noise: is your neighbourhood noisy? Does noise bother you when you study?", "Apps: which app do you use most? Is there an app you have deleted recently?"] },
+      { heading: "Part 1 model answer", paragraphs: ["Q: Do you make New Year resolutions?", "Model: \"I used to, but I've mostly stopped. I'd write a long list on the first of January and forget it by the third week. Now I pick one small habit, like walking after dinner, and that has actually worked better.\"", "A direct answer, a reason, and a contrast between past and present. That contrast lets you show two tenses naturally in 20 seconds."] },
+      { heading: "Part 3 questions to expect with these cards", bullets: ["Leaders and teams: what makes a good leader? Are leaders born or made?", "Learning skills: should children learn practical skills at school or at home? Is it harder to learn a skill as an adult?", "Changing cities: is it always good when old areas of a city are modernised? Who should pay for public spaces?", "Saving and spending: do young people today save less than their parents did? Should schools teach money management?", "Technology: why do older people often find technology difficult? Is technology making life simpler or more complicated?", "Time: why do people feel busier than ever? Does technology save time or waste it?"] },
+      { heading: "Part 3 model answer", paragraphs: ["Q: Are leaders born or made?", "Model: \"I'd say mostly made, although personality gives some people a head start. Someone who is naturally confident may find it easier to speak up in a group, but confidence on its own doesn't make a good leader. Things like listening, making fair decisions and staying calm under pressure are learned, usually by getting them wrong a few times first. You can see it in workplaces: a lot of excellent managers were quiet people who were simply given responsibility early and grew into it.\"", "Structure: a clear position, a concession, the reasoning, and an example from society rather than from your own life. That is what Part 3 is testing."] },
+      { heading: "December or January test: which list to use", table: {
+        headers: ["Your test date", "Prepare", "Also practise"],
+        rows: [
+          ["Any date in December 2026", "The December and November lists (September–December pool)", "Two or three 'Carried over' cards from this page"],
+          ["1 to 15 January 2027", "Every 'Carried over' card here, then the five stories above", "Unfamiliar cards with a strict one-minute prep"],
+          ["16 January onwards", "This page, updated with reported cards in mid-January", "Part 3 questions for each card type"],
+        ],
+      } },
+      { heading: "A seven-day plan for an early-January test", table: {
+        headers: ["Day", "Focus", "Task"],
+        rows: [
+          ["1", "Stories", "Write one-line notes for the five stories above"],
+          ["2", "Carried-over cards", "Record all six 'Carried over' cards, one minute to prepare, two minutes to speak"],
+          ["3", "New cards", "Record four 'Forecast' cards you have never practised"],
+          ["4", "Part 1", "Answer every Part 1 frame above in about 20 seconds each"],
+          ["5", "Part 3", "Answer six Part 3 questions using position, concession, reason, example"],
+          ["6", "Full test", "One full mock: Part 1, an unseen cue card and Part 3, timed, no stopping"],
+          ["7", "Review", "Listen back, score yourself on the four criteria and fix the weakest one"],
+        ],
+      } },
+      { heading: "How we built this forecast", paragraphs: ["Nobody outside IELTS knows the January 2027 cue cards. We compared the January–April 2027 forecasts published by IELTS prep sites in late November 2026 with the September–December 2026 cards candidates reported during this cycle. Cards found in both sets are marked 'Carried over'. Cards found only in the forecasts are marked 'Forecast'. Some prep sites quote a percentage of cards that carry over into a new pool. We found no source for any such figure, so we do not give one. This is a forecast, not a leak: use it to prepare stories, not to memorise scripts."] },
+      { heading: "Recent questions for the other skills", paragraphs: ["The January 2027 lists, plus the current December pool:"], links: [
+        { label: "IELTS Writing Task 2 topics January 2027", href: "/blog/recent-ielts-writing-task-2-topics-january-2027" },
+        { label: "IELTS Writing Task 1 topics January 2027", href: "/blog/recent-ielts-writing-task-1-topics-january-2027" },
+        { label: "IELTS Speaking questions December 2026 (Sept–Dec pool)", href: "/blog/recent-ielts-speaking-questions-december-2026" },
+        { label: "IELTS Speaking questions November 2026", href: "/blog/recent-ielts-speaking-questions-november-2026" },
+        { label: "IELTS Speaking Parts 1, 2 and 3 explained, with sample answers", href: "/blog/ielts-speaking-parts-questions-answers" },
+        { label: "All recent IELTS questions, this month", href: "/ielts-recent-questions" },
+      ] },
+      BOOKING_AND_RETAKE_SECTION,
+      { heading: "Practise January's cue cards with instant band scores", paragraphs: ["A new pool rewards candidates who can handle an unfamiliar card calmly. On IELTSVega you can record Part 1, 2 and 3 answers with the built-in one-minute Part 2 prep timer and get an instant band on Fluency, Vocabulary, Grammar and Pronunciation. You see which of the four is holding you back before test day."] },
+    ],
+    faqs: [
+      { q: "What are the IELTS cue cards for January 2027?", a: "No one has the official list, because live IELTS questions are confidential. Forecasts for the January–April 2027 pool include a person who inspired you, a place in your city that has changed, something you saved money to buy and a time you lost something valuable. Cards such as a person you met only once and a quiet place you like are expected to carry over from September–December." },
+      { q: "When do new IELTS cue cards start in 2027?", a: "A new pool is widely reported to begin in early January 2027 and run until the end of April. IELTS does not confirm the date, and candidate reports of the new cards usually build up over the first two or three weeks of January." },
+      { q: "Will September–December 2026 cue cards come up in January 2027?", a: "Some are likely to. In past cycles a share of cards has carried over into the new pool. This page marks the cards that appear both in the September–December lists and in the January–April forecasts, so you can practise those first." },
+      { q: "Are these the real IELTS Speaking questions for January 2027?", a: "No. They are a forecast built from published prep-site forecasts and this cycle's candidate reports. Anyone selling the real January questions is guessing or breaking IELTS rules." },
+      { q: "Do IELTS Part 1 questions change in January?", a: "The opening questions about work or study, home and hometown do not. The short topic frames that follow them rotate, and they are the hardest part of a new pool to forecast, so practise answering unfamiliar Part 1 frames in about 20 seconds." },
+      { q: "How many cue cards should I prepare for January 2027?", a: "Prepare five strong stories rather than fifty scripts. An older relative, a busy event, something you saved for, a day something went wrong and a skill you picked up cover almost every card on this page." },
+    ],
+  },
+  {
+    slug: "recent-ielts-writing-task-2-topics-january-2027",
+    seoTitle: "IELTS Writing Task 2 Topics January 2027: Essay Questions",
+    title: "IELTS Writing Task 2 topics January 2027: recent essay questions",
+    excerpt:
+      "IELTS Writing Task 2 topics for January 2027, forecast from essay questions candidates reported in November 2026, with idea banks, plans and openings.",
+    category: "Writing",
+    date: "December 2026",
+    publishedAt: "2026-12-02",
+    readMins: 7,
+    keywords: [
+      "ielts writing task 2 topics january 2027",
+      "ielts essay topics january 2027",
+      "recent ielts essay questions 2027",
+      "ielts writing task 2 questions january 2027 with answers",
+      "ielts writing task 2 topics 2027",
+      "latest ielts writing task 2 topics",
+      "ielts writing task 2 ideas",
+      "ielts essay questions",
+      "ielts practice",
+    ],
+    sections: [
+      { paragraphs: ["IELTS Writing Task 2 topics for January 2027 are best predicted from the essays candidates reported in November 2026: whether family or school teaches values, who is responsible for the environment, how humans use animals, adapting to climate change, getting older people to exercise, parents' responsibility for children's crimes, inequality and happiness, instant gratification, art in schools, and the gap between generations. Task 2 has no fixed rotation the way Speaking does, so the same themes return in new wording.", "Below are the themes with a representative question for each in our own wording, an idea bank with two arguments on each side, and full plans for three of them. Every question has a practice link that opens a timed Task 2 essay scored on the four official criteria."] },
+      { heading: "Themes reported in November, to prepare for January", paragraphs: ["Reported by candidates between 1 and 27 November 2026 and collected by IELTS prep sites. The questions are rewritten in our words; the original wording is not public."], table: {
+        headers: ["Theme", "Representative question (our wording)", "Question type"],
+        practice: { next: "/practice/writing/writing_task2", label: "Write a Task 2 essay, scored free", column: 1 },
+        rows: [
+          ["Family and values", "Moral values are best taught by parents rather than by schools. To what extent do you agree?", "Opinion"],
+          ["Environment", "Environmental problems are too big for individuals to solve, so only governments and companies can make a difference. To what extent do you agree?", "Opinion"],
+          ["Animals", "Some people believe humans have the right to use animals for food, clothing and research. Others disagree. Discuss both views.", "Discussion"],
+          ["Climate change", "Rather than trying to stop climate change, countries should spend money on adapting to it. To what extent do you agree?", "Opinion"],
+          ["Older people and exercise", "Many older people do not get enough exercise. Why is this, and what can be done to encourage them?", "Problem / solution"],
+          ["Crime and parents", "Parents should be held legally responsible for crimes committed by their children. To what extent do you agree?", "Opinion"],
+          ["Inequality", "A society with a smaller gap between rich and poor is a happier society. To what extent do you agree?", "Opinion"],
+          ["Instant gratification", "People increasingly expect to get what they want immediately. Why is this happening, and is it a positive or negative development?", "Two-part"],
+          ["Art education", "Art and music are as important as maths and science and should be compulsory at school. Do you agree?", "Opinion"],
+          ["Generations", "Young and old people now spend little time together. What problems does this cause, and how can it be solved?", "Problem / solution"],
+        ],
+      } },
+      { heading: "Idea bank: two arguments on each side", paragraphs: ["Most candidates who run out of time ran out of ideas first. Learn two arguments on each side of each theme, and you never start an essay from a blank page."], table: {
+        headers: ["Theme", "Arguments for", "Arguments against"],
+        rows: [
+          ["Parents teach values", "Children copy behaviour at home long before school; parents know the child's character", "Not all parents model good values; schools can teach shared civic values to everyone"],
+          ["Only governments can fix the environment", "Laws and taxes change behaviour at scale; industry produces most emissions", "Consumer choices drive what companies make; individual habits add up across millions of people"],
+          ["Humans may use animals", "Medical research has saved millions of lives; meat and leather support livelihoods", "Alternatives now exist for many uses; animal suffering is avoidable in much modern farming"],
+          ["Adapt rather than prevent", "Some warming is already locked in; flood defences protect people now", "Adaptation without cutting emissions only delays costs; poorer countries cannot afford to adapt"],
+          ["Parents liable for children's crimes", "Creates pressure to supervise; victims get compensation", "Punishes parents for choices they did not make; teenagers act independently of their parents"],
+          ["Equality brings happiness", "Lower inequality links to trust and lower crime; less status anxiety", "Absolute living standards matter more; some inequality rewards effort and innovation"],
+          ["Instant gratification is negative", "Weakens patience and saving; encourages debt and impulse buying", "Convenience frees time; fast services help people with busy or difficult lives"],
+          ["Compulsory art and music", "Builds creativity employers value; supports mental health", "Timetables are limited; core subjects decide exam and job prospects"],
+        ],
+      } },
+      { heading: "Reported theme 1: instant gratification (two-part question)", paragraphs: ["\"People increasingly expect to get what they want immediately. Why is this happening, and is it a positive or negative development?\"", "Plan: Introduction, state that technology is the main cause and that the trend is mainly negative. Body 1, the causes: same-day delivery, streaming without waiting a week for the next episode, and social media that rewards a post within seconds. Body 2, why it is mostly negative: people save less and borrow more for things they want now, and patience is needed for anything worth doing, from learning a language to building a career. Give one sentence of concession: speed genuinely helps people with little free time. Conclusion: answer both questions again in one sentence each.", "Band 8 opening: \"Whether it is a parcel delivered in hours or a film that starts with one tap, modern life increasingly removes the need to wait. This shift is driven largely by technology, and in my view its costs outweigh its convenience.\""] },
+      { heading: "Reported theme 2: parents responsible for children's crimes (opinion)", paragraphs: ["\"Parents should be held legally responsible for crimes committed by their children. To what extent do you agree?\"", "Plan: Partly agree. Body 1, where it is fair: for young children and for clear neglect, such as leaving a weapon accessible, parents should share responsibility, and fines can fund compensation for victims. Body 2, where it fails: teenagers make independent decisions, and punishing a parent who did everything right is unjust and can push a struggling family further into poverty. Conclusion: responsibility should depend on the child's age and on evidence of neglect, not apply automatically.", "Watch the position: 'partly agree' is fine, but say exactly which part in the introduction and keep the same line in the conclusion."] },
+      { heading: "Reported theme 3: older people and exercise (problem / solution)", paragraphs: ["\"Many older people do not get enough exercise. Why is this, and what can be done to encourage them?\"", "Plan: Body 1, causes: health worries and fear of injury, a lack of safe and affordable places to exercise, and social isolation, since exercise is easier with company. Body 2, solutions matched to each cause: doctor-prescribed exercise programmes that remove the fear, free sessions in community centres and parks, and group walking clubs that double as a social life. Match every solution to a cause you named. That link is what examiners look for in Task Response."] },
+      { heading: "Turning a theme into a band 7+ essay", bullets: ["Name the question type before you plan. A two-part question needs both parts answered, and a discussion needs both views plus your own.", "State your position in the introduction and keep it identical in the conclusion.", "One main idea per body paragraph, explained and supported with one specific example.", "Five minutes planning, thirty writing, five checking. A clear plan saves more time than it costs.", "Aim for 260 to 290 words. Longer essays do not score higher, and they leave less time to check."] },
+      { heading: "How we built this list", paragraphs: ["IELTS does not publish its Writing questions. These themes come from essay questions candidates reported between 1 and 27 November 2026, collected by IELTS prep sites. We kept the topic and question type of each report and wrote every question ourselves. Task 2 themes reuse across test dates, so treat this as a guide to the kinds of question in circulation, not a promise of what you will get in January."] },
+      { heading: "Recent questions for the other skills", paragraphs: ["Task 2 themes repeat across months, so the December list is still worth working through."], links: [
+        { label: "IELTS Writing Task 1 topics January 2027", href: "/blog/recent-ielts-writing-task-1-topics-january-2027" },
+        { label: "IELTS cue cards January 2027: Speaking questions", href: "/blog/recent-ielts-speaking-questions-january-2027" },
+        { label: "IELTS Writing Task 2 topics December 2026", href: "/blog/recent-ielts-writing-task-2-topics-december-2026" },
+        { label: "IELTS Writing Task 2 topics November 2026", href: "/blog/recent-ielts-writing-task-2-topics-november-2026" },
+        { label: "IELTS linking words for Task 2 essays", href: "/blog/ielts-linking-words" },
+        { label: "All recent IELTS questions, this month", href: "/ielts-recent-questions" },
+      ] },
+      BOOKING_AND_RETAKE_SECTION,
+      { heading: "Write January's essays and get a band instantly", paragraphs: ["Idea banks help, but the band is decided by what you write in 40 minutes. On IELTSVega you can write a Task 2 essay on any of these themes and get an instant band on Task Response, Coherence and Cohesion, Lexical Resource and Grammar, with notes on exactly what is holding the score down."] },
+    ],
+    faqs: [
+      { q: "What are the IELTS Writing Task 2 topics for January 2027?", a: "IELTS does not publish its questions. Based on essays candidates reported in November 2026, expect themes such as family versus school for teaching values, responsibility for the environment, the use of animals, adapting to climate change, older people and exercise, parents and youth crime, inequality and happiness, instant gratification, art education and the generation gap." },
+      { q: "Do IELTS Writing Task 2 topics change in January?", a: "Not on a fixed schedule. Unlike Speaking cue cards, Task 2 has no reported rotation, so January essays use the same broad themes as late 2026 in new wording. Preparing ideas by theme works better than memorising monthly lists." },
+      { q: "Are these the real IELTS essay questions for January 2027?", a: "No. They are representative questions we wrote around themes candidates reported in November 2026. Anyone selling the real January questions is guessing or breaking IELTS rules." },
+      { q: "How many Task 2 essays should I write before a January test?", a: "One timed essay every two days, each on a different theme from the table, checked against the four criteria. Ten essays with feedback beat thirty without it." },
+      { q: "Which Task 2 question type is most common?", a: "Opinion questions ('to what extent do you agree') were the most reported type in November 2026, six of the ten themes on this page. Discussion, problem-solution and two-part questions made up the rest." },
+    ],
+  },
+  {
+    slug: "recent-ielts-writing-task-1-topics-january-2027",
+    seoTitle: "IELTS Writing Task 1 Topics January 2027 (Academic)",
+    title: "IELTS Writing Task 1 topics January 2027: charts, maps & processes",
+    excerpt:
+      "Academic Writing Task 1 visuals to prepare for January 2027: the latest reported charts, a type-by-type plan, overview sentences and free scored practice.",
+    category: "Writing",
+    date: "December 2026",
+    publishedAt: "2026-12-02",
+    readMins: 6,
+    keywords: [
+      "ielts writing task 1 topics january 2027",
+      "ielts writing task 1 january 2027",
+      "recent ielts writing task 1 topics 2027",
+      "ielts academic writing task 1 recent questions",
+      "ielts task 1 bar chart line graph pie chart 2027",
+      "ielts writing task 1 map and process",
+      "ielts writing task 1 overview",
+      "ielts practice",
+    ],
+    sections: [
+      { paragraphs: ["IELTS Academic Writing Task 1 has no January rotation. The visuals reported in late 2026, such as a café's daily sales in winter and summer, overseas visitors to three countries, recycling rates and a town centre redevelopment, are the best guide to what a January 2027 test brings. Every Task 1 is one of six types: line graph, bar chart, pie chart, table, map or process. Subjects change between test dates, but the language each type needs does not.", "Below are the visuals to prepare, in our own wording, with what to compare in each. Under the table is a plan that covers all six types in under two weeks, then a model overview for each type. Every practice link opens a Task 1 report of the same type, scored on the four official criteria."] },
+      { heading: "Task 1 visuals to prepare for January 2027", paragraphs: ["Reported by candidates and collected by IELTS prep sites. The newest report comes first; the rest were reported earlier in 2026 and remain in circulation, because Task 1 visuals are reused across test dates."], table: {
+        headers: ["Visual type", "Prompt (our wording)", "Reported", "What to compare"],
+        practice: { next: "/practice/writing/writing_task1_academic", label: "Write a Task 1 report, scored free", column: 1 },
+        rows: [
+          ["Bar chart", "A café's average daily sales of several items, compared in winter and summer", "Late November 2026", "Which items sell more in each season, and the biggest seasonal swing"],
+          ["Line graph", "Overseas visitors to three countries over thirty years", "November 2026", "Which country led, and when the order changed"],
+          ["Line graph", "The share of household waste recycled in one country over three decades", "2026", "The overall rise, the fastest period, any plateau"],
+          ["Maps", "A town centre now and after a planned redevelopment", "2026", "What is added, removed and converted"],
+          ["Table", "Waste produced per person in five countries", "2026", "Highest and lowest, then countries close together"],
+          ["Pie charts", "How a government divided its spending between sectors in two years", "2026", "The largest sector, the biggest increase and decrease"],
+          ["Process", "How instant noodles are produced in a factory", "2026", "Number of stages, start and end point, the passive voice"],
+          ["Table", "Workers and factories in the silk industry in England and Wales, 1851 to 1901", "2026", "Workforce falling while factories rose then fell"],
+          ["Maps", "A fishing village that became a tourist resort", "2026", "Land use before and after, new roads and buildings"],
+          ["Process", "The life cycle of the honeybee", "2026", "Each stage in order, how long the cycle takes"],
+        ],
+      } },
+      { heading: "A twelve-day plan that covers all six types", table: {
+        headers: ["Days", "Type", "Practise"],
+        rows: [
+          ["1–2", "Line graph", "Trend verbs (rose, fell, levelled off) and the prepositions with numbers: by 10%, to 40%"],
+          ["3–4", "Bar chart", "Grouping bars into two or three comparisons instead of describing every bar"],
+          ["5–6", "Pie charts and tables", "Proportion language: a quarter, the majority, a small fraction"],
+          ["7–8", "Maps", "Change language: was converted into, was replaced by, was extended"],
+          ["9–10", "Process", "Sequencing and the passive voice: once the mixture has cooled, it is then"],
+          ["11–12", "Mixed", "Two full 20-minute reports on types you scored lowest on"],
+        ],
+      } },
+      { heading: "A model overview for each type", paragraphs: ["The overview decides Task Achievement. Without one, a report cannot score above Band 5 for that criterion, however accurate the details. Write it straight after the introduction, give the two biggest features, and use no numbers. The overviews below describe a typical version of each chart: the real figures are not public, so learn the pattern, not the content.", "Bar chart (café sales): \"Overall, hot drinks dominated sales in winter, while cold drinks and ice cream sold far better in summer, and only one item sold roughly equally in both seasons.\"", "Line graph (visitors): \"Overall, visitor numbers rose in all three countries, but the country that started lowest had overtaken the other two by the end of the period.\"", "Table (waste per person): \"Overall, the richest country produced by far the most waste per person, while the remaining four were grouped within a narrow range.\"", "Pie charts (spending): \"Overall, health and education took the largest shares in both years, and the most notable change was the shrinking share spent on defence.\"", "Maps (fishing village): \"Overall, the village was transformed from a working harbour into a holiday resort, with hotels and leisure facilities replacing most of the fishing industry.\"", "Process (honeybee): \"Overall, the honeybee passes through four distinct stages, from egg to adult, each in a fixed order.\""] },
+      { heading: "Task 1 in 20 minutes", bullets: ["Three minutes reading the visual: find the two biggest features before you write anything.", "One sentence of introduction that paraphrases the title. Never copy it.", "The overview, then two body paragraphs that group the data logically.", "Aim for 160–190 words. Task 2 is worth twice as much, so do not let Task 1 run long.", "Two minutes checking tenses: past for past data, future forms for projections and planned maps."] },
+      { heading: "How we built this list", paragraphs: ["IELTS does not publish its Writing questions, and specific Task 1 reports are much rarer than Task 2 reports. The café sales chart was reported in late November 2026. The visitors line graph was reported again in November. The others were reported earlier in 2026. Task 1 visuals are reused across test dates, which makes them a fair guide for January. Treat the list as a guide to the kinds of visual in circulation, not a promise of what you will get."] },
+      { heading: "Recent questions for the other skills", links: [
+        { label: "IELTS Writing Task 2 topics January 2027", href: "/blog/recent-ielts-writing-task-2-topics-january-2027" },
+        { label: "IELTS cue cards January 2027: Speaking questions", href: "/blog/recent-ielts-speaking-questions-january-2027" },
+        { label: "Recent IELTS Writing Task 1 topics: November & December 2026", href: "/blog/recent-ielts-writing-task-1-topics-november-december-2026" },
+        { label: "IELTS Writing Task 1 guide: how to reach Band 9", href: "/blog/ielts-writing-task-1-guide-band-9" },
+        { label: "All recent IELTS questions, this month", href: "/ielts-recent-questions" },
+      ] },
+      { heading: "Write a Task 1 report and get a band today", paragraphs: ["Knowing the overview pattern is the start. Producing 170 accurate words in 20 minutes is the test. On IELTSVega you can write an Academic Task 1 report on a chart, map or process and get an instant band on Task Achievement, Coherence and Cohesion, Lexical Resource and Grammar, with notes on what is holding the score down."] },
+    ],
+    faqs: [
+      { q: "What are the IELTS Writing Task 1 topics for January 2027?", a: "IELTS does not publish them. Recent reports include a bar chart of a café's daily sales in winter and summer, a line graph of visitors to three countries, recycling rates, a town centre redevelopment map, waste per person and an instant noodle production process. Prepare all six visual types rather than exact charts." },
+      { q: "Do Task 1 topics change in January?", a: "No. Unlike Speaking cue cards, Writing Task 1 has no reported January rotation. Visuals are reused across test dates, so charts reported in late 2026 are a fair guide to January 2027." },
+      { q: "Which Task 1 type should I practise most?", a: "Whichever you score lowest on. Most candidates find maps and processes hardest because they need different language from graphs, so practise at least one of each before your test." },
+      { q: "How many words should a Task 1 report be?", a: "At least 150 words. About 160 to 190 is the sensible target in 20 minutes, because Task 2 carries twice the marks." },
+    ],
+  },
   {
     slug: "recent-ielts-writing-task-1-topics-november-december-2026",
     seoTitle: "Recent IELTS Writing Task 1 Topics Nov–Dec 2026",
@@ -118,6 +391,7 @@ export const POSTS: BlogPost[] = [
       { heading: "Task 1 in 20 minutes", bullets: ["Three minutes reading the visual: find the two biggest features before you write anything.", "One sentence of introduction, paraphrasing the title. Do not copy it.", "The overview, then two body paragraphs grouping the data logically, not one sentence per bar.", "Aim for 160–190 words. Going far past 200 costs time you need for Task 2, which is worth twice as much.", "Two minutes checking tenses: past for past data, future forms for predictions and planned maps."] },
       { heading: "How we built this list", paragraphs: ["IELTS does not publish its Writing questions. We looked for candidate reports from October and November 2026 and found few that were specific, so this list also includes visuals candidates reported earlier in 2026. Task 1 visuals are reused across test dates, which makes earlier reports a fair guide. Treat the list as a guide to the kinds of visual in circulation, not a promise of what you will get."] },
       { heading: "Recent questions for the other skills", paragraphs: ["The same cycle's lists:"], links: [
+        { label: "IELTS Writing Task 1 topics January 2027", href: "/blog/recent-ielts-writing-task-1-topics-january-2027" },
         { label: "IELTS Writing Task 2 topics December 2026", href: "/blog/recent-ielts-writing-task-2-topics-december-2026" },
         { label: "Recent IELTS General Training letter topics: November & December 2026", href: "/blog/recent-ielts-general-training-letter-topics-november-december-2026" },
         { label: "IELTS Speaking questions December 2026", href: "/blog/recent-ielts-speaking-questions-december-2026" },
@@ -379,7 +653,7 @@ export const POSTS: BlogPost[] = [
       { heading: "Part 1 model answer", paragraphs: ["Q: Did you have a favourite teacher at school?", "Model: \"Yes, my maths teacher in Class 10. She never just gave us the formula. She made us work out why it worked first, which was frustrating at the time, but it's the reason I still enjoy numbers.\"", "One answer, one reason, one detail. About 20 seconds is the right length for Part 1."] },
       { heading: "Part 3 questions to expect in December", paragraphs: ["Part 3 takes your cue card topic and asks about society, not you. Likely follow-ups for this cycle's cards:"], bullets: ["People and strangers: is it easier to make friends now than in the past? Should children be taught to talk to strangers?", "Older people: what can young people learn from older generations? Do older people get enough respect today?", "Happiness: does money make people happier? Why are some people naturally more positive?", "Organisation: is being organised a skill you can learn? Do schools teach time management well enough?", "Community: why do fewer people know their neighbours today? Should volunteering be compulsory for students?", "Shopping: why do people buy things they do not need? Has online shopping made this worse?"] },
       { heading: "Part 3 model answer", paragraphs: ["Q: What can young people learn from older generations?", "Model: \"I'd say patience more than anything. Older people grew up without instant everything, so they tend to plan further ahead and are less thrown by setbacks. My grandparents saved for years to buy their first scooter, and that attitude to money is something a lot of people my age could use. That said, it isn't one-way. Young people are often better at adapting to new technology, so the best families are the ones where the learning goes in both directions.\"", "Structure: answer, reason, example, counterpoint. That pattern lifts Fluency and Coherence without sounding rehearsed."] },
-      { heading: "Testing in early January 2027?", paragraphs: ["Cue cards are widely reported to refresh at the start of January, though IELTS never confirms the date. If your test is in the first weeks of January, prepare this pool anyway, because carried-over cards are common in a new cycle. Then spend a third of your practice on cards you have never seen, with a strict one-minute prep, so an unfamiliar card does not throw you. We will publish the January 2027 list once candidates start reporting the new pool."] },
+      { heading: "Testing in early January 2027?", paragraphs: ["Cue cards are widely reported to refresh at the start of January, though IELTS never confirms the date. If your test is in the first weeks of January, prepare this pool anyway, because carried-over cards are common in a new cycle. Then spend a third of your practice on cards you have never seen, with a strict one-minute prep, so an unfamiliar card does not throw you. Our January 2027 forecast marks which cards are expected to carry over."], links: [{ label: "IELTS cue cards January 2027: carried-over and forecast cards", href: "/blog/recent-ielts-speaking-questions-january-2027" }] },
       { heading: "A seven-day plan if your test is in December", table: {
         headers: ["Day", "Focus", "Task"],
         rows: [
@@ -456,7 +730,8 @@ export const POSTS: BlogPost[] = [
       { heading: "Reported theme 2: renting versus owning (advantages / disadvantages)", paragraphs: ["\"In some countries, owning a home is considered very important, while in others most people rent. What are the advantages and disadvantages of each?\"", "Plan: Body 1, owning: security, freedom to change the home, an asset to pass on; but a large debt and less freedom to move for work. Body 2, renting: flexibility, no maintenance costs, easier to move cities; but rising rents, no long-term asset and less control. Answer both halves of the question in roughly equal depth, or Task Response suffers."] },
       { heading: "Reported theme 3: extinction as a natural process (opinion)", paragraphs: ["\"Some people say the extinction of animal species is a natural process and that humans should not try to stop it. To what extent do you agree?\"", "Plan: Disagree. Body 1, today's extinctions are mostly caused by humans (habitat loss, hunting, pollution), so calling them natural is misleading. Body 2, species matter to people directly, through pollination, food chains and medicines, so protecting them protects us. Concede in one sentence that conservation money is limited and must be spent where it works."] },
       { heading: "Turning a theme into a band 7+ essay", bullets: ["Name the question type before you plan. A two-part question needs both parts answered, and an advantages question needs both sides.", "Give each theme two arguments and one concrete example, in your own notes, so you never start from nothing in the exam.", "State your position in the introduction and keep it the same to the end. A changing position costs Task Response marks.", "Spend five minutes planning. A clear plan saves more time than it costs."] },
-      { heading: "Earlier topics", paragraphs: ["Task 2 themes repeat across months, so the November list is still worth working through."], links: [
+      { heading: "Earlier topics", paragraphs: ["Task 2 themes repeat across months, so the November list is still worth working through. Testing in January? The January 2027 list is already up."], links: [
+        { label: "IELTS Writing Task 2 topics January 2027", href: "/blog/recent-ielts-writing-task-2-topics-january-2027" },
         { label: "Recent IELTS Writing Task 1 topics: November & December 2026", href: "/blog/recent-ielts-writing-task-1-topics-november-december-2026" },
         { label: "Recent IELTS General Training letter topics: November & December 2026", href: "/blog/recent-ielts-general-training-letter-topics-november-december-2026" },
         { label: "All recent IELTS questions, this month", href: "/ielts-recent-questions" },
