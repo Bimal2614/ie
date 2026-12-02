@@ -33,6 +33,19 @@ type WritingFeedback = {
   nextSteps?: string[];
 };
 
+/**
+ * Whose answer is on screen. The candidate reviewing their own attempt reads
+ * "Your answer"; staff and a class reviewing a student's read "Student's
+ * answer". Only the headings change — the AI feedback is addressed to the
+ * candidate in both cases, because that is who it was written for.
+ */
+export type Responder = "self" | "student";
+
+const ANSWER_HEADING: Record<Responder, { response: string; answer: string }> = {
+  self: { response: "Your response", answer: "Your answer" },
+  student: { response: "Student's response", answer: "Student's answer" },
+};
+
 export function AttemptAnswers({
   questionType,
   content,
@@ -44,6 +57,7 @@ export function AttemptAnswers({
   transcript,
   audioUrl,
   aiFeedback = null,
+  responder = "self",
 }: {
   questionType: QuestionTypeKey;
   content: unknown;
@@ -55,7 +69,9 @@ export function AttemptAnswers({
   transcript: string | null;
   audioUrl: string | null;
   aiFeedback?: unknown;
+  responder?: Responder;
 }) {
+  const heading = ANSWER_HEADING[responder];
   const meta = QUESTION_TYPES[questionType];
   const family = meta.family;
   const ans = (response ?? {}) as Record<string, unknown>;
@@ -69,7 +85,7 @@ export function AttemptAnswers({
     const fb = (aiFeedback ?? null) as WritingFeedback | null;
     return (
       <div className="space-y-4">
-        <Block title="Your response">
+        <Block title={heading.response}>
           {text ? (
             <>
               <p className="whitespace-pre-line text-sm leading-relaxed text-ink-soft">{text}</p>
@@ -98,7 +114,7 @@ export function AttemptAnswers({
     const current = ours && !isSpeakingFailure(fb) ? fb : null;
     const legacy = ours ? null : (fb as LegacySpeakingFeedback | null);
     return (
-      <Block title="Your response">
+      <Block title={heading.response}>
         {ans.recorded ? (
           <div className="space-y-2">
             <p className="inline-flex items-center gap-2 text-sm text-ink-muted">
@@ -189,7 +205,7 @@ export function AttemptAnswers({
   return (
     <div className="grid gap-3 sm:grid-cols-2">
       <Block
-        title={gapNumber ? `Your answer (Q${gapNumber})` : "Your answer"}
+        title={gapNumber ? `${heading.answer} (Q${gapNumber})` : heading.answer}
         tone={isCorrect === null ? "plain" : isCorrect ? "correct" : "incorrect"}
       >
         {yours ? (

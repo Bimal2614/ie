@@ -8,6 +8,8 @@ import { users, auditLog } from "@/db/schema";
 import { requireAdmin } from "@/lib/dal";
 import { destroyAllSessions } from "@/lib/session";
 import { isUuid } from "@/lib/uuid";
+import type { SectionKey } from "@/lib/ielts";
+import { mockSectionReviewFor, type MockSectionReview } from "@/lib/mock-review";
 import { DEFAULT_OFFERED_PLAN, isOfferedPlan, OFFERED_PLANS, priceFor, type PlanKey } from "@/lib/plans";
 import {
   grantPlan,
@@ -343,4 +345,23 @@ export async function removeStudentFromPartner(userId: string): Promise<AdminOpR
   revalidatePath(`/admin/partners/${target.partnerId}`);
   revalidateStudentScreens();
   return { ok: true };
+}
+
+/**
+ * One module of a candidate's mock sitting, for the console's mock review —
+ * the same drill-down the candidate has on their own report, opened a module at
+ * a time so the report itself stays light.
+ *
+ * Read-only. An admin may read any candidate, so the check is `requireAdmin()`;
+ * the loader scopes the sitting to `studentId`, so a session id that belongs to
+ * somebody else returns null rather than their answers.
+ */
+export async function adminMockSectionReview(
+  studentId: string,
+  sessionId: string,
+  section: SectionKey,
+): Promise<MockSectionReview | null> {
+  await requireAdmin();
+  if (!isUuid(studentId)) return null;
+  return mockSectionReviewFor(studentId, sessionId, section, "admin");
 }

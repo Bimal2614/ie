@@ -1,12 +1,11 @@
 "use server";
 
-import { and, asc, desc, eq, gt, inArray, sql } from "drizzle-orm";
+import { and, desc, eq, gt, inArray, sql } from "drizzle-orm";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { db } from "@/db";
 import {
   mockTests,
-  mockTestSections,
   mockTestSessions,
   mockTestAnswers,
   mockTestResults,
@@ -20,7 +19,7 @@ import {
   type QuestionTypeKey,
   type SectionKey,
 } from "@/lib/ielts";
-import { answerKey, shiftLayoutGaps, type SetLayout } from "@/lib/question-content";
+import { answerKey } from "@/lib/question-content";
 import { gradeMarks } from "@/lib/grading";
 import {
   listMockTests,
@@ -47,7 +46,25 @@ import { mockScoringArriving } from "@/lib/scoring/pending";
 import { guardGeneral } from "@/lib/security/rate-guard";
 import { checkAiScoring, checkMockAccess } from "@/lib/security/plan-guard";
 import { keyFromUrl } from "@/lib/speech/s3";
-import { mediaUrl } from "@/lib/media-urls";
+import {
+  mockResultFor,
+  mockSectionReviewFor,
+  type MockResultData,
+  type MockSectionReview,
+  type MockTally,
+} from "@/lib/mock-review";
+
+/*
+ * The report types live with their loaders in src/lib/mock-review.ts.
+ * Re-exported so every component that already imports them from here keeps one
+ * import.
+ */
+export type {
+  MockResultData,
+  MockReviewItem,
+  MockReviewPart,
+  MockSectionReview,
+} from "@/lib/mock-review";
 
 /**
  * Sitting a mock test.
@@ -729,8 +746,6 @@ export async function finishMock(
  * Grading
  * ------------------------------------------------------------------ */
 
-type Tally = { correct: number; total: number };
-
 /**
  * Mark a sitting and write its report.
  *
@@ -763,7 +778,7 @@ async function submitSitting(
 
   const parts = await openMockPaper(session.mockTestId);
 
-  const tally: Record<SectionKey, Tally> = {
+  const tally: Record<SectionKey, MockTally> = {
     listening: { correct: 0, total: 0 },
     reading: { correct: 0, total: 0 },
     writing: { correct: 0, total: 0 },
@@ -933,248 +948,24 @@ export async function mockScoringStatus(sessionId: string): Promise<{ pending: n
 
 /* ------------------------------------------------------------------ *
  * The report, and its per-module drill-down
+ *
+ * Loaded by src/lib/mock-review.ts, which takes a user id and so cannot live in
+ * a "use server" module. These are the candidate's own entry points to it.
  * ------------------------------------------------------------------ */
 
-export type MockReviewItem = {
-  key: string;
-  /** The number printed on the paper's answer sheet. */
-  number: number;
-  prompt: string | null;
-  content: unknown;
-  correctAnswer: unknown;
-  explanation: string | null;
-  response: unknown;
-  isCorrect: boolean | null;
-  marks: number;
-  earned: number;
-  band: string | null;
-  aiFeedback: unknown;
-  timeSpentSec: number | null;
-  /**
-   * The candidate's own recording, as an app-relative playback path — never the
-   * `s3://` location. Review of a speaking answer without the audio is a band
-   * with nothing behind it.
-   */
-  audioUrl: string | null;
-  /** What the scorer heard. Explains a band the candidate will not recognise. */
-  transcript: string | null;
-};
-
-export type MockReviewPart = {
-  sectionId: string;
-  partNumber: number;
-  title: string;
-  instructions: string | null;
-  questionType: QuestionTypeKey;
-  passageText: string | null;
-  audioUrl: string | null;
-  imageUrl: string | null;
-  layout: SetLayout | null;
-  startNumber: number;
-  items: MockReviewItem[];
-};
-
-export type MockSectionReview = {
-  section: SectionKey;
-  parts: MockReviewPart[];
-};
-
-/**
- * One module of a finished sitting, with the candidate's answers and verdicts.
- *
- * The answer key is read from the content, not frozen into the answer row: the
- * paper is a fixed definition, so the key that marked it is the key that is still
- * there. Owner-scoped; unanswered items are included so a review shows what was
- * left blank rather than quietly omitting it.
- */
+/** One module of the candidate's own finished sitting. */
 export async function getMockSectionReview(
   sessionId: string,
   section: SectionKey,
 ): Promise<MockSectionReview | null> {
   const user = await requireUser();
-
-  const [session] = await db
-    .select({ id: mockTestSessions.id, mockTestId: mockTestSessions.mockTestId })
-    .from(mockTestSessions)
-    .where(and(eq(mockTestSessions.id, sessionId), eq(mockTestSessions.userId, user.id)))
-    .limit(1);
-  if (!session) return null;
-
-  const parts = await openMockModule(session.mockTestId, section);
-  if (parts.length === 0) return null;
-
-  const answered = await db
-    .select()
-    .from(mockTestAnswers)
-    .where(and(eq(mockTestAnswers.sessionId, sessionId), eq(mockTestAnswers.section, section)))
-    .orderBy(asc(mockTestAnswers.sheetNumber));
-
-  const byItem = new Map(answered.map((a) => [answerKey(a.sectionId, a.sheetNumber), a]));
-
-  return {
-    section,
-    parts: parts.flatMap((part) =>
-      (part.questions?.groups ?? []).map((group) => ({
-        sectionId: part.sectionId,
-        partNumber: part.partNumber,
-        title: part.title,
-        instructions: group.instruction ?? part.instructions,
-        questionType: group.questionType as QuestionTypeKey,
-        passageText: part.passageText,
-        audioUrl: part.audioUrl,
-        imageUrl: part.imageUrl,
-        // Shifted, because `item.number` below is the SHEET number: a layout
-        // still saying `[[1]]` would bind its gap to the wrong item on any
-        // module whose parts were renumbered.
-        layout: shiftLayoutGaps(group.layout, part.numberOffset),
-        startNumber: group.from + part.numberOffset,
-        items: group.items.map((item) => {
-          const number = item.n + part.numberOffset;
-          const a = byItem.get(answerKey(part.sectionId, number));
-          const marks = item.marks ?? 1;
-          return {
-            key: answerKey(part.sectionId, number),
-            number,
-            prompt: item.prompt ?? null,
-            content:
-              item.options || item.cueCard
-                ? {
-                    ...(item.options ? { options: item.options, selectCount: item.selectCount } : {}),
-                    ...(item.cueCard ? { cueCard: item.cueCard } : {}),
-                  }
-                : null,
-            correctAnswer: item.answer ?? null,
-            explanation: item.explanation ?? null,
-            response: a?.response ?? null,
-            isCorrect: a?.isCorrect ?? null,
-            marks,
-            earned: a?.rawScore ?? 0,
-            band: a?.band ?? null,
-            aiFeedback: a?.aiFeedback ?? null,
-            timeSpentSec: a?.timeSpentSec ?? null,
-            // Keyed by the ANSWER row, not the item: the route re-checks that
-            // this recording belongs to the caller before presigning it.
-            audioUrl: a ? mediaUrl.recording(a.id, a.audioUrl) : null,
-            transcript: a?.transcript ?? null,
-          };
-        }),
-      })),
-    ),
-  };
+  return mockSectionReviewFor(user.id, sessionId, section, "owner");
 }
 
-export type MockResultData = {
-  sessionId: string;
-  mockTestId: string | null;
-  title: string | null;
-  module: "academic" | "general";
-  completedAt: Date | null;
-  overallBand: string | null;
-  bands: {
-    section: SectionKey;
-    band: string | null;
-    raw: number | null;
-    total: number | null;
-    /**
-     * Writing and Speaking only: how much of the module was actually answered.
-     *
-     * A band from these two is a mean over everything the paper asked, with an
-     * unanswered question counting as zero — so coverage is most of the
-     * explanation for a low one, and without it a candidate has no way to tell a
-     * weak performance from a half-finished module (or from a recorder of ours
-     * that failed). Null for Listening and Reading, which report marks instead.
-     */
-    answered: number | null;
-    asked: number | null;
-  }[];
-};
-
+/** The report for one of the candidate's own completed sittings. */
 export async function getMockResult(sessionId: string): Promise<MockResultData | null> {
   const user = await requireUser();
-
-  const [row] = await db
-    .select({
-      r: mockTestResults,
-      completedAt: mockTestSessions.completedAt,
-      title: mockTests.title,
-    })
-    .from(mockTestResults)
-    .innerJoin(mockTestSessions, eq(mockTestResults.sessionId, mockTestSessions.id))
-    .leftJoin(mockTests, eq(mockTestSessions.mockTestId, mockTests.id))
-    .where(and(eq(mockTestResults.sessionId, sessionId), eq(mockTestResults.userId, user.id)))
-    .limit(1);
-  if (!row) return null;
-
-  const breakdown = (row.r.sectionBreakdown ?? {}) as Record<string, Tally>;
-  const totalOf = (s: SectionKey) => breakdown[s]?.total ?? null;
-
-  // What the paper asked in each AI-scored module, and how much of it came back
-  // with a band. Two grouped counts, not a per-question load.
-  const [asked, answered] = await Promise.all([
-    db
-      .select({
-        section: mockTestSections.section,
-        n: sql<number>`coalesce(sum(${mockTestSections.totalQuestions}), 0)::int`,
-      })
-      .from(mockTestSections)
-      .innerJoin(mockTestSessions, eq(mockTestSessions.mockTestId, mockTestSections.mockTestId))
-      .where(
-        and(
-          eq(mockTestSessions.id, sessionId),
-          inArray(mockTestSections.section, ["writing", "speaking"]),
-        ),
-      )
-      .groupBy(mockTestSections.section),
-    db
-      .select({
-        section: mockTestAnswers.section,
-        n: sql<number>`count(*) filter (where ${mockTestAnswers.band} is not null)::int`,
-      })
-      .from(mockTestAnswers)
-      .where(
-        and(
-          eq(mockTestAnswers.sessionId, sessionId),
-          inArray(mockTestAnswers.section, ["writing", "speaking"]),
-        ),
-      )
-      .groupBy(mockTestAnswers.section),
-  ]);
-
-  const askedBy = new Map(asked.map((a) => [a.section, Number(a.n)]));
-  const answeredBy = new Map(answered.map((a) => [a.section, Number(a.n)]));
-  const coverage = (sec: "writing" | "speaking") => ({
-    answered: answeredBy.get(sec) ?? 0,
-    asked: askedBy.get(sec) ?? null,
-  });
-
-  return {
-    sessionId: row.r.sessionId,
-    mockTestId: row.r.mockTestId,
-    title: row.title,
-    module: row.r.module,
-    completedAt: row.completedAt,
-    overallBand: row.r.overallBand,
-    bands: [
-      {
-        section: "listening",
-        band: row.r.listeningBand,
-        raw: row.r.listeningRaw,
-        total: totalOf("listening"),
-        answered: null,
-        asked: null,
-      },
-      {
-        section: "reading",
-        band: row.r.readingBand,
-        raw: row.r.readingRaw,
-        total: totalOf("reading"),
-        answered: null,
-        asked: null,
-      },
-      { section: "writing", band: row.r.writingBand, raw: null, total: null, ...coverage("writing") },
-      { section: "speaking", band: row.r.speakingBand, raw: null, total: null, ...coverage("speaking") },
-    ],
-  };
+  return mockResultFor(user.id, sessionId);
 }
 
 export type MockResultSummary = {

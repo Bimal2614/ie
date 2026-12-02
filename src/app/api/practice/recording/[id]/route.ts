@@ -1,19 +1,21 @@
 import { NextResponse } from "next/server";
-import { and, eq } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { mockTestAnswers, mockTestSessions, userResponses } from "@/db/schema";
 import { getCurrentUser } from "@/lib/dal";
+import { recordViewerFor } from "@/lib/record-access";
 import { guardGeneral, RateLimitError } from "@/lib/security/rate-guard";
 import { keyFromUrl, presignGetUrl } from "@/lib/speech/s3";
 import { isUuid } from "@/lib/uuid";
 
 /**
- * Playback for a candidate's OWN speaking recording.
+ * Playback for a candidate's speaking recording — to the candidate, or to
+ * someone allowed to read their record.
  *
  * `<audio src="/api/practice/recording/[id]">` lands here, where `id` is the
  * answer row's id — a `user_responses` id for practice, or a `mock_test_answers`
- * id for a mock. We verify the session, verify the row BELONGS to that session's
- * user, then 302 to a short-lived presigned URL.
+ * id for a mock. We verify the session, verify the caller may read the record
+ * the row belongs to, then 302 to a short-lived presigned URL.
  *
  * WHY THE BUCKET LOCATION NEVER LEAVES THE SERVER. These objects are recordings
  * of people speaking. The stored value is `s3://bucket/key`, and the key is
@@ -23,31 +25,33 @@ import { isUuid } from "@/lib/uuid";
  * itself: the presigned URL is minted per request, expires, and is never stored
  * anywhere a copied link could outlive.
  *
- * OWNERSHIP IS THE WHOLE POINT. Unlike the media routes next to this one — which
- * serve published content every signed-in user may read — a recording is
- * private to one person. Every lookup below is filtered by the caller's own id,
- * so a valid uuid belonging to somebody else is a 404, not a 200.
+ * ACCESS IS THE WHOLE POINT. Unlike the media routes next to this one — which
+ * serve published content every signed-in user may read — a recording belongs
+ * to one person. It plays for that person, for our admins, and for the class
+ * that person belongs to (the partner panel reviews a student's answers the way
+ * the student does — Privacy Policy §9), and for nobody else:
+ * `recordViewerFor` decides, from the row's owner. Every refusal is the same 404
+ * as a missing row, so a valid uuid belonging to somebody else confirms nothing.
  */
 
-
-/** The stored `s3://` location, but only if this user owns the row. */
-async function ownedAudioUrl(id: string, userId: string): Promise<string | null> {
+/** The stored `s3://` location and whose recording it is, or null. */
+async function recordingRow(id: string): Promise<{ audioUrl: string; ownerId: string } | null> {
   const [practice] = await db
-    .select({ audioUrl: userResponses.audioUrl })
+    .select({ audioUrl: userResponses.audioUrl, ownerId: userResponses.userId })
     .from(userResponses)
-    .where(and(eq(userResponses.id, id), eq(userResponses.userId, userId)))
+    .where(eq(userResponses.id, id))
     .limit(1);
-  if (practice?.audioUrl) return practice.audioUrl;
+  if (practice?.audioUrl) return { audioUrl: practice.audioUrl, ownerId: practice.ownerId };
 
-  // Mock answers hang off a session rather than carrying a user id, so
-  // ownership comes through the join.
+  // Mock answers hang off a session rather than carrying a user id, so the
+  // owner comes through the join.
   const [mock] = await db
-    .select({ audioUrl: mockTestAnswers.audioUrl })
+    .select({ audioUrl: mockTestAnswers.audioUrl, ownerId: mockTestSessions.userId })
     .from(mockTestAnswers)
     .innerJoin(mockTestSessions, eq(mockTestSessions.id, mockTestAnswers.sessionId))
-    .where(and(eq(mockTestAnswers.id, id), eq(mockTestSessions.userId, userId)))
+    .where(eq(mockTestAnswers.id, id))
     .limit(1);
-  return mock?.audioUrl ?? null;
+  return mock?.audioUrl ? { audioUrl: mock.audioUrl, ownerId: mock.ownerId } : null;
 }
 
 export async function GET(_req: Request, { params }: { params: Promise<{ id: string }> }) {
@@ -66,12 +70,14 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   const { id } = await params;
   if (!isUuid(id)) return new NextResponse("Not found", { status: 404 });
 
-  const audioUrl = await ownedAudioUrl(id, user.id);
+  const row = await recordingRow(id);
   // Deliberately indistinguishable from "no such row": a different response for
   // "exists but isn't yours" would confirm which ids are real.
-  if (!audioUrl) return new NextResponse("Not found", { status: 404 });
+  if (!row || !(await recordViewerFor(user, row.ownerId))) {
+    return new NextResponse("Not found", { status: 404 });
+  }
 
-  const key = keyFromUrl(audioUrl);
+  const key = keyFromUrl(row.audioUrl);
   if (!key) return new NextResponse("Media unavailable", { status: 404 });
 
   const target = await presignGetUrl(key, 3600);

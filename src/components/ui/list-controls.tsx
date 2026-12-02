@@ -28,12 +28,16 @@ export function ListControls<S extends string, F extends string>({
   filters,
   sorts,
   placeholder = "Search",
+  searchable = true,
 }: {
   basePath: string;
   req: PageRequest<S, F>;
   filters: ReadonlyArray<{ key: F; label: string }>;
+  /** Empty for a list with one fixed order — the picker is then left out. */
   sorts: ReadonlyArray<{ key: S; label: string }>;
   placeholder?: string;
+  /** False for a list with nothing to search, such as one student's history. */
+  searchable?: boolean;
 }) {
   const router = useRouter();
   const [q, setQ] = useState(req.q);
@@ -44,28 +48,30 @@ export function ListControls<S extends string, F extends string>({
 
   return (
     <div className="flex flex-col gap-3 border-b border-line p-4 sm:flex-row sm:items-center">
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          router.push(pageHref(basePath, req, { q, page: 1 }));
-        }}
-        className="relative flex-1"
-      >
-        <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-ink-muted" />
-        <input
-          value={q}
-          onChange={(e) => setQ(e.target.value)}
-          placeholder={placeholder}
-          aria-label={placeholder}
-          className={cn(CONTROL, "w-full pl-9")}
-        />
-        {/* Submitted on Enter. No debounce and no keystroke queries: a search
-            that fires per character is a query per character, on a table this
-            screen is already counting. */}
-        <button type="submit" className="sr-only">
-          Search
-        </button>
-      </form>
+      {searchable && (
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            router.push(pageHref(basePath, req, { q, page: 1 }));
+          }}
+          className="relative flex-1"
+        >
+          <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-ink-muted" />
+          <input
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder={placeholder}
+            aria-label={placeholder}
+            className={cn(CONTROL, "w-full pl-9")}
+          />
+          {/* Submitted on Enter. No debounce and no keystroke queries: a search
+              that fires per character is a query per character, on a table this
+              screen is already counting. */}
+          <button type="submit" className="sr-only">
+            Search
+          </button>
+        </form>
+      )}
 
       <div className="flex flex-wrap items-center gap-1">
         {filters.map((f) => (
@@ -83,24 +89,26 @@ export function ListControls<S extends string, F extends string>({
           </Link>
         ))}
 
-        <select
-          value={`${req.sort}:${req.dir}`}
-          onChange={(e) => {
-            const [sort, dir] = e.target.value.split(":");
-            router.push(pageHref(basePath, req, { sort: sort as S, dir: dir as "asc" | "desc", page: 1 }));
-          }}
-          aria-label="Sort"
-          className={cn(CONTROL, "ml-1")}
-        >
-          {sorts.flatMap((s) => [
-            <option key={`${s.key}:desc`} value={`${s.key}:desc`}>
-              {s.label} ↓
-            </option>,
-            <option key={`${s.key}:asc`} value={`${s.key}:asc`}>
-              {s.label} ↑
-            </option>,
-          ])}
-        </select>
+        {sorts.length > 0 && (
+          <select
+            value={`${req.sort}:${req.dir}`}
+            onChange={(e) => {
+              const [sort, dir] = e.target.value.split(":");
+              router.push(pageHref(basePath, req, { sort: sort as S, dir: dir as "asc" | "desc", page: 1 }));
+            }}
+            aria-label="Sort"
+            className={cn(CONTROL, "ml-1")}
+          >
+            {sorts.flatMap((s) => [
+              <option key={`${s.key}:desc`} value={`${s.key}:desc`}>
+                {s.label} ↓
+              </option>,
+              <option key={`${s.key}:asc`} value={`${s.key}:asc`}>
+                {s.label} ↑
+              </option>,
+            ])}
+          </select>
+        )}
       </div>
     </div>
   );

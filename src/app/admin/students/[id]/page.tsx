@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
 
+import { AdminStudentHeader } from "@/components/admin/admin-student-header";
 import { StudentControls } from "@/components/admin/student-controls";
-import { BandCell, cardClass, StatTile } from "@/components/dashboard/ui";
+import { cardClass, StatTile } from "@/components/dashboard/ui";
+import { ProgressOverview } from "@/components/student-record/progress-overview";
+import { RecordStats } from "@/components/student-record/record-stats";
 import { adminStudentDetail } from "@/lib/admin";
 import { requireAdmin } from "@/lib/dal";
 import { formatDate, formatDateTime } from "@/lib/format-date";
-import { QUESTION_TYPES, SECTIONS } from "@/lib/ielts";
 import { formatPrice, PLANS } from "@/lib/plans";
 import { cn } from "@/lib/utils";
 import { isUuid } from "@/lib/uuid";
@@ -24,6 +25,10 @@ import { isUuid } from "@/lib/uuid";
  * What is here and NOT in the partner's version is everything a class has no
  * business seeing: the money ledger, the subscription history behind the plan
  * badge, and the controls that grant or withdraw access.
+ *
+ * This is the record's overview. Every practice attempt and every mock sitting
+ * are the two pages beside it (./practice, ./mocks), each opening to the full
+ * review of one answer — shared with the partner panel the same way.
  *
  * `requireAdmin()` in the layout is the gate; this page repeats it because a
  * page that depends on a parent layout for its access check is one refactor
@@ -68,7 +73,6 @@ export default async function AdminStudentPage({
   if (!detail) notFound();
 
   const { student, totals, progress, subscriptions, ledger, revenue, partnerOrders } = detail;
-  const { sections, attempts, mocks } = progress;
   const paid = student.plan !== "free";
   /* Straight from the ledger, never summed off the rows below — those are
      capped at fifty. Currencies are kept apart: an INR total added to a USD
@@ -80,49 +84,7 @@ export default async function AdminStudentPage({
 
   return (
     <div className="space-y-6">
-      <div>
-        <Link
-          href="/admin/students"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-soft transition-colors hover:text-ink"
-        >
-          <ArrowLeft className="size-4" /> Students
-        </Link>
-        <h1 className="display mt-2 flex flex-wrap items-center gap-2 text-2xl text-ink">
-          {student.name}
-          {student.deactivatedAt && (
-            <span className="rounded-full bg-danger-soft px-2.5 py-1 text-xs font-semibold text-danger">
-              Disabled
-            </span>
-          )}
-          {!student.emailVerified && (
-            <span className="rounded-full bg-warning-soft px-2.5 py-1 text-xs font-semibold text-ink">
-              Email unverified
-            </span>
-          )}
-        </h1>
-        <p className="mt-1 text-sm text-ink-muted">
-          {student.email}
-          {student.phone ? ` · ${student.phone}` : ""}
-          {student.country ? ` · ${student.country}` : ""}
-          {student.partnerName && (
-            <>
-              {" · "}
-              <Link
-                href={`/admin/partners/${student.partnerId}`}
-                className="font-medium text-brand hover:underline"
-              >
-                {student.partnerName}
-              </Link>
-            </>
-          )}
-        </p>
-        {student.deactivatedAt && (
-          <p className="mt-1 text-xs text-danger">
-            Disabled {date(student.deactivatedAt)}
-            {student.deactivationReason ? ` — ${student.deactivationReason}` : ""}
-          </p>
-        )}
-      </div>
+      <AdminStudentHeader student={student} tab="overview" />
 
       <section className={cn(cardClass, "grid gap-4 p-5 sm:grid-cols-2 lg:grid-cols-4")}>
         <Meta
@@ -152,25 +114,7 @@ export default async function AdminStudentPage({
         />
       </section>
 
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <StatTile
-          label="Practice"
-          value={totals.attempts}
-          sub={`${totals.answers} answers submitted`}
-          icon={null}
-        />
-        <StatTile
-          label="Average band"
-          value={totals.avgBand === null ? "—" : totals.avgBand.toFixed(1)}
-          sub="Across everything graded"
-          icon={null}
-        />
-        <StatTile
-          label="Mock tests"
-          value={totals.mocks}
-          sub={totals.bestMockBand === null ? "None sat" : `best ${totals.bestMockBand.toFixed(1)}`}
-          icon={null}
-        />
+      <RecordStats totals={totals}>
         <StatTile
           label="Collected"
           /* Straight through to the rows behind it, the same link the partner
@@ -186,7 +130,7 @@ export default async function AdminStudentPage({
           sub="All money received"
           icon={null}
         />
-      </div>
+      </RecordStats>
 
       <section className={cn(cardClass, "p-5")}>
         <h2 className="mb-3 font-semibold text-ink">Access</h2>
@@ -202,86 +146,11 @@ export default async function AdminStudentPage({
         </p>
       </section>
 
-      <section className={cn(cardClass, "p-5")}>
-        <h2 className="mb-3 font-semibold text-ink">Progress by section</h2>
-        {sections.length === 0 ? (
-          <p className="text-sm text-ink-muted">Nothing practised yet.</p>
-        ) : (
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {sections.map((s) => (
-              <div key={s.section} className="rounded-xl bg-paper-sunken p-4">
-                <p className="text-sm font-semibold text-ink">{SECTIONS[s.section].label}</p>
-                <p className="mt-2 text-2xl font-semibold tabular-nums text-ink">
-                  {s.avgBand === null
-                    ? s.graded === 0
-                      ? "—"
-                      : `${Math.round((s.correct / Math.max(s.graded, 1)) * 100)}%`
-                    : s.avgBand.toFixed(1)}
-                </p>
-                <p className="text-xs text-ink-muted">
-                  {s.avgBand === null ? "accuracy" : "average band"}
-                </p>
-                <p className="mt-2 text-xs text-ink-muted tabular-nums">
-                  {s.attempts} attempt{s.attempts === 1 ? "" : "s"} · {s.answers} answers
-                </p>
-              </div>
-            ))}
-          </div>
-        )}
-      </section>
-
-      <div className="grid gap-6 lg:grid-cols-2">
-        <section className={cn(cardClass, "p-5")}>
-          <h2 className="mb-3 font-semibold text-ink">Recent practice</h2>
-          {attempts.length === 0 ? (
-            <p className="text-sm text-ink-muted">Nothing yet.</p>
-          ) : (
-            <ul className="divide-y divide-line">
-              {attempts.map((a) => (
-                <li key={a.attemptId} className="flex items-center gap-3 py-2.5">
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm text-ink">
-                      {QUESTION_TYPES[a.questionType as keyof typeof QUESTION_TYPES]?.label ??
-                        a.questionType}
-                    </span>
-                    <span className="text-xs text-ink-muted">
-                      {SECTIONS[a.section as keyof typeof SECTIONS]?.label ?? a.section} ·{" "}
-                      {dateTime(a.at)}
-                    </span>
-                  </span>
-                  <span className="shrink-0 text-sm font-semibold tabular-nums text-ink">
-                    {a.avgBand !== null ? a.avgBand.toFixed(1) : `${a.correct}/${a.answers}`}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
-
-        <section className={cn(cardClass, "p-5")}>
-          <h2 className="mb-3 font-semibold text-ink">Mock tests</h2>
-          {mocks.length === 0 ? (
-            <p className="text-sm text-ink-muted">No full mock sittings yet.</p>
-          ) : (
-            <ul className="space-y-3">
-              {mocks.map((m) => (
-                <li key={m.id} className="rounded-xl bg-paper-sunken p-3">
-                  <p className="mb-2 text-xs text-ink-muted">
-                    {m.module === "academic" ? "Academic" : "General Training"} · {dateTime(m.at)}
-                  </p>
-                  <div className="grid grid-cols-5 gap-1.5 text-center">
-                    <BandCell label="L" value={m.listeningBand} />
-                    <BandCell label="R" value={m.readingBand} />
-                    <BandCell label="W" value={m.writingBand} />
-                    <BandCell label="S" value={m.speakingBand} />
-                    <BandCell label="Overall" value={m.overallBand} highlight />
-                  </div>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
-      </div>
+      <ProgressOverview
+        progress={progress}
+        targetBand={student.targetBand}
+        basePath={`/admin/students/${student.id}`}
+      />
 
       <section className={cn(cardClass, "p-5")}>
         <div className="mb-3 flex items-center justify-between">

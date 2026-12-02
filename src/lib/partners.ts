@@ -30,7 +30,12 @@ import { isReferralId } from "@/lib/partner-referral";
 import type { PartnerRate } from "@/lib/partner-pricing";
 import { revenueByPartner } from "@/lib/payments/transactions";
 import { effectivePlan, toPlanKey, type PlanKey } from "@/lib/plans";
-import { studentProgress, type StudentProgress } from "@/lib/student-progress";
+import {
+  studentProgress,
+  studentTotals,
+  type StudentProgress,
+  type StudentTotals,
+} from "@/lib/student-progress";
 import { hashPassword } from "@/lib/security/password";
 import { destroyAllSessions } from "@/lib/session";
 import { env } from "@/lib/env";
@@ -489,7 +494,7 @@ export async function partnerOverview(
 /* The practice record itself lives in src/lib/student-progress.ts, which the
    admin console reads too — re-exported here so a partner-panel caller still
    has one import. */
-export type { SectionProgress, StudentAttempt, StudentMock } from "@/lib/student-progress";
+export type { SectionProgress, StudentProgress, StudentTotals } from "@/lib/student-progress";
 
 export type StudentPaymentRow = {
   id: string;
@@ -503,8 +508,10 @@ export type StudentPaymentRow = {
   createdAt: Date;
 };
 
-export type PartnerStudentDetail = StudentProgress & {
+export type PartnerStudentDetail = {
   student: PartnerStudent;
+  totals: StudentTotals;
+  progress: StudentProgress;
   payments: StudentPaymentRow[];
 };
 
@@ -528,9 +535,10 @@ export async function partnerStudentDetail(
     .limit(1);
   if (!row) return null;
 
-  const [activity, progress, payments] = await Promise.all([
+  const [activity, totals, progress, payments] = await Promise.all([
     activityFor([row.id]),
-    studentProgress(studentId),
+    studentTotals(studentId),
+    studentProgress(studentId, now),
     db
       .select({
         id: partnerPayments.id,
@@ -578,9 +586,49 @@ export async function partnerStudentDetail(
       payment: activity.latestPayment.get(row.id) ?? null,
       receiptPaymentId: activity.latestPaidId.get(row.id) ?? null,
     },
-    ...progress,
+    totals,
+    progress,
     payments: payments.map((r) => ({ ...r, plan: toPlanKey(r.plan) })),
   };
+}
+
+/** Who a student's record pages are about — the header every one of them shows. */
+export type PartnerStudentSubject = {
+  id: string;
+  name: string;
+  email: string;
+  phone: string | null;
+  targetModule: "academic" | "general";
+  targetBand: string | null;
+};
+
+/**
+ * The student a record page is about, or null when they are not this partner's.
+ *
+ * THE NULL IS THE ACCESS CHECK, exactly as in `partnerStudentDetail`: the
+ * student's practice history, mock sittings and individual answers are all read
+ * by user id (src/lib/student-history.ts, src/lib/attempts.ts), so every page
+ * that shows them calls this first and answers 404 on null. One query that
+ * proves the scope and fetches the header at once, rather than `ownsStudent`
+ * followed by a second read of the same row.
+ */
+export async function partnerStudentSubject(
+  partnerId: string,
+  studentId: string,
+): Promise<PartnerStudentSubject | null> {
+  const [row] = await db
+    .select({
+      id: users.id,
+      name: users.name,
+      email: users.email,
+      phone: users.phone,
+      targetModule: users.targetModule,
+      targetBand: users.targetBand,
+    })
+    .from(users)
+    .where(and(eq(users.id, studentId), eq(users.partnerId, partnerId), eq(users.role, "user")))
+    .limit(1);
+  return row ?? null;
 }
 
 /* ------------------------------------------------------------------ *

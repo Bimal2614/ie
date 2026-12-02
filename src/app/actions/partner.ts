@@ -22,6 +22,9 @@ import {
 } from "@/lib/payments/partner-billing";
 import { RazorpayApiError, verifyOrderSignature } from "@/lib/payments/razorpay";
 import { isPartnerPlan, toBillingCurrency } from "@/lib/plans";
+import type { SectionKey } from "@/lib/ielts";
+import { mockSectionReviewFor, type MockSectionReview } from "@/lib/mock-review";
+import { isUuid } from "@/lib/uuid";
 import { rateLimit } from "@/lib/security/rate-limit";
 import { enrolStudentSchema } from "@/lib/validation";
 import { alert } from "@/lib/monitoring/alert";
@@ -280,4 +283,21 @@ export async function resetStudentPassword(input: unknown): Promise<ResetResult>
   await setPasswordFor(studentId, password);
   revalidatePath(`/partner/students/${studentId}`);
   return { ok: true };
+}
+
+/**
+ * One module of a student's mock sitting, for the panel's mock review.
+ *
+ * A READ, so it stays open while a class is suspended — see `assertActive`. The
+ * `ownsStudent` check is the gate: the student id is bound into this action by
+ * the page, but a server action can be posted any arguments at all.
+ */
+export async function partnerMockSectionReview(
+  studentId: string,
+  sessionId: string,
+  section: SectionKey,
+): Promise<MockSectionReview | null> {
+  const { partner } = await partnerContext();
+  if (!isUuid(studentId) || !(await ownsStudent(partner.id, studentId))) return null;
+  return mockSectionReviewFor(studentId, sessionId, section, "partner");
 }

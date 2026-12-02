@@ -211,6 +211,55 @@ export type AdminStudentProfile = {
   razorpayCustomerId: string | null;
 };
 
+/** Who a student's record pages are about — the header every one of them shows. */
+export type AdminStudentSubject = Pick<
+  AdminStudentProfile,
+  | "id"
+  | "name"
+  | "email"
+  | "emailVerified"
+  | "phone"
+  | "country"
+  | "targetModule"
+  | "targetBand"
+  | "deactivatedAt"
+  | "deactivationReason"
+  | "partnerId"
+  | "partnerName"
+>;
+
+/**
+ * The candidate a record sub-page is about (practice, mocks, one answer), or
+ * null when there is no such candidate.
+ *
+ * No access check, by this file's convention — the route has passed
+ * `requireAdmin()`. `role = 'user'` is kept for the reason `adminStudentDetail`
+ * gives: these are candidate screens, and an admin or partner login has no
+ * practice record to show.
+ */
+export async function adminStudentSubject(studentId: string): Promise<AdminStudentSubject | null> {
+  const [row] = await db
+    .select({
+      id: users.id,
+      name: users.name,
+      email: users.email,
+      emailVerified: users.emailVerified,
+      phone: users.phone,
+      country: users.country,
+      targetModule: users.targetModule,
+      targetBand: users.targetBand,
+      deactivatedAt: users.deactivatedAt,
+      deactivationReason: users.deactivationReason,
+      partnerId: users.partnerId,
+      partnerName: partners.name,
+    })
+    .from(users)
+    .leftJoin(partners, eq(partners.id, users.partnerId))
+    .where(and(eq(users.id, studentId), eq(users.role, "user")))
+    .limit(1);
+  return row ?? null;
+}
+
 export type AdminStudentDetail = {
   student: AdminStudentProfile;
   totals: StudentTotals;
@@ -270,7 +319,7 @@ export async function adminStudentDetail(
 
   const [totals, progress, subs, ledger, revenue, orders] = await Promise.all([
     studentTotals(studentId),
-    studentProgress(studentId),
+    studentProgress(studentId, now),
     subscriptionHistory(studentId),
     userLedger(studentId),
     revenueForUser(studentId),

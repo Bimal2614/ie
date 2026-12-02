@@ -14,7 +14,9 @@
  *   the sub-processor list ....... .env.example (the service blocks)
  *   prices, plan limits .......... lib/plans.ts (PLANS)
  *   cancel-at-cycle-end .......... lib/payments/billing.ts
- *   what a partner can see ....... app/partner/students/[id]/page.tsx
+ *   what a partner can see ....... app/partner/students/[id]/ (overview, practice,
+ *                                  mocks, attempts/[id], mocks/[id]) and
+ *                                  lib/record-viewer.ts (what is withheld)
  *   the fields we store .......... db/schema.ts (users, sessions, audit_log, …)
  *
  * The one thing NOT derivable from the code is the operator's registered
@@ -171,6 +173,14 @@ export type LegalDoc = {
 
 const UPDATED = "12 September 2026";
 const EFFECTIVE = "12 September 2026";
+
+/**
+ * The Privacy Policy moved on its own: §9 changed when partner institutions were
+ * given their students' answers and recordings, which the Terms and the Refund
+ * Policy say nothing about. Their dates stay where they were.
+ */
+const PRIVACY_UPDATED = "2 December 2026";
+const PRIVACY_EFFECTIVE = "2 December 2026";
 
 /** Stable anchor for a section — its explicit `id`, else a slug of its heading. */
 export function sectionId(s: LegalSection): string {
@@ -361,8 +371,8 @@ export const PRIVACY: LegalDoc = {
   key: "privacy",
   title: "Privacy Policy",
   lead: "Exactly what we collect, every company we send it to, how long we keep it, and how to get it back or have it erased.",
-  updated: UPDATED,
-  effective: EFFECTIVE,
+  updated: PRIVACY_UPDATED,
+  effective: PRIVACY_EFFECTIVE,
   intro: `This Privacy Policy explains how ${OPERATOR_INTRO} handles your personal data when you use ${OPERATOR.site}. ${OPERATOR.legalName ? `${OPERATOR.legalName} is` : "We are"} the data fiduciary under India's Digital Personal Data Protection Act, 2023 and the data controller under the UK and EU GDPR. It is written to be read rather than survived: if anything here is unclear, email ${CONTACT} and we will explain it.`,
   sections: [
     {
@@ -370,7 +380,7 @@ export const PRIVACY: LegalDoc = {
       id: "summary",
       bullets: [
         "We collect what an account needs, what practice produces, and what keeps the account secure. Nothing for advertising.",
-        "Your essays go to one AI provider and your Speaking recordings to another, to be scored. Nobody else receives them.",
+        "Your essays go to one AI provider and your Speaking recordings to another, to be scored. Nobody else receives them — except, if you study with a coaching centre or school that has a partner account, that institution (see section 9).",
         "We use Google Analytics and Microsoft Clarity, and Clarity records how a pointer moves through our pages. You can switch both off without losing anything.",
         "We never sell your data, never give it to advertisers, and never train our own models on your answers.",
         `One email — ${CONTACT} — gets you a copy of your data, a correction, or permanent deletion.`,
@@ -511,6 +521,7 @@ export const PRIVACY: LegalDoc = {
       },
       note: [
         "We may also disclose data where the law compels it, to establish or defend a legal claim, or to a successor in a merger or acquisition — in which case this policy continues to apply to it. We will tell you before any such transfer takes effect.",
+        "If you study with an institution that holds a partner account, it can see your practice record — section 9 says exactly what.",
       ],
     },
     {
@@ -613,11 +624,12 @@ export const PRIVACY: LegalDoc = {
       ],
     },
     {
-      heading: "9. If an institution created your account",
+      heading: "9. If you study with an institution",
       id: "partners",
       paragraphs: [
-        "Some candidates are enrolled by a coaching centre, school or agent holding a partner account that pays for their access. If yours was, that institution can see your name, email address, phone number, how many attempts you have made and your band scores, and it can create or suspend your access. It cannot listen to your Speaking recordings or read your individual answers.",
-        "We act on the institution's instructions for the enrolment itself, and the institution is responsible for having told you it was enrolling you. If you would rather it did not see your results, ask us to detach the account: it becomes an ordinary personal account and keeps your history.",
+        "Some candidates study through a coaching centre, school or agent holding a partner account with us — because it created their account, or because they joined through its sign-up link, its own branded site or an invitation from it. If you did, that institution can see your name, email address and phone number, and your whole practice record: every practice attempt and mock test, the answers you gave, your Writing responses, your Speaking recordings and their transcripts, and the band scores and feedback we gave you. It can also create or suspend your access.",
+        "It sees your answers and feedback as you see them. It does not see the technical record of how an answer was scored, or why a score failed.",
+        "We act on the institution's instructions for the enrolment itself, and the institution is responsible for having told you it was enrolling you. If you would rather it did not see your record, ask us to detach the account: it becomes an ordinary personal account and keeps your history.",
       ],
     },
     {

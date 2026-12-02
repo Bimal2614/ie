@@ -11,7 +11,7 @@ import {
   type MockReviewPart,
   type MockSectionReview,
 } from "@/app/actions/mock";
-import { AttemptAnswers } from "@/components/history/attempt-answers";
+import { AttemptAnswers, type Responder } from "@/components/history/attempt-answers";
 
 /**
  * The results drill-down: a module band that expands to its parts, each part to
@@ -24,6 +24,12 @@ import { AttemptAnswers } from "@/components/history/attempt-answers";
  * hides it. Data loads only when a module is opened, so the report itself stays
  * light. Layout-aware rendering (tables, gap summaries) is reused from the
  * history review path.
+ *
+ * WHO LOADS A MODULE IS THE CALLER'S CHOICE. The candidate's own report uses
+ * `getMockSectionReview`, which is scoped to the session's user. The admin
+ * console and the partner panel review a STUDENT's sitting, so they pass
+ * `loadReview` — a server action with the student and sitting bound in, which
+ * runs its own access check.
  */
 export function MockSectionReviewBlock({
   sessionId,
@@ -36,6 +42,8 @@ export function MockSectionReviewBlock({
   total,
   answered,
   asked,
+  loadReview,
+  responder = "self",
 }: {
   sessionId: string;
   section: SectionKey;
@@ -48,6 +56,9 @@ export function MockSectionReviewBlock({
   /** Writing and Speaking: how much of the module came back with a band. */
   answered?: number | null;
   asked?: number | null;
+  /** Loads this module's answers. Defaults to the candidate's own sitting. */
+  loadReview?: (section: SectionKey) => Promise<MockSectionReview | null>;
+  responder?: Responder;
 }) {
   const [open, setOpen] = useState(false);
   const [data, setData] = useState<MockSectionReview | null>(null);
@@ -58,7 +69,7 @@ export function MockSectionReviewBlock({
     setOpen(next);
     if (next && data === null && !loading) {
       setLoading(true);
-      getMockSectionReview(sessionId, section)
+      (loadReview ? loadReview(section) : getMockSectionReview(sessionId, section))
         .then(setData)
         .finally(() => setLoading(false));
     }
@@ -115,7 +126,11 @@ export function MockSectionReviewBlock({
             </p>
           )}
           {data?.parts.map((part) => (
-            <PartBlock key={`${part.sectionId}-${part.startNumber}`} part={part} />
+            <PartBlock
+              key={`${part.sectionId}-${part.startNumber}`}
+              part={part}
+              responder={responder}
+            />
           ))}
         </div>
       )}
@@ -124,7 +139,7 @@ export function MockSectionReviewBlock({
 }
 
 /** One task group inside a module — a passage, a recording, or a writing task. */
-function PartBlock({ part }: { part: MockReviewPart }) {
+function PartBlock({ part, responder }: { part: MockReviewPart; responder: Responder }) {
   const [open, setOpen] = useState(false);
   const meta = QUESTION_TYPES[part.questionType];
   const scored = part.items.filter((i) => i.isCorrect !== null);
@@ -171,6 +186,7 @@ function PartBlock({ part }: { part: MockReviewPart }) {
             item={item}
             questionType={part.questionType}
             layout={part.layout}
+            responder={responder}
           />
         ))}
     </div>
@@ -181,10 +197,12 @@ function QuestionRow({
   item,
   questionType,
   layout,
+  responder,
 }: {
   item: MockReviewItem;
   questionType: QuestionTypeKey;
   layout: SetLayout | null;
+  responder: Responder;
 }) {
   const [open, setOpen] = useState(false);
   const meta = QUESTION_TYPES[questionType];
@@ -259,6 +277,7 @@ function QuestionRow({
             transcript={item.transcript}
             audioUrl={item.audioUrl}
             aiFeedback={item.aiFeedback}
+            responder={responder}
           />
           {item.explanation && (
             <div className="rounded-lg bg-paper-elev p-3">
