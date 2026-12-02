@@ -4,6 +4,7 @@ import { useState, type ReactNode } from "react";
 import { Sidebar } from "./sidebar";
 import { Topbar } from "./topbar";
 import { PhonePrompt } from "@/components/auth/phone-prompt";
+import { CreditsExhaustedPopup } from "./credits-exhausted-popup";
 import { BrandDocument } from "@/components/ui/brand-mark";
 import type { PartnerBrand } from "@/lib/partner-brand";
 
@@ -70,6 +71,11 @@ export function AppShell({ user, plan, aiCredits, needsPhone, brand, logoutActio
       )}
 
       {needsPhone && <PhonePrompt />}
+
+      {/* Free account, no AI scores left. Not while the phone prompt is up (one
+          modal at a time), and not inside a partner's white label, where the
+          class sells the plans and an IELTSVega offer would undercut it. */}
+      <CreditsExhaustedPopup eligible={plan === "free" && aiCredits === 0 && !needsPhone && !brand} />
 
       <div className="app-main">
         <Topbar

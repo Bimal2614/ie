@@ -12,6 +12,7 @@ import { ResultsMarquee } from "@/components/marketing/results-marquee";
 import { Reveal, ScrollWords } from "@/components/marketing/motion";
 import { LandingFooter } from "@/components/marketing/landing-footer";
 import { BlogStrip } from "@/components/marketing/blog-strip";
+import { HomePurchasePopup } from "@/components/marketing/home-purchase-popup";
 import { SITE_URL } from "@/lib/site";
 import {
   WEBSITE_ID,
@@ -554,6 +555,9 @@ export default function Home() {
 
       {/* ══ DARK CLOSE — shared CTA + footer ══ */}
       <LandingFooter />
+
+      {/* Opens after a full screen of scroll or on desktop exit-intent, once a session. */}
+      <HomePurchasePopup />
     </div>
   );
 }
