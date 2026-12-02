@@ -1177,6 +1177,231 @@ export const TOPIC_POSTS_2026: BlogPost[] = [
       { q: "Can I retake just one section of IELTS in the USA?", a: "No. One Skill Retake is available in most IELTS countries but not in the United States. If you fall short in a single skill, a full re-sit at the current fee is the only route, which is a strong argument for not booking until your practice scores are consistently at target." },
     ],
   },
+  /**
+   * Exam-day guide (blog-writer, 2 Dec 2026). Blueprint:
+   * content-research/blueprints/2026-12-02-ielts-exam-day.md.
+   *
+   * Every rule here is taken from the official test-day pages read on 2 Dec
+   * 2026: ielts.org "on test day", IDP "test day", British Council "test day
+   * advice" and IDP India "on test day". Deliberately absent: a reporting time
+   * in minutes (no official page gives one; centres set their own) and any
+   * claim that the clock pauses for a toilet visit (not stated anywhere).
+   * Where IDP and British Council disagree (Speaking timing on computer),
+   * the text says so rather than picking one.
+   */
+  {
+    slug: "ielts-exam-day",
+    seoTitle: "IELTS Exam Day: What to Bring, Rules & What to Expect",
+    title: "IELTS exam day: what to bring, the rules and what happens",
+    excerpt:
+      "Bring only the passport you booked with and a clear water bottle. The IELTS exam day sequence, room rules, Speaking timing, and what to do if it goes wrong.",
+    category: "Test format",
+    date: "December 2026",
+    publishedAt: "2026-12-02",
+    readMins: 9,
+    keywords: [
+      "ielts exam day",
+      "ielts test day",
+      "what to bring to ielts exam",
+      "ielts exam day checklist",
+      "ielts test day rules",
+      "ielts exam day tips",
+      "can i wear a watch in ielts",
+      "ielts dress code",
+      "is ielts speaking on the same day",
+      "ielts reporting time",
+    ],
+    sections: [
+      {
+        paragraphs: [
+          "On IELTS exam day you need one thing: the same passport or national identity card you used to book. Everything else (phone, smartwatch, ordinary watch, bag, notes, food) goes into storage outside the test room. You can take in water, but only in a clear bottle with no label. The centre gives you the pens and paper.",
+          "Listening, Reading and Writing run back to back in one sitting of about 2 hours 40 minutes with no break. Speaking is a separate 11 to 14 minute interview, on the same day or on another day close to it. The rest of this page goes through the day in order: what to pack, what happens at check-in, the rules that get people disqualified, and what to do if something goes wrong.",
+        ],
+      },
+      {
+        heading: "What to bring to the IELTS exam",
+        paragraphs: [
+          "The list is short on purpose. Anything not in the 'allowed' column is either provided by the centre or stays in a locker.",
+        ],
+        table: {
+          caption: "What you can take into the IELTS test room",
+          headers: ["Item", "Allowed in the room?", "What to know"],
+          rows: [
+            ["Passport or national ID card", "Yes, and required", "Must be the exact document you booked with. It is checked at entry and again in the Speaking room. Wrong or missing ID means no test. In India a passport is required"],
+            ["Water", "Yes", "Clear, transparent bottle with the label removed"],
+            ["Pens, pencils, paper", "Provided", "On the computer test the centre gives you pens and paper for notes. Do not bring your own stationery"],
+            ["Mobile phone, smartwatch, earbuds", "No", "Switched off and left with your belongings. Keeping a device on you leads to disqualification"],
+            ["Ordinary wristwatch", "No", "Every test room has a wall clock, and the computer test shows an on-screen timer"],
+            ["Food", "No", "Eat before you arrive. No food in the test room"],
+            ["Bag, notes, books, dictionary", "No", "Stored outside the room, and staff look after them"],
+          ],
+        },
+        links: [
+          { label: "What ID you need when booking IELTS", href: "/blog/how-to-book-ielts-test" },
+        ],
+      },
+      {
+        heading: "IELTS exam day checklist: the night before and the morning",
+        bullets: [
+          "Re-read your confirmation email. It gives the venue address, the arrival time and, at many centres, a separate Speaking slot. Centres set their own arrival time, so do not rely on a figure from a forum.",
+          "Put your passport or ID next to your keys the night before. Check the name and number match your booking.",
+          "Plan the route and leave a margin. If you arrive late you may not be allowed to sit the test.",
+          "Sleep instead of revising. A tired brain loses more marks in a 2 hour 40 minute sitting than one evening of study can win back.",
+          "Eat a proper meal before you travel, and go to the toilet before you enter the room.",
+          "Wear layers. There is no dress code, but you will sit for almost three hours in a room you cannot control the temperature of.",
+          "Leave anything valuable at home. It will spend the morning in a locker.",
+        ],
+        links: [
+          { label: "The last seven days before IELTS: a day-by-day plan", href: "/blog/ielts-last-minute-practice-plan" },
+        ],
+      },
+      {
+        heading: "What happens when you arrive: check-in",
+        paragraphs: [
+          "Check-in takes longer than people expect, which is why the official advice is to arrive early. Your ID is checked against your booking and your photo is taken. That photo goes on your Test Report Form. Some centres also scan a fingerprint.",
+          "You then lock away your belongings and an invigilator takes you to your seat. From that point you cannot talk to other candidates. On the computer test you get a login details sheet. You can write notes on it during the test.",
+        ],
+      },
+      {
+        heading: "The IELTS exam day timeline",
+        paragraphs: [
+          "The order never changes: Listening, then Reading, then Writing, in one sitting with no breaks between them. Speaking is scheduled on its own.",
+        ],
+        table: {
+          caption: "IELTS exam day, in order",
+          headers: ["Stage", "How long", "What happens"],
+          rows: [
+            ["Check-in", "Before your arrival time", "ID check, photo, sometimes a fingerprint, belongings into storage, seated by an invigilator"],
+            ["Listening", "About 30 minutes", "4 parts, 40 questions, each recording played once. On computer you type answers as you listen and get about 2 minutes at the end to check"],
+            ["Reading", "60 minutes", "3 passages, 40 questions, no extra time to transfer answers"],
+            ["Writing", "60 minutes", "Task 1 (suggested 20 minutes) and Task 2 (suggested 40 minutes). Task 2 carries twice the weight"],
+            ["Speaking", "11 to 14 minutes", "Face-to-face interview with an examiner, recorded. Same day, or on a different day up to a week either side"],
+          ],
+        },
+        links: [
+          { label: "IELTS Speaking: all three parts, with sample answers", href: "/blog/ielts-speaking-parts-questions-answers" },
+        ],
+      },
+      {
+        heading: "IELTS test day rules, and what gets you disqualified",
+        paragraphs: [
+          "The rules are strict, and the penalty for breaking them is serious. Your result is withheld, and any institution you named to receive it is told why.",
+        ],
+        bullets: [
+          "No phones, smartwatches or other electronic devices on you, even switched off. They stay with your belongings.",
+          "No dictionaries, spell-checkers, recorders or notes.",
+          "No talking to other candidates once you are seated, and no lending or borrowing anything.",
+          "No eating or smoking in the room.",
+          "Do not leave the room without an invigilator's permission. Raise your hand rather than calling out.",
+          "Do not copy, record or take away any test material: question papers, answer sheets or the notes you made.",
+          "Invigilators cannot help you with a question, so do not ask what a word means.",
+        ],
+      },
+      {
+        heading: "Watch, water, toilet and clothes: the questions everyone asks",
+        bullets: [
+          "Can you wear a watch? No, not even a plain analogue one. Use the wall clock, or the timer at the top of the screen on the computer test. It changes colour near the end of each section.",
+          "Can you take water? Yes, in a transparent bottle with no label.",
+          "Is there a break? No. Listening, Reading and Writing run straight through for about 2 hours 40 minutes.",
+          "Can you go to the toilet? Yes, by raising your hand and waiting for an invigilator. There is no scheduled break, and nobody wants to leave the room mid-Listening, so go before you enter.",
+          "Is there a dress code? No. Wear what is comfortable for three hours of sitting, ideally in layers.",
+        ],
+      },
+      {
+        heading: "Is the IELTS Speaking test on the same day?",
+        paragraphs: [
+          "Sometimes. Some centres run Speaking on the same day as the written sections, before or after them. Others schedule it on a different day, up to seven days before or after your test date. IDP says that on the computer-delivered test Speaking is on the same day. British Council says the up-to-a-week rule applies to both formats. Your confirmation email is the only reliable answer for your booking.",
+          "Bring the same ID to Speaking. It is checked before you go in and again during the interview. The interview is recorded, and it is always a person, not software.",
+        ],
+        links: [
+          { label: "What Band 6, 7 and 8 mean in IELTS Speaking", href: "/blog/ielts-speaking-band-descriptors" },
+        ],
+      },
+      {
+        heading: "Inside the room: small things that save marks",
+        bullets: [
+          "Check the sound before Listening starts. If you cannot hear the recording clearly, raise your hand immediately. Once the test is under way, it is too late to fix.",
+          "Read every instruction line, especially word limits like 'NO MORE THAN TWO WORDS'. They decide more lost marks than difficult vocabulary does.",
+          "Capital letters are fine in Listening and Reading. In Writing they are allowed too, but your punctuation must still show where sentences start and end.",
+          "Use the highlighter and notes tools on the computer test, and write on the paper you are given. Nobody marks your notes.",
+          "Watch the clock per section, not just overall. Reading has no transfer time, so an answer you have not typed by the hour is lost.",
+        ],
+        links: [
+          { label: "Computer-delivered IELTS: what the screen looks like in every section", href: "/blog/computer-delivered-ielts-guide" },
+        ],
+      },
+      {
+        heading: "If something goes wrong on exam day",
+        paragraphs: [
+          "Tell someone at the time, not afterwards. Almost every fix depends on it being reported on the day.",
+        ],
+        bullets: [
+          "Running late for reasons outside your control: contact the test centre straight away. Late arrivals may be refused entry, but the centre may offer the next available date.",
+          "Feeling ill during the test, or anything else affecting your work: raise your hand and tell the invigilator while you are still in the room.",
+          "Audio, computer or room problems: raise your hand at once so it is logged.",
+          "If you think the problem affected your result, fill in a Test Day Incident form as soon as possible after the test.",
+          "If the centre itself cancels or abandons the sitting, you have specific refund and retest rights.",
+        ],
+        links: [
+          { label: "IELTS test cancelled or disrupted: your refund and retest rights", href: "/blog/ielts-test-cancelled-refund-rights" },
+        ],
+      },
+      {
+        heading: "IELTS exam day nerves: what actually helps",
+        paragraphs: [
+          "Most exam-day panic comes from surprise, so remove the surprises. Candidates who have sat at least one full mock in exam order, Listening once, three skills back to back, no pausing, already know what minute 120 feels like. Everyone else finds out in the real test.",
+        ],
+        bullets: [
+          "Treat each section as a fresh start. A bad Listening part is four or five marks, not the test.",
+          "In Listening, if you miss an answer, let it go and move to the next question immediately. Chasing it costs you the next two.",
+          "In Reading, give up on any question you cannot locate in about 90 seconds and come back at the end.",
+          "If your heart rate climbs, stop for three slow breaths. It costs fifteen seconds and gives you back the next ten minutes.",
+          "Do not compare answers with other candidates during a Speaking wait or afterwards. It changes nothing and unsettles you before your interview.",
+        ],
+      },
+      {
+        heading: "Taking IELTS Online at home instead?",
+        paragraphs: [
+          "Exam day for IELTS Online is different in practice and the same in strictness. You download the test software in advance, check that your computer meets the system requirements, and log in early, because late candidates may not be allowed to start. A phone or tablet camera is used for a room scan before the test and then switched off and put away. The clock is on screen.",
+          "IELTS Online is Academic only and is not accepted for UK visas or by every university. Confirm that it is accepted before you book.",
+        ],
+        links: [
+          { label: "IELTS on computer, paper or online: which one to book", href: "/blog/ielts-online-vs-paper-based" },
+        ],
+      },
+      {
+        heading: "After the test",
+        paragraphs: [
+          "Stay in your seat until an invigilator says you can leave, then collect your belongings. Results for the computer-delivered test usually arrive within a few days. If one skill comes in below your target, a One Skill Retake within 60 days may be cheaper than sitting the whole test again.",
+        ],
+        links: [
+          { label: "When IELTS results arrive, how long they are valid, and remarks", href: "/blog/ielts-results-trf-validity-remark" },
+          { label: "IELTS One Skill Retake: rules, cost and when it is worth it", href: "/blog/ielts-one-skill-retake-guide" },
+        ],
+      },
+      {
+        heading: "Rehearse the day before you live it",
+        paragraphs: [
+          "The best exam-day preparation is a full dress rehearsal. On IELTSVega you can sit a complete timed mock test in the real order, on screen, with Listening played once. You get an instant band score for every skill, with Writing and Speaking marked criterion by criterion. That way the first time you sit for 2 hours 40 minutes without a break is not the day that counts.",
+        ],
+        links: [
+          { label: "Free IELTS mock tests online, timed like the real exam", href: "/blog/ielts-mock-test-online-free" },
+        ],
+      },
+    ],
+    faqs: [
+      { q: "What should I bring to the IELTS exam?", a: "Only the passport or national identity card you used to book the test, and water in a clear bottle with no label if you want it. The centre provides pens and paper. Phones, watches, bags, notes and food stay in storage outside the room." },
+      { q: "Can I wear a watch in the IELTS exam?", a: "No. Watches of any kind, including ordinary analogue ones and smartwatches, are not allowed in the test room. Every room has a wall clock, and the computer-delivered test shows a countdown timer on screen." },
+      { q: "Is there a dress code for IELTS?", a: "No. You can wear whatever you like. Choose something comfortable for nearly three hours of sitting, and wear layers because you cannot control the room temperature." },
+      { q: "Can I take water into the IELTS exam?", a: "Yes, but only in a transparent bottle with the label removed. Food is not allowed in the test room, so eat before you arrive." },
+      { q: "Is there a break during the IELTS exam?", a: "No. Listening, Reading and Writing run back to back for about 2 hours 40 minutes with no break. You can raise your hand to ask to use the toilet, but there is no scheduled break, so go beforehand." },
+      { q: "Is the IELTS Speaking test on the same day as the other sections?", a: "It depends on the centre. Speaking can be on the same day, before or after the written sections, or on a different day up to a week either side. Your booking confirmation states your Speaking time." },
+      { q: "What is the IELTS reporting time?", a: "Your test centre sets it, and it is in your confirmation email. No single official reporting time applies to every centre. Arrive early, because check-in includes an ID check and a photo, and late candidates may not be allowed to sit." },
+      { q: "What happens if I am late for the IELTS exam?", a: "You may not be allowed to take the test. If the delay is outside your control, contact the test centre immediately. It may offer you the next available test date." },
+      { q: "Can I write in capital letters in IELTS?", a: "Yes. Capitals are accepted in Listening and Reading. They are also allowed in Writing, but your punctuation must still make clear where each sentence begins and ends." },
+      { q: "What happens if I keep my phone with me during IELTS?", a: "Keeping a mobile phone or other electronic device on you leads to disqualification, even if it is switched off. Hand everything in at check-in." },
+    ],
+  },
   {
     slug: "computer-delivered-ielts-guide",
     seoTitle: "Computer-Delivered IELTS: On-Screen Guide (2026)",
@@ -1208,7 +1433,7 @@ export const TOPIC_POSTS_2026: BlogPost[] = [
       { heading: "Writing: the word count is free information", bullets: ["You type both tasks. There is a live word count, so the old skill of estimating 250 words by eye is obsolete. Use the count and stop guessing.", "Cut, copy and paste work, so restructuring a paragraph is cheap. Take advantage: write your Task 2 body paragraphs in whatever order they come, then reorder.", "There is no spell-checker and no grammar checker. Proofreading is entirely on you, and it is worth the last three minutes.", "Typing speed matters. If you type under about 30 words per minute, that is a real risk to your Writing band, and it is the single most improvable thing on this list."], links: [{ label: "Free IELTS typing test: check your speed on a copy of the Writing screen", href: "/ielts-typing-test" }] },
       { heading: "Results arrive faster, which changes your planning", paragraphs: ["Computer-delivered results usually arrive within 3 to 5 days, against up to 13 days for paper. If you are working to an application deadline, that shortens the buffer you need. It also means a One Skill Retake, which must happen within 60 days of your original test, is genuinely usable rather than theoretical."] },
       { heading: "The 'Writing on Paper' option", paragraphs: ["In selected markets you can choose to handwrite the Writing component while Listening and Reading run on computer. It is an option at some centres, not the default, and availability varies. If handwriting is genuinely faster for you than typing, check whether your centre offers it before you book, but be aware that you are also giving up the live word count and free editing."] },
-      { heading: "Practise on the screen you will sit", paragraphs: ["Familiarity with the interface is worth real marks, and it is free. IELTSVega runs entirely in your browser with a typed Writing editor and word count, on-screen Listening and Reading with highlighting, and full timed mock tests that mirror the computer-delivered experience, plus instant AI band scoring on Writing and Speaking so you know where you actually stand."], links: [{ label: "Computer or paper: which to choose", href: "/blog/ielts-online-vs-paper-based" }, { label: "IELTS test cancelled or a technical problem on test day: what to do", href: "/blog/ielts-test-cancelled-refund-rights" }] },
+      { heading: "Practise on the screen you will sit", paragraphs: ["Familiarity with the interface is worth real marks, and it is free. IELTSVega runs entirely in your browser with a typed Writing editor and word count, on-screen Listening and Reading with highlighting, and full timed mock tests that mirror the computer-delivered experience, plus instant AI band scoring on Writing and Speaking so you know where you actually stand."], links: [{ label: "Computer or paper: which to choose", href: "/blog/ielts-online-vs-paper-based" }, { label: "IELTS test cancelled or a technical problem on test day: what to do", href: "/blog/ielts-test-cancelled-refund-rights" }, { label: "IELTS exam day: check-in, room rules and what to bring", href: "/blog/ielts-exam-day" }] },
     ],
     faqs: [
       { q: "Is IELTS fully computer-based now?", a: "In most markets, yes. Paper-based delivery was retired from mid-2026, with the final paper date in most locations on 27 June 2026. A \"Writing on Paper\" option exists in selected markets, where you handwrite the Writing component while the rest runs on computer." },

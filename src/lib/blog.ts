@@ -1327,7 +1327,7 @@ export const POSTS: BlogPost[] = [
           { label: "If the test centre cancels your IELTS test: refund and rebooking rights", href: "/blog/ielts-test-cancelled-refund-rights" },
         ],
       },
-      { heading: "Step 4: Prepare for test day", bullets: ["Bring the same identity document you registered with, no exceptions.", "Arrive early; latecomers are usually refused entry.", "Know your test centre's rules on what you can bring into the room.", "For computer-delivered tests, arrive familiar with the on-screen interface."] },
+      { heading: "Step 4: Prepare for test day", bullets: ["Bring the same identity document you registered with, no exceptions.", "Arrive early; latecomers are usually refused entry.", "Know your test centre's rules on what you can bring into the room.", "For computer-delivered tests, arrive familiar with the on-screen interface."], links: [{ label: "IELTS exam day: what to bring, the rules and what happens", href: "/blog/ielts-exam-day" }] },
       { heading: "Step 5: Get results and plan a retake if needed", paragraphs: ["Results (the Test Report Form) arrive within a few days for computer-delivered tests. If you fall short in one skill, you can now retake a single section with 'One Skill Retake' in many locations, rather than sitting the whole test again, check availability in your country."] },
       {
         heading: "Before you pay: the decisions that change your booking",
