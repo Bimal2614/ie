@@ -18,6 +18,173 @@ import type { BlogPost } from "./blog-types";
  */
 export const TOPIC_POSTS_2026: BlogPost[] = [
   /**
+   * Booking-season post (23 Nov 2026): "when should I book IELTS for 2027".
+   * Nothing on the site answered it at peak booking season, while a competitor
+   * refreshed its 2027 guide on 27 Oct. Distinct from ielts-exam-dates-slot-
+   * booking-2026 (how to FIND a slot); this one is WHEN, worked back from the
+   * intake. Every timing figure (3 to 5 day results, 4 to 6 week lead, peak
+   * months, INR fees, 60-day One Skill Retake) matches what the site already
+   * says elsewhere. Intake deadlines are written as "typically" because each
+   * university sets its own.
+   */
+  {
+    slug: "when-to-book-ielts-2027",
+    seoTitle: "When to Book IELTS for 2027: A Date for Every Intake",
+    title: "When should you book IELTS for 2027? A date for every intake",
+    excerpt:
+      "Work back from your 2027 intake or visa deadline: when to sit IELTS, when to book, which months fill first, and how to leave room for a retake.",
+    category: "Booking",
+    date: "November 2026",
+    publishedAt: "2026-11-23",
+    readMins: 8,
+    keywords: [
+      "when should i book ielts",
+      "when to book ielts for 2027",
+      "ielts exam dates 2027",
+      "ielts test dates 2027",
+      "ielts for september 2027 intake",
+      "ielts for fall 2027",
+      "ielts for january 2027 intake",
+      "how early should i take ielts",
+      "how far in advance should i book ielts",
+      "ielts booking 2027",
+    ],
+    sections: [
+      { paragraphs: ["Short answer: sit your first IELTS about three months before the date you need the score in hand, and book it four to six weeks before that. Three months leaves room for results, one retake if a skill falls short, and the busy months when the best slots go first. For a UK or Australian intake in early 2027 that means testing now. For September 2027 it means testing between February and May, before the June to August rush.", "Your score is valid for two years, so testing early costs you nothing for a study application in 2027. The real risk runs the other way: leaving the test so late that one weak skill leaves you with no time to fix it."] },
+      { heading: "The rule: work back from your deadline", paragraphs: ["Start from the date the university or visa office needs your result, not from the intake date. Then subtract:"], bullets: ["3 to 5 days for results. Computer-delivered IELTS results usually arrive within 3 to 5 days of the test.", "About 6 to 8 weeks for one retake. If one skill misses, One Skill Retake must be taken within 60 days of your original test, in the same country. If more than one skill misses, you need a full test, and that means booking another slot.", "4 to 6 weeks of booking lead time, more in peak months, for the slot you actually want.", "Your preparation. Book the first date after your practice scores are already at your target band, not the date you hope to get there by."] },
+      { heading: "When to test and book, by 2027 intake", paragraphs: ["The dates below are typical. Each university and visa office sets its own deadline, and it is printed in your offer letter or on the course page. Use that date when you have one."], table: {
+        caption: "Typical windows as of November 2026. Your offer letter or course page has the date that actually applies to you.",
+        headers: ["Your intake or goal", "When you usually need the score", "Sit IELTS by", "Book by"],
+        rows: [
+          ["UK January 2027", "Now: offer conditions and CAS are being issued", "Early December 2026", "Today"],
+          ["Australia Semester 1 (Feb–Mar 2027)", "Before you accept the offer and lodge the visa", "December 2026", "Today"],
+          ["US or Canada Fall 2027, graduate", "With the application, usually December 2026 to February 2027", "December 2026 to January 2027", "November to December 2026"],
+          ["Australia Semester 2 (July 2027)", "Around March to April 2027", "February to March 2027", "January to February 2027"],
+          ["UK September 2027", "Usually by June to July 2027, to turn a conditional offer into a CAS", "February to May 2027", "January to April 2027"],
+          ["Canada Express Entry (PR)", "Valid on the day you submit your PR application", "When your mocks are at target", "4 to 6 weeks ahead"],
+          ["UK Skilled Worker visa", "Valid (2 years) on the day you apply", "When your mocks reach 5.5 in each skill", "4 to 6 weeks ahead"],
+        ],
+      } },
+      { heading: "Which months fill first in 2027", paragraphs: ["Demand follows university deadlines. Centres feel it in the same months every year:"], bullets: ["December and January: peak. Late applicants for January and February intakes, plus Fall applicants meeting application deadlines.", "February to April: the easiest stretch of the year. Often a slot within two weeks. This is the best window for September 2027 applicants.", "May: busier as UK and Australian offer deadlines approach.", "June to August: peak. Everyone holding a conditional offer for September needs the score now. Book four to six weeks ahead, or longer for a weekend slot.", "September to November: easier again, and the time to test for a January 2028 or Fall 2028 application."] },
+      { heading: "Can you book a 2027 IELTS date now?", paragraphs: ["Partly. Test centres publish dates in blocks covering the next two to three months and add more as capacity is confirmed. In late November you will usually see dates into January or February 2027. If the month you want is missing, it has probably not been released yet, so check again in a week or two rather than settling for a date that does not suit you. Check both providers where both operate. In India, IELTS is booked through IDP only."], links: [
+        { label: "IELTS slot booking: how to find an available date fast", href: "/blog/ielts-exam-dates-slot-booking-2026" },
+        { label: "How to book the IELTS test, step by step", href: "/blog/how-to-book-ielts-test" },
+      ] },
+      { heading: "Is it too early to take IELTS in 2026 for a 2027 course?", paragraphs: ["Usually not. A Test Report Form is normally valid for two years from the test date, so a test in December 2026 is valid until December 2028, long after a 2027 intake. Two cases need a closer look:"], bullets: ["Visas check the date you apply. A UK visa needs a result still within its two years on the day you apply. An Australian student visa expects the test to have been taken within two years before you lodge.", "Canada Express Entry needs results less than two years old on the day you submit the PR application, not the day you create the profile. If PR is a year or more away, testing now may mean testing twice."], links: [
+        { label: "IELTS results, TRF validity and remarks", href: "/blog/ielts-results-trf-validity-remark" },
+        { label: "IELTS score for Canada Express Entry", href: "/blog/ielts-score-for-canada-express-entry" },
+      ] },
+      { heading: "Leave room for one retake", paragraphs: ["Plan for a second attempt even if you do not expect to need one. If one skill misses your target, One Skill Retake lets you re-sit just that skill within 60 days of the original test and in the same country. It is offered for computer-delivered tests only and costs less than a full test: in India, INR 12,650 against INR 19,000 for IELTS on computer, or INR 19,250 for IELTS for UKVI. Confirm that your university or visa route accepts a One Skill Retake result before you rely on one.", "A first test three months before your deadline gives you time for a One Skill Retake and still leaves a full test as a backup. A first test three weeks before leaves you with no second chance."], links: [
+        { label: "IELTS One Skill Retake: rules, fee and who accepts it", href: "/blog/ielts-one-skill-retake-guide" },
+        { label: "IELTS exam fee 2026", href: "/blog/ielts-exam-fee-2026" },
+      ] },
+      { heading: "Policy dates that matter for 2027 plans", bullets: ["UK Graduate visa: 18 months for applications made from 1 January 2027, and two years for applications made on or before 31 December 2026. A two-year exception for some universities was announced in the 28 October Budget but is not yet law.", "Australia: since 2 October 2026 most new student visas cannot include a partner or children. No IELTS requirement changed.", "UK Skilled Worker: since 8 January 2026, first-time applicants need B2, which on IELTS for UKVI means 5.5 in every skill."], links: [
+        { label: "UK Graduate visa: two years or 18 months?", href: "/blog/uk-graduate-visa-2-years-or-18-months-2026" },
+        { label: "Australia student visa 2026: can you still bring your spouse?", href: "/blog/australia-student-visa-dependants-ban-2026" },
+        { label: "Is the IELTS format changing in 2027? The rumours checked", href: "/ielts-2026-changes" },
+      ] },
+      { heading: "Book when your practice says you are ready", paragraphs: ["The best date is the first one after your mock scores are already at target. Booking a date in the hope of getting there by then is how most retakes happen. On IELTSVega you can sit full timed mock tests on screen, the way the computer test runs, and get an instant band for Writing and Speaking, so you know when you are ready to spend the fee."] },
+    ],
+    faqs: [
+      { q: "When should I book IELTS for the September 2027 intake?", a: "Aim to sit the test between February and May 2027 and book four to six weeks before. Most UK and Australian universities want the score by June or July to turn a conditional offer into a CAS or CoE, and June to August is peak season, when the best slots go first." },
+      { q: "How early should I take IELTS before applying to university?", a: "About three months before the date the university needs your score. That covers results in 3 to 5 days, a One Skill Retake within 60 days if one skill falls short, and the booking lead time. Your score is valid for two years, so testing early does not hurt a 2027 application." },
+      { q: "Are IELTS test dates for 2027 out yet?", a: "Partly. Centres publish dates two to three months ahead and add more as capacity is confirmed, so in late 2026 you will usually see dates into early 2027. Later months appear as the year goes on. In major cities, computer-delivered IELTS runs on most days of the week." },
+      { q: "Is December 2026 too early for a 2027 course?", a: "No. A December 2026 result is valid until December 2028. The exception is Canada Express Entry, where results must be under two years old on the day you submit the PR application, so check your PR timeline before you test." },
+      { q: "How far in advance should I book IELTS in 2027?", a: "Four to six weeks in most cities, and longer in December, January and June to August, when demand peaks. February to April and September to November are quieter, and a slot within two weeks is often available." },
+    ],
+  },
+  /**
+   * Timely policy post (28 Oct 2026): UK Budget 2026 announced the Graduate visa
+   * will be two years for graduates of "high compliance universities". ANNOUNCED
+   * ONLY: no start date, no definition, no Statement of Changes. The law today is
+   * still 2 years if applying by 31 Dec 2026, 18 months from 1 Jan 2027, PhD 3 years.
+   */
+  {
+    slug: "uk-graduate-visa-2-years-or-18-months-2026",
+    seoTitle: "UK Graduate Visa 2026: 2 Years or 18 Months?",
+    title: "UK Graduate visa 2026: will you get 2 years or 18 months?",
+    excerpt:
+      "The 2026 Budget promised two years for graduates of high-compliance universities, but no date or list exists. What the law says today and what to do.",
+    category: "Requirements",
+    date: "November 2026",
+    publishedAt: "2026-11-16",
+    readMins: 6,
+    keywords: [
+      "uk graduate visa 2 years",
+      "uk graduate visa 18 months",
+      "graduate route budget 2026",
+      "high compliance universities uk",
+      "will i get 2 years graduate visa uk",
+      "uk graduate visa 2027",
+      "graduate visa phd 3 years",
+      "high potential individual visa top 150",
+      "ielts for uk graduate visa",
+      "uk student visa ielts requirement",
+    ],
+    sections: [
+      { paragraphs: [
+        "Short answer: if you apply for the Graduate visa on or before 31 December 2026, you get two years, whichever UK university you studied at. From 1 January 2027 the law gives 18 months, and the Budget of 28 October 2026 promised that graduates of some universities will keep two years. It has not said which universities, or when.",
+        "That second part is an announcement, not a rule. Until the Home Office publishes a change to the Immigration Rules, the dates below are what a caseworker will apply. Check gov.uk on the day you apply.",
+      ] },
+      {
+        heading: "What is law today, and what was announced",
+        table: {
+          caption: "UK Graduate visa length. Law today from gov.uk/graduate-visa; announcement from Budget 2026 (HM Treasury, 28 October 2026). Checked 16 November 2026; confirm on gov.uk before you apply.",
+          headers: ["Your situation", "Law today", "After the Budget announcement"],
+          rows: [
+            ["Bachelor's or master's, apply on or before 31 December 2026", "2 years", "No change: 2 years"],
+            ["Bachelor's or master's, apply on or after 1 January 2027", "18 months", "2 years if your university is 'high compliance' with strong graduate job outcomes. Not yet defined, no start date"],
+            ["PhD or other doctorate", "3 years", "No change announced"],
+            ["Fee and health surcharge", "£937, plus usually £1,035 per year", "No change announced"],
+          ],
+        },
+      },
+      { heading: "Is the two-year extension law yet?", paragraphs: [
+        "No. The Budget says the government will set the Graduate visa at two years for graduates of high compliance universities where graduates have strong labour market outcomes. It gives no start date, no definition of either test, and no list of universities. No Statement of Changes to the Immigration Rules has been laid.",
+        "So the 18-month rule for applications from 1 January 2027 still stands in law. Whether the two-year exception arrives before, on or after that date is not known. UKCISA, the UK's international student advice body, said on 28 October that no further detail was available yet.",
+      ] },
+      { heading: "Which universities count as high compliance?", paragraphs: [
+        "Nobody can tell you yet, and you should be wary of anyone who claims to. The government has not defined it. Some commentators link it to the Basic Compliance Assessment that sponsor universities already have to pass, which looks at visa refusals, enrolments and course completions, but the Budget does not say so. The second test, strong labour market outcomes, has not been defined either.",
+        "When the Home Office publishes the criteria or a list, this page will be updated.",
+      ] },
+      { heading: "If you finish your course this year", bullets: [
+        "If your university has already reported your course as completed and your Student visa is still valid, you can apply now. You do not need to wait for your graduation ceremony or certificate.",
+        "Applying on or before 31 December 2026 is the one route to two years that is certain under today's law, at any university.",
+        "You must be in the UK when you apply, and you must apply before your Student visa expires.",
+        "The visa starts on the day it is approved and cannot be extended, so the 18-month or two-year clock begins at approval.",
+      ] },
+      { heading: "If you are starting a UK course in 2027", paragraphs: [
+        "Plan on 18 months unless your university is later confirmed as qualifying. If post-study work time matters to your choice, ask each university's international office in writing whether it expects to qualify, and treat any answer as a forecast until the Home Office publishes the rule. Doctoral students keep three years either way.",
+      ] },
+      { heading: "The other change: High Potential Individual visa widened", paragraphs: [
+        "The same Budget said the High Potential Individual (HPI) visa will be opened to graduates of the top 150 universities in the world, up from the current list, with the cap raised in proportion. No date was given. HPI is a separate route for recent graduates of listed universities outside the UK, and it already requires English at CEFR B2 for first-time applicants.",
+      ] },
+      { heading: "What this does NOT change: your English test", paragraphs: [
+        "The Graduate visa has no English test of its own. You met the English requirement when you got your Student visa, and nothing in the Budget changes that requirement. A degree-level Student visa still needs CEFR B2, which on IELTS for UKVI means at least 5.5 in each of the four skills.",
+        "Whether you need IELTS for UKVI or standard IELTS Academic for your Student visa depends on your university. Get it in writing before you book.",
+      ], links: [
+        { label: "IELTS for UKVI vs IELTS Academic: which one your UK visa needs", href: "/blog/ielts-ukvi-vs-ielts-academic" },
+        { label: "IELTS Academic vs General Training", href: "/blog/ielts-academic-vs-general-training" },
+      ] },
+      { heading: "What to do now", bullets: [
+        "Finishing in 2026: check whether your university has reported your completion, and apply on or before 31 December 2026 if you can.",
+        "Applying for 2027 entry: assume 18 months in your plans and budget, and recheck when the Home Office publishes the criteria.",
+        "Still to sit your English test: book the right version (UKVI or Academic) for your university, and aim for at least 5.5 in every skill, not just overall.",
+        "Ignore any agent or website that names 'high compliance' universities before the Home Office does.",
+      ], links: [
+        { label: "Gov.uk: Graduate visa", href: "https://www.gov.uk/graduate-visa" },
+        { label: "Budget 2026 (HM Treasury), section 5.6", href: "https://www.gov.uk/government/publications/budget-2026-document/budget-2026-html" },
+      ] },
+    ],
+    faqs: [
+      { q: "Will I get a 2-year Graduate visa in the UK?", a: "Yes, if you apply on or before 31 December 2026, whichever UK university you attended. From 1 January 2027 the law gives 18 months; the 2026 Budget promised two years for graduates of 'high compliance' universities, but with no definition or start date yet." },
+      { q: "Which universities are high compliance for the UK Graduate visa?", a: "None have been named. The Budget of 28 October 2026 did not define 'high compliance' or 'strong labour market outcomes', and the Home Office has published no list. Treat any list you see before then as a guess." },
+      { q: "When does the two-year Graduate visa extension start?", a: "No date has been given. It was announced in the Budget on 28 October 2026 and still needs a change to the Immigration Rules. Until then, applications from 1 January 2027 get 18 months." },
+      { q: "Does the Graduate visa change affect PhD students?", a: "No. PhD and other doctoral graduates get three years under the current rules, and the Budget announced no change to that." },
+      { q: "Do I need IELTS for the UK Graduate visa?", a: "No. The Graduate visa has no separate English test; you met the requirement for your Student visa. A degree-level Student visa still needs CEFR B2, which on IELTS for UKVI is at least 5.5 in each skill." },
+    ],
+  },
+  /**
    * Evergreen, news-pegged (15 Oct 2026): what happens when the TEST CENTRE
    * cancels or a test fails on the day. The candidate-initiated transfer and
    * cancel rules are owned by how-to-book-ielts-test; link there, never copy.
@@ -41,6 +208,7 @@ export const TOPIC_POSTS_2026: BlogPost[] = [
     category: "Booking",
     date: "October 2026",
     publishedAt: "2026-10-15",
+    updatedAt: "2026-11-26",
     readMins: 8,
     keywords: [
       "ielts test cancelled",
@@ -59,6 +227,13 @@ export const TOPIC_POSTS_2026: BlogPost[] = [
           "If the test centre cancels your IELTS test, whether for bad weather, unrest or a technical failure, the official IELTS terms give you the choice: a full refund, or a transfer to a future test date at no cost. That is the opposite of what happens when you cancel, when you lose up to 25% of the fee or all of it, depending on how close the test is.",
           "Between 10 and 13 October 2026, the British Council cancelled computer-delivered IELTS across mainland China after a technical failure, and around 10,000 candidates found out what those rights look like in practice. Here is what happened, what you are entitled to if it happens to you, what to do if your test fails partway through, and the One Skill Retake question nobody has answered yet.",
         ],
+      },
+      {
+        heading: "Cancelling your own IELTS test instead?",
+        paragraphs: [
+          "This page is about tests the centre cancels. If you want to cancel or move your own booking, different rules apply and you usually lose part of the fee. In India, IDP refunds the fee minus up to 25% if you cancel 15 or more days before the test, and nothing inside 14 days. Moving the date is free 15 or more days out and costs an administration fee of up to 25% between 5 and 14 days before. A serious illness or emergency goes through special consideration, with evidence, rather than the normal cancellation rules. Elsewhere, the terms are set locally and shown when you book.",
+        ],
+        links: [{ label: "How to cancel or move an IELTS booking, and what it costs", href: "/blog/how-to-book-ielts-test" }],
       },
       {
         heading: "What happened to IELTS in China in October 2026",
@@ -183,6 +358,7 @@ export const TOPIC_POSTS_2026: BlogPost[] = [
       },
     ],
     faqs: [
+      { q: "Can I cancel my own IELTS test and get a refund?", a: "Partly, if you cancel early enough. In India, IDP refunds the fee minus an administration charge of up to 25% when you cancel 15 or more days before the test, and refunds nothing inside 14 days. Illness and similar emergencies go through special consideration, with evidence. Other countries set their own terms, shown at booking. This is different from a cancellation by the centre, which always gives you a full refund or a free transfer." },
       { q: "What happens if my IELTS test is cancelled by the test centre?", a: "You choose between a full refund and a transfer to a future test date at no cost. That applies whether the cause was outside the centre's control, such as extreme weather or unrest, or a technical failure or venue problem. The centre should give you as much notice as possible." },
       { q: "Do I get a full refund if IELTS cancels my test?", a: "Yes, if you choose a refund rather than a transfer. The administration fee of up to 25% applies only when you cancel, not when the test centre does." },
       { q: "Will IELTS pay my travel costs if the test is cancelled?", a: "Not as a standard right. The IELTS terms promise a refund or a transfer, not travel costs. In October 2026 the British Council did reimburse reasonable travel and accommodation for candidates in mainland China, but that was part of a one-off package. Ask in writing with receipts, but do not count on it." },
@@ -505,7 +681,7 @@ export const TOPIC_POSTS_2026: BlogPost[] = [
       ] },
       { heading: "What this does NOT change: your English requirement", paragraphs: [
         "The proposal is about work after study, not about getting in. It does not change the F-1 visa, university admission or English testing. The US has no single visa-level IELTS score. Your university sets its own minimum, usually 6.5 to 7.0 for graduate programs and around 6.0 to 6.5 for undergraduate, and your I-20 records whether you met it.",
-        "Where it may change your plans is the choice of country. If US post-study work becomes expensive, some applicants will compare other countries' post-study work routes, each with its own English requirement. The UK Graduate Route, for example, is due to fall from two years to 18 months for applications made from 1 January 2027. Sitting one test that is accepted in all of them, and scoring high enough for the strictest, keeps your options open while the US rule is decided.",
+        "Where it may change your plans is the choice of country. If US post-study work becomes expensive, some applicants will compare other countries' post-study work routes, each with its own English requirement. The UK Graduate Route, for example, is due to fall from two years to 18 months for applications made from 1 January 2027, although the UK Budget of 28 October 2026 announced that graduates of some universities will keep two years. Sitting one test that is accepted in all of them, and scoring high enough for the strictest, keeps your options open while the US rule is decided.",
       ], links: [
         { label: "IELTS vs TOEFL: which one US universities prefer", href: "/blog/ielts-vs-toefl" },
         { label: "IELTS vs PTE vs Duolingo: which test is accepted where", href: "/blog/ielts-vs-pte-vs-duolingo" },
@@ -807,7 +983,7 @@ export const TOPIC_POSTS_2026: BlogPost[] = [
     sections: [
       { paragraphs: ["Booking IELTS used to mean picking from a handful of fixed Saturdays. Since delivery moved to computer, major cities run tests on most days of the week, often with morning, afternoon and evening slots. And yet candidates still open the booking page and find nothing for six weeks. Here is why, and what to do about it."] },
       { heading: "How dates are actually released", paragraphs: ["Test centres publish dates in blocks, typically covering the next two to three months, and top them up as capacity is confirmed. Two things follow. First, a date that does not exist today may appear next week, so an empty calendar is not a closed door. Second, the last dates in a published block are the least contested, because most people book from the front of the list."] },
-      { heading: "When demand peaks", bullets: ["June to August and December to January are the heaviest periods, driven by university intake deadlines. Book four to six weeks ahead in these windows.", "February to April and September to November are noticeably easier. You can often find something within two weeks.", "Weekend and morning slots go first everywhere. Weekday afternoon and evening slots frequently sit open.", "Test cycles around major visa deadlines in your own country can spike locally, regardless of the global pattern."] },
+      { heading: "When demand peaks", bullets: ["June to August and December to January are the heaviest periods, driven by university intake deadlines. Book four to six weeks ahead in these windows.", "February to April and September to November are noticeably easier. You can often find something within two weeks.", "Weekend and morning slots go first everywhere. Weekday afternoon and evening slots frequently sit open.", "Test cycles around major visa deadlines in your own country can spike locally, regardless of the global pattern."], links: [{ label: "When to book IELTS for 2027: a date for every intake", href: "/blog/when-to-book-ielts-2027" }] },
       { heading: "Six tactics that find you an earlier slot", bullets: ["Widen the city, not just the date. A centre 60 to 90 minutes away often has capacity when your nearest one does not.", "Check both providers. The British Council and IDP publish separate calendars, and candidates routinely check only one.", "Take a weekday slot. If you can take a day off, you will usually find something one to two weeks sooner.", "Check back mid-week. Cancellations and transfers release seats, and they are re-listed immediately rather than held.", "Book the confirmed date you can get, then use the reschedule window if a better one appears. Check the fee and deadline first, because rescheduling is usually cheaper than losing the seat.", "If your Speaking test can be on a separate day, do not filter that out. Same-day Speaking slots are the scarcest part of the calendar."] },
       { heading: "What to have ready before you start", paragraphs: ["Complete the booking in one sitting. The slot you have selected is held only for a short window, and abandoned bookings release it. Have your passport or accepted national ID open in front of you: the name and number must match exactly, because you will present that same document at the centre, and a mismatch means refused entry.", "Decide two things before you start clicking: Academic or General Training, and standard IELTS or IELTS for UKVI. Both are chosen during booking, both are difficult to change afterwards, and choosing wrong is the most expensive mistake in the whole process."] },
       { heading: "Rescheduling and cancelling", paragraphs: ["In India, IDP lets you move an IELTS on Computer booking free of charge 15 or more days before the test, and for an administration fee of up to 25% between 5 and 14 days before. Cancelling 15 or more days out refunds the fee minus up to 25%; inside 14 days there is no refund. Illness and similar emergencies go through special consideration. Other countries set their own deadlines and fees, so read the terms your centre shows during booking.", "If the test centre cancels instead, the position reverses: you choose a full refund or a free transfer."], links: [{ label: "IDP India's transfer and cancellation table", href: "/blog/how-to-book-ielts-test" }, { label: "IELTS test cancelled by the centre: your refund and rebooking rights", href: "/blog/ielts-test-cancelled-refund-rights" }] },
@@ -864,7 +1040,7 @@ export const TOPIC_POSTS_2026: BlogPost[] = [
       },
       { heading: "Why is IELTS so expensive?", paragraphs: ["Because a person marks it. Your Writing is assessed by a trained examiner, and your Speaking is a live interview with one, so every candidate uses examiner time that fully automated tests do not pay for. That is the main reason IELTS costs more than PTE or the Duolingo English Test. The rest of the fee goes on:"], bullets: ["Human examiners. Two of the four sections are marked by trained, certified people, and the Speaking test needs an examiner present for every single candidate.", "Supervised, secure test days. ID checks on arrival, invigilated rooms and secure test materials cost money at every sitting.", "Local operating costs. Venue hire, staff, taxes and exchange rates differ by country, which is why the fee is set market by market rather than globally.", "Extra requirements for some versions. IELTS for UKVI adds the UK Home Office's reporting rules and is only run at approved centres, so it costs more again."] },
       { heading: "Why the same test costs different amounts", paragraphs: ["The fee is set per market by the British Council and IDP, and it absorbs local costs: venue hire, examiner pay, invigilation, and the Speaking examiner's time. It also reflects what the local market will bear. None of this changes the test you sit or the score you get: a USD 325 test in the United States and an INR 19,000 test in India are the same paper, marked to the same standard."] },
-      { heading: "The fees nobody mentions", bullets: ["Rescheduling: free in India 15 or more days before the test, then an administration fee of up to 25% between 5 and 14 days before. Other countries set their own rules.", "Cancellation: in India, the fee minus up to 25% if you cancel 15 or more days out, and nothing inside 14 days. If the test centre cancels, you get a full refund or a free transfer instead.", "Enquiry on Results (a remark): a fee that is refunded in full if any band changes. You normally have six weeks from your test date to apply.", "One Skill Retake: a separate fee, though generally lower than a full test. That is the point of it.", "Extra Test Report Forms sent to institutions beyond the free allowance.", "A full re-sit: the entire fee again, which is why the cheapest thing you can buy in IELTS is preparation."] },
+      { heading: "The fees nobody mentions", links: [{ label: "How long an IELTS remark takes and how the fee refund works", href: "/blog/ielts-results-trf-validity-remark" }, { label: "IELTS One Skill Retake: fee, booking and the 60-day rule", href: "/blog/ielts-one-skill-retake-guide" }], bullets: ["Rescheduling: free in India 15 or more days before the test, then an administration fee of up to 25% between 5 and 14 days before. Other countries set their own rules.", "Cancellation: in India, the fee minus up to 25% if you cancel 15 or more days out, and nothing inside 14 days. If the test centre cancels, you get a full refund or a free transfer instead.", "Enquiry on Results (a remark): a fee that is refunded in full if any band changes. You normally have six weeks from your test date to apply.", "One Skill Retake: a separate fee, though generally lower than a full test. That is the point of it.", "Extra Test Report Forms sent to institutions beyond the free allowance.", "A full re-sit: the entire fee again, which is why the cheapest thing you can buy in IELTS is preparation."] },
       { heading: "How to spend it once", paragraphs: ["The real cost of IELTS is not the fee, it is the number of times you pay it. Two sittings plus a remark costs more than most people's entire preparation budget. Three things reduce the odds of a second payment: know your exact requirement including any per-skill minimum, practise in the format you will actually sit, and only book once your timed mock scores are consistently at or above target.", "If you fall short in exactly one skill, check One Skill Retake before booking a full test. It is computer-delivered only, must be taken within 60 days of your original test and in the same country, and is available across most of the 110+ IELTS countries, though not in the United States. Confirm your receiving organisation accepts a One Skill Retake result before relying on it."] },
       { heading: "Is IELTS worth it against cheaper tests?", paragraphs: ["Duolingo English Test and PTE Academic are usually cheaper. Acceptance is what decides it. IELTS is accepted by essentially every university and immigration system that asks for English, while the cheaper tests are accepted broadly but not universally, and some visa routes still specify IELTS. Check your specific university, employer or visa route first: a cheaper test your institution does not accept costs you 100% of its fee."] },
       { heading: "Get your money's worth on the first attempt", paragraphs: ["The most expensive IELTS is the one you sit twice. On IELTSVega you can sit full timed mock tests, get instant AI band scores on Writing and Speaking against all four criteria, and work through 15,000+ Academic and General Training questions, so the fee buys a result rather than a diagnostic."] },
@@ -912,11 +1088,11 @@ export const TOPIC_POSTS_2026: BlogPost[] = [
     seoTitle: "IELTS Exam Fee in the USA: USD 325 Since 1 October 2026",
     title: "IELTS exam fee in the USA 2026: USD 325 since 1 October",
     excerpt:
-      "IELTS now costs USD 325 at most US centres, up USD 40 on 1 October 2026. IELTS Online is USD 244.40. What the fee covers, extra charges and other countries.",
+      "IELTS costs USD 325 at most US centres since 1 October 2026, USD 340 at ELS. UKVI, Life Skills and IELTS Online fees, ID you need, and what the fee covers.",
     category: "Booking",
     date: "September 2026",
     publishedAt: "2026-09-14",
-    updatedAt: "2026-10-02",
+    updatedAt: "2026-11-26",
     readMins: 5,
     keywords: [
       "ielts exam fee usa",
@@ -927,6 +1103,9 @@ export const TOPIC_POSTS_2026: BlogPost[] = [
       "ielts academic fee usa",
       "ielts general training fee usa",
       "ielts test centre usa cost",
+      "ielts ukvi fee usa",
+      "ielts life skills fee usa",
+      "ielts els test center fee",
     ],
     sections: [
       { paragraphs: ["IELTS in the United States now costs USD 325 at most test centres, for both Academic and General Training. The fee rose by USD 40, about 14%, for tests taken on or after 1 October 2026. Before that date it was USD 285. IELTS Online, sat at home, is still USD 244.40."], links: [{ label: "The F-1 four-year rule and what the court ruling means", href: "/blog/us-f1-duration-of-status-rule-blocked-2026" }] },
@@ -941,10 +1120,30 @@ export const TOPIC_POSTS_2026: BlogPost[] = [
             ["IELTS Online (at home)", "USD 244.40", "USD 244.40", "Unchanged"],
           ],
         },
-        paragraphs: ["USD 325 is the price most centres list, but it is not quite national. Some centres add a non-refundable admin fee on top, and one ELS centre lists USD 325 plus USD 15, so USD 340 in total. British Council quotes a US range of about USD 280 to 340 depending on location. Check the total on your centre's booking page before you pay."],
+        paragraphs: ["USD 325 is the price most centres list, but it is not quite national. ELS Language Centers, which run IELTS in Boston, Houston, Philadelphia, San Francisco, Minneapolis, St. Petersburg, Cincinnati, Cleveland and Nashville, charge USD 325 plus a USD 15 non-refundable admin fee, so USD 340 in total. Their Cleveland and Nashville centres charge USD 365 plus the same USD 15, so USD 380. British Council quotes a US range of USD 280 to 340 depending on location. Check the total on your centre's booking page before you pay."],
+      },
+      {
+        heading: "IELTS for UKVI and Life Skills fees in the USA",
+        table: {
+          caption: "From British Council's United States page and ELS centre listings, checked 26 November 2026.",
+          headers: ["Test", "Fee", "Who needs it"],
+          rows: [
+            ["IELTS Academic / General Training", "USD 325 at most centres (USD 340 at ELS, USD 380 at ELS Cleveland and Nashville)", "Universities, US and Canadian immigration, professional bodies"],
+            ["IELTS for UKVI (Academic or General Training)", "USD 305 on British Council's US page", "UK visa applications that ask for a UKVI-approved test"],
+            ["IELTS Life Skills (A1 or B1)", "USD 195", "UK family and settlement visas that ask for speaking and listening only"],
+            ["IELTS Online (at home)", "USD 244.40", "Some universities only; never UK visas"],
+          ],
+        },
+        paragraphs: ["The British Council's UKVI figure has not visibly changed since the 1 October rise on the standard test, so treat it as a floor and confirm the total at booking. Only book the UKVI version if a UK visa actually requires it: for a US or Canadian university the standard test is the one they ask for."],
+        links: [{ label: "IELTS for UKVI vs IELTS Academic: which test a UK visa needs", href: "/blog/ielts-ukvi-vs-ielts-academic" }],
+      },
+      {
+        heading: "What you need to book IELTS in the USA",
+        bullets: ["A valid ID: a passport, US Permanent Resident Card or US Employment Authorization Card (ELS centres also accept a US Passport Card). You upload a clear scan when you book.", "The same original ID on test day. A different document, or a photocopy, means you are not allowed to sit.", "Under 18: a parent or guardian must register you and give consent. IELTS is not recommended for anyone under 16.", "Your Speaking time. The confirmation email gives separate start times for Speaking and for Listening, Reading and Writing, and the centre can move the Speaking slot."],
+        links: [{ label: "How to book IELTS with IDP or British Council, step by step", href: "/blog/how-to-book-ielts-test" }],
       },
       { heading: "What changed on 1 October 2026", paragraphs: ["The standard fee at US test centres went from USD 285 to USD 325. The increase applies by test date, not by booking date, so a test taken on or after 1 October is charged at the new price at most centres even if you are only booking now.", "If you missed the old price, do not rush to make up for it. A re-sit costs the full fee again, so the cheapest test is the one you only sit once. Book when your timed mock scores are consistently at or above the band you need."], links: [{ label: "An IELTS 4-week study plan, if your test is a month away", href: "/blog/ielts-4-week-study-plan" }] },
-      { heading: "What the fee covers, and what it does not", bullets: ["All four sections — Listening, Reading, Writing and a face-to-face Speaking interview with a human examiner.", "One Test Report Form for you, plus a number of copies sent directly to receiving institutions (the free allowance varies by centre).", "It does not cover an Enquiry on Results, which is charged separately and refunded in full if any band changes.", "It does not cover rescheduling, which normally carries an administrative fee if you move your date more than about five weeks out.", "It does not cover One Skill Retake, which has its own lower fee — and note that One Skill Retake is not available in the United States."] },
+      { heading: "What the fee covers, and what it does not", links: [{ label: "IELTS remark (Enquiry on Results): how long it takes and when the fee is refunded", href: "/blog/ielts-results-trf-validity-remark" }, { label: "IELTS exam fee in every country, and why IELTS is so expensive", href: "/blog/ielts-exam-fee-2026" }], bullets: ["All four sections — Listening, Reading, Writing and a face-to-face Speaking interview with a human examiner.", "One Test Report Form for you, plus a number of copies sent directly to receiving institutions (the free allowance varies by centre).", "It does not cover an Enquiry on Results, which is charged separately and refunded in full if any band changes.", "It does not cover rescheduling, which normally carries an administrative fee if you move your date more than about five weeks out.", "It does not cover One Skill Retake, which has its own lower fee — and note that One Skill Retake is not available in the United States."] },
       { heading: "IELTS Online versus a test centre", paragraphs: ["IELTS Online costs USD 244.40 and is sat at home under remote proctoring, which makes it the cheaper option and it was not affected by the October increase. The catch is acceptance: IELTS Online is not accepted for UK visa purposes, is not accepted by every university, and cannot be used where a UKVI-approved test is required. Confirm with the organisation receiving your score before you book it, because a cheaper test that is not accepted is the most expensive option of all."] },
       {
         heading: "IELTS fees outside the USA",
@@ -970,7 +1169,9 @@ export const TOPIC_POSTS_2026: BlogPost[] = [
     faqs: [
       { q: "How much does IELTS cost in the USA in 2026?", a: "USD 325 at most test centres for tests taken on or after 1 October 2026, up from USD 285. The fee is the same for IELTS Academic and IELTS General Training. IELTS Online, sat at home, costs USD 244.40. Some centres add an admin fee, so confirm the total on your centre's booking page." },
       { q: "Did the IELTS fee go up in the USA?", a: "Yes. The standard fee at US test centres rose from USD 285 to USD 325 for tests taken on or after 1 October 2026, an increase of about 14%. The change is tied to the test date, so a test sat now is charged at the new price at most centres." },
-      { q: "Is IELTS cheaper in some US cities than others?", a: "Barely. Most centres list the same USD 325, including those in New York, San Francisco and Washington DC. A few add a non-refundable admin fee, and British Council quotes a range of about USD 280 to 340 depending on location. The difference is rarely worth travelling for, so choose your centre on date availability and convenience." },
+      { q: "Is IELTS cheaper in some US cities than others?", a: "Slightly. Most centres list USD 325, including those in New York, San Francisco and Washington DC. ELS centres add a USD 15 admin fee (USD 340), and ELS Cleveland and Nashville charge USD 380 in total. British Council quotes a range of USD 280 to 340 depending on location. Choose your centre on date availability first, then compare totals." },
+      { q: "How much is IELTS for UKVI in the USA?", a: "British Council's United States page lists USD 305 for IELTS for UKVI (Academic or General Training) and USD 195 for IELTS Life Skills A1 or B1. Confirm the total on the booking page, and only choose UKVI if a UK visa requires it." },
+      { q: "What ID do I need to book IELTS in the USA?", a: "A passport, US Permanent Resident Card or US Employment Authorization Card; ELS centres also accept a US Passport Card. You upload a scan when booking and must bring the same original document on test day." },
       { q: "Why is IELTS so expensive?", a: "Mostly because of the Speaking test. It is a live one-to-one interview with a trained human examiner, which has to be scheduled, staffed and marked individually. Add venue hire, invigilation and secure test materials, and the fee ends up well above fully automated tests." },
       { q: "Is IELTS Online accepted in the USA?", a: "It depends entirely on who is receiving your score. IELTS Online is cheaper at USD 244.40, but it is not accepted for UK visa and immigration purposes and not every university accepts it. Confirm acceptance in writing with your institution before booking, because an unaccepted result means paying for the test twice." },
       { q: "Can I retake just one section of IELTS in the USA?", a: "No. One Skill Retake is available in most IELTS countries but not in the United States. If you fall short in a single skill, a full re-sit at the current fee is the only route, which is a strong argument for not booking until your practice scores are consistently at target." },
@@ -1000,7 +1201,7 @@ export const TOPIC_POSTS_2026: BlogPost[] = [
     ],
     sections: [
       { paragraphs: ["From mid-2026, IELTS is a computer-delivered test in most markets. The final paper-based date in most locations was 27 June 2026. The content, the timing and the 9-band scale are unchanged. What changed is the interface, and the interface is where a lot of people quietly lose half a band on their first attempt.", "This is what you will actually see, section by section."] },
-      { heading: "What is identical to paper", bullets: ["The same four skills, the same question types, the same number of questions.", "The same total time: about 30 minutes for Listening, 60 for Reading, 60 for Writing, 11 to 14 for Speaking.", "Speaking is still a live conversation with a real examiner, in person or by video call at the centre. It is not recorded and marked later, and it is not an AI.", "The same band descriptors and the same marking standards. A Band 7 means exactly what it meant on paper."] },
+      { heading: "What is identical to paper", bullets: ["The same four skills, the same question types, the same number of questions.", "The same total time: about 30 minutes for Listening, 60 for Reading, 60 for Writing, 11 to 14 for Speaking.", "Speaking is still a live conversation with a real examiner, in person or by video call at the centre. It is not recorded and marked later, and it is not an AI.", "The same band descriptors and the same marking standards. A Band 7 means exactly what it meant on paper."], links: [{ label: "Every real IELTS change in 2026, and the 2027 rumours that are not true", href: "/ielts-2026-changes" }] },
       { heading: "The screen you get in every section", paragraphs: ["The layout is consistent: the question or passage occupies the main area, a timer sits at the top and turns to a warning colour in the last 10 and 5 minutes, and a numbered question navigator runs along the bottom so you can jump to any question and see which you have answered.", "You also get three tools worth practising with: text highlighting, a notes function, and a review flag on individual questions. Nobody reads your highlights or notes. They exist purely to reproduce what you used to do with a pencil."] },
       { heading: "Listening: the two-minute difference", paragraphs: ["The recording plays once, as always. The change that catches people out is at the end. Paper gave you 10 minutes to transfer answers to an answer sheet. On computer there is no transfer, because you type straight into the answer box, and you get about two minutes to check.", "That is a net gain if you use it correctly. It means typing your answer as you hear it rather than scribbling and copying later. It also means spelling matters in real time, and a misspelt answer is simply wrong. This is the largest source of avoidable Listening loss."] },
       { heading: "Reading: scrolling is the skill", paragraphs: ["The passage sits on one side and the questions on the other, with a draggable divider. Long Academic passages do not fit on one screen, so you scroll, and losing your place while scrolling is the main reason people report that reading feels slower on computer.", "Two habits fix it. Highlight the keywords in each question before you go hunting, so your eye has a target. And answer in passage order wherever the question type allows it, since most IELTS question sets follow the text, so you scroll in one direction rather than jumping."] },
@@ -1018,14 +1219,14 @@ export const TOPIC_POSTS_2026: BlogPost[] = [
   },
   {
     slug: "ielts-one-skill-retake-guide",
-    seoTitle: "IELTS One Skill Retake 2026: Rules, Fee & How to Book",
+    seoTitle: "IELTS One Skill Retake 2026: Retake Rules, Fee & Booking",
     title: "IELTS One Skill Retake: the rules, the 60-day deadline, and who accepts it",
     excerpt:
-      "IELTS One Skill Retake lets you re-sit one section alone. The 60-day rule, the fee in India, how to book, when results arrive, and what if you score lower.",
+      "Can you retake IELTS? Yes: the whole test any time, or one skill within 60 days. One Skill Retake rules, the fee in India, how to book, results and validity.",
     category: "Test format",
     date: "August 2026",
     publishedAt: "2026-08-08",
-    updatedAt: "2026-10-12",
+    updatedAt: "2026-11-25",
     readMins: 12,
     keywords: [
       "ielts one skill retake",
@@ -1037,15 +1238,19 @@ export const TOPIC_POSTS_2026: BlogPost[] = [
       "retake one ielts section",
       "ielts retake",
       "ielts one skill retake eligibility",
+      "can i retake ielts",
+      "ielts retake policy",
+      "ielts retake fee",
       "ielts 2026 changes",
     ],
     sections: [
       { paragraphs: ["You needed 7.0 in every skill. You got 7.5, 7.5, 7.5 and 6.5 in Writing. Until recently that meant sitting the entire three-hour exam again and paying the whole fee to fix one number. IELTS One Skill Retake (often shortened to OSR) ends that: you re-sit the single skill that let you down and receive an additional Test Report Form with the new score.", "It is genuinely useful, and it comes with specific rules that people get caught by: a hard 60-day deadline, one retake per test, and an acceptance question you have to settle before you pay. Here is all of it, including the fee, how to book and what happens if the retake goes worse."] },
-      { heading: "IELTS One Skill Retake: the eligibility rules", bullets: ["Your original test must have been IELTS on computer, taken at a centre that offers One Skill Retake. Since full paper-based IELTS was withdrawn in most markets in 2026, computer is now the default rather than a restriction.", "You must sit the retake within 60 days of your original test date. The official terms say there are no exceptions to this rule.", "You get one One Skill Retake per full test. You cannot retake a second skill, or the same skill twice, against the same original test.", "You retake exactly one skill: Listening, Reading, Writing or Speaking.", "It is offered for both IELTS Academic and General Training. IELTS on computer for UKVI is eligible in selected locations only.", "There is no minimum band required. You do not need to have nearly passed.", "Book with the same passport you used for the original test. A different ID document can stop you sitting the retake."] },
+      { heading: "Can you retake IELTS? The two ways, side by side", paragraphs: ["Yes, in two ways. You can sit the full test again as often as you like, or, if only one skill fell short on a computer-delivered test, retake that one skill within 60 days. The rules for each differ on almost every point, so settle which one fits before you pay."], table: { caption: "IELTS retake policy: full re-sit vs One Skill Retake", headers: ["", "Full IELTS re-sit", "One Skill Retake"], rows: [["How often", "No limit on attempts", "Once per full test"], ["Waiting period", "None: book the next available date", "Must be sat within 60 days of the original test"], ["What you sit", "All four skills", "One skill: Listening, Reading, Writing or Speaking"], ["Which tests qualify", "Any", "IELTS on computer at a participating centre (not IELTS Online)"], ["Fee in India (IDP)", "INR 19,000", "INR 12,650"], ["Your result", "A new Test Report Form that replaces the old one", "An extra Test Report Form; the original stays valid"], ["Validity", "Two years from the new test date", "Two years from the original test date"]] } },
+      { heading: "IELTS One Skill Retake: the eligibility rules", bullets: ["Your original test must have been IELTS on computer, taken at a centre that offers One Skill Retake. Since full paper-based IELTS was withdrawn in most markets in 2026, computer is now the default rather than a restriction.", "The at-home IELTS Online test does not qualify. The British Council describes One Skill Retake only for a full IELTS on computer test sat at a participating centre, and the retake itself is also sat at a centre.", "You must sit the retake within 60 days of your original test date. The official terms say there are no exceptions to this rule.", "You get one One Skill Retake per full test. You cannot retake a second skill, or the same skill twice, against the same original test.", "You retake exactly one skill: Listening, Reading, Writing or Speaking.", "It is offered for both IELTS Academic and General Training. IELTS on computer for UKVI is eligible in selected locations only.", "There is no minimum band required. You do not need to have nearly passed.", "Book with the same passport you used for the original test. A different ID document can stop you sitting the retake."] },
       { heading: "How much does IELTS One Skill Retake cost?", paragraphs: ["There is no single global price. Each test centre sets its own fee, and you see the exact amount in your test taker portal before you pay. It is always cheaper than a full test, but not dramatically: in India it costs about two-thirds of the full fee."], table: { caption: "IELTS One Skill Retake fee in India vs a full test (IDP India, October 2026)", headers: ["Booking", "Fee in India"], rows: [["IELTS One Skill Retake (Academic or General Training)", "INR 12,650"], ["IELTS One Skill Retake for UKVI", "INR 12,650"], ["Full IELTS on Computer test", "INR 19,000"], ["Full IELTS on Computer for UKVI", "INR 19,250"]] }, links: [{ label: "IELTS exam fee in 2026, country by country", href: "/blog/ielts-exam-fee-2026" }] },
       { heading: "Where One Skill Retake is available", paragraphs: ["One Skill Retake is offered at participating IELTS on computer centres in most markets, including every city in India where IDP runs computer-delivered tests, and the list keeps growing. It is not offered at every centre, and several prep guides report that it is not available in the United States, so check before you book your full test, not after.", "The quickest check is your test taker portal: if your test is eligible, a Retake option appears next to each skill on your results page. If it is not there, ask your centre why before planning around it."], links: [{ label: "How to book the IELTS test and pick a centre", href: "/blog/how-to-book-ielts-test" }, { label: "If your IELTS test or retake is cancelled: refund, rebooking and the 60-day window", href: "/blog/ielts-test-cancelled-refund-rights" }] },
       { heading: "How to book IELTS One Skill Retake", bullets: ["Wait for your full test results. You cannot book a retake until the original result is issued.", "Log in to the test taker portal of the provider you booked with (IDP or British Council) and open your results.", "Click Retake next to the one skill you want to improve.", "Choose a date and session. The retake itself, not just the booking, must fall within 60 days of your original test date.", "Pay the fee shown and confirm. Bring the same passport on the day.", "If you also want a remark on the original test, submit that first: in India, an Enquiry on Results on the original must be made before you register for the retake."] },
-      { heading: "One Skill Retake results: when they arrive and which TRF you use", paragraphs: ["One Skill Retake results normally arrive in 3 to 5 calendar days, the same turnaround as any computer-delivered test, though a centre can take longer if extra checks are needed.", "You receive an additional Test Report Form with its own unique TRF number. It shows the new score for the skill you retook, your other three scores from the original sitting, and a recalculated overall band. Your original Test Report Form stays valid. You decide which of the two to send to a university or visa authority."], links: [{ label: "How the overall IELTS band score is calculated", href: "/blog/how-ielts-band-score-is-calculated" }] },
+      { heading: "One Skill Retake results: when they arrive and which TRF you use", paragraphs: ["One Skill Retake results normally arrive in 3 to 5 calendar days, the same turnaround as any computer-delivered test, though a centre can take longer if extra checks are needed.", "You receive an additional Test Report Form with its own unique TRF number. It shows the new score for the skill you retook, your other three scores from the original sitting, and a recalculated overall band. Your original Test Report Form stays valid. You decide which of the two to send to a university or visa authority.", "Watch the validity date. Both reports are valid for two years from your original test date, not from the retake, so a retake does not restart the clock. If your original test was 20 months ago when you apply, the new report has about four months left too."], links: [{ label: "How the overall IELTS band score is calculated", href: "/blog/how-ielts-band-score-is-calculated" }] },
       { heading: "What if your One Skill Retake score is lower?", paragraphs: ["It can happen. The official terms are explicit that the retaken skill can go up, down or stay the same, and the overall band on the new report is recalculated from it, so that can drop too.", "A lower result does not cost you your original score. Because the original Test Report Form remains valid, you simply keep using it. What you do lose is the fee and your one retake for that test, which is why the decision to sit it should rest on evidence that the skill has actually improved, not on the calendar."] },
       { heading: "Who accepts IELTS One Skill Retake?", paragraphs: ["This is the part that matters most and gets the least attention. A One Skill Retake produces a valid Test Report Form, but the organisation receiving it decides whether it will accept a score assembled from two sittings.", "Acceptance is broad. The British Council says thousands of organisations accept it, including leading universities in Australia, the USA, Canada and the UK. In Australia, the Department of Home Affairs accepts it for most visa subclasses, as do Ahpra, Engineers Australia and Chartered Accountants ANZ. UKVI accepts it for computer-delivered tests in selected locations.", "Some immigration routes and professional registration bodies still require all four skills from a single test date. Check with your specific university, employer, visa route or registration body before you pay. If they require a single sitting, a One Skill Retake result is worth nothing to them."], links: [{ label: "IELTS score for Australia PR", href: "/blog/ielts-score-for-australia-pr" }, { label: "IELTS score for Canada Express Entry", href: "/blog/ielts-score-for-canada-express-entry" }, { label: "IELTS for UKVI vs IELTS Academic", href: "/blog/ielts-ukvi-vs-ielts-academic" }] },
       { heading: "One Skill Retake vs a remark (Enquiry on Results)", paragraphs: ["If you think the examiner got it wrong rather than you, a remark is the cheaper first move. If you know you underperformed, a remark will not help and a retake will. The two can be combined, but the order matters."], table: { caption: "IELTS One Skill Retake vs Enquiry on Results", headers: ["", "One Skill Retake", "Enquiry on Results (remark)"], rows: [["What it does", "You sit one skill again", "Your existing answers are marked again"], ["Deadline", "Sit it within 60 days of the test", "Apply within six weeks of the test"], ["Can the score go down?", "Yes, but your original TRF stays valid", "No, it stays the same or goes up"], ["Fee", "Set by the centre (INR 12,650 in India)", "Set by the centre, refunded if your band changes"], ["Best when", "You know why you lost marks and have fixed it", "You scored well below your usual level in Writing or Speaking"]] }, links: [{ label: "How long an IELTS remark takes, and when it is worth it", href: "/blog/ielts-results-trf-validity-remark" }] },
@@ -1065,6 +1270,8 @@ export const TOPIC_POSTS_2026: BlogPost[] = [
       { q: "Is there a minimum score needed to qualify for One Skill Retake?", a: "No. There is no minimum band requirement. Any candidate who sat a computer-delivered test can book a retake of one skill within the 60-day window, regardless of the original scores." },
       { q: "Can I retake IELTS as many times as I want?", a: "Yes. There is no limit on the number of attempts and no mandatory waiting period between them, so you can rebook as soon as your test centre has a seat. You pay the full fee each time, and each new Test Report Form replaces the previous one rather than being merged with it. The practical limit is preparation: sitting the test again without changing anything about how you prepare generally reproduces the same band." },
       { q: "How much does IELTS One Skill Retake cost?", a: "Centres set their own price, so it varies by country. In India it is INR 12,650 through IDP, about two-thirds of the INR 19,000 full test fee. Weigh it against a full re-sit: if more than one skill is short, paying for a One Skill Retake first and a full test afterwards costs more than going straight to the re-sit." },
+      { q: "Can I take IELTS One Skill Retake online?", a: "You book it online, through your test taker portal, but you sit it at a test centre. The at-home IELTS Online test is not eligible: One Skill Retake is offered for a full IELTS on computer test taken at a participating centre." },
+      { q: "Is a One Skill Retake result valid for two years?", a: "It is valid for two years from your original test date, not from the date of the retake. Both the new Test Report Form and the original are valid for the same period, so retaking one skill does not extend how long your scores can be used." },
       { q: "How many times can you take a One Skill Retake?", a: "Once per full test. You cannot request a second One Skill Retake against the same original test, whether for the same skill or a different one. A further attempt means sitting a full test again, which then opens its own new 60-day window." },
     ],
   },
@@ -1115,7 +1322,7 @@ export const TOPIC_POSTS_2026: BlogPost[] = [
     category: "Requirements",
     date: "August 2026",
     publishedAt: "2026-08-11",
-    updatedAt: "2026-10-14",
+    updatedAt: "2026-11-26",
     readMins: 11,
     keywords: [
       "ielts ukvi",
@@ -1155,7 +1362,7 @@ export const TOPIC_POSTS_2026: BlogPost[] = [
       { heading: "What happens differently on test day", paragraphs: ["The questions are the same, but the room is not. Expect a longer check-in. Your passport is checked against your booking, your photo is taken, and biometric data is collected for identity checks on behalf of the Home Office. CCTV records the test room before and during the test. The British Council's privacy notice says the footage is kept by the centre for 60 days, for security and malpractice checks.", "None of this changes how you are marked, but it does change the morning. Arrive early, bring the exact passport you booked with, and do not carry anything into the room that you would not want to explain on camera. Approved UKVI centres are also fewer than standard centres, so you may have to travel to another city for a date."], links: [{ label: "How to book the IELTS test, step by step", href: "/blog/how-to-book-ielts-test" }] },
       { heading: "Do you actually need UKVI?", paragraphs: ["Two questions decide it. First: are you applying to the UK Home Office for a visa, as opposed to applying to a university? Second: has your university told you it can assess your English itself?", "Many UK universities are permitted to assess English proficiency for degree-level students and will accept standard IELTS Academic. Many still require UKVI. The university's own admissions page is the authority here, not a general article, and it is worth asking admissions directly in writing. For Skilled Worker, family and settlement routes you are dealing with the Home Office directly, and UKVI or Life Skills is required.", "IELTS is not the only test the Home Office accepts. Its approved list also includes PTE Academic UKVI, LanguageCert SELT, Skills for English UKVI and Trinity's SELT. They are all valid for a UK visa, but your university may accept only some of them."], links: [{ label: "IELTS vs PTE vs Duolingo: which test fits your plan", href: "/blog/ielts-vs-pte-vs-duolingo" }] },
       { heading: "IELTS Online is not accepted for a UK visa", paragraphs: ["IELTS Online is the at-home version of IELTS Academic, and it is a common and expensive mistake for UK applicants. It is not on the Home Office list of approved Secure English Language Tests. The only IELTS tests on that list are IELTS for UKVI and IELTS Life Skills, sat at an approved centre.", "Some universities accept IELTS Online for admission, but that does not carry over to the visa. If you need a UK visa, book IELTS for UKVI at a centre, even if your university would have accepted the at-home test."], links: [{ label: "IELTS on computer or paper, and how IELTS Online differs", href: "/blog/ielts-online-vs-paper-based" }] },
-      { heading: "The scores the UK asks for", bullets: ["Degree-level Student visa: CEFR B2, which on IELTS for UKVI means at least 5.5 in each of the four skills. That is a per-skill minimum, not an overall average.", "From 8 January 2026, first-time Skilled Worker, Scale-up and High Potential Individual applicants must meet B2 rather than the previous B1, again meaning 5.5 in every skill.", "Below degree level, the requirement is usually B1, meaning 4.0 in each skill on IELTS for UKVI.", "Universities set their own, higher, requirements on top of the visa minimum, commonly 6.5 to 7.0 overall with 6.0 or 6.5 in Writing.", "Always check the current Home Office guidance and your institution's page. Thresholds change, and 2026 already moved one of them."], links: [{ label: "What IELTS band 5.5 means", href: "/ielts-band-scores" }, { label: "Every IELTS change in 2026", href: "/ielts-2026-changes" }] },
+      { heading: "The scores the UK asks for", bullets: ["Degree-level Student visa: CEFR B2, which on IELTS for UKVI means at least 5.5 in each of the four skills. That is a per-skill minimum, not an overall average.", "From 8 January 2026, first-time Skilled Worker, Scale-up and High Potential Individual applicants must meet B2 rather than the previous B1, again meaning 5.5 in every skill.", "Below degree level, the requirement is usually B1, meaning 4.0 in each skill on IELTS for UKVI.", "Universities set their own, higher, requirements on top of the visa minimum, commonly 6.5 to 7.0 overall with 6.0 or 6.5 in Writing.", "Always check the current Home Office guidance and your institution's page. Thresholds change, and 2026 already moved one of them."], links: [{ label: "What IELTS band 5.5 means", href: "/ielts-band-scores" }, { label: "Every IELTS change in 2026", href: "/ielts-2026-changes" }, { label: "How long the UK Graduate visa lasts after the 2026 Budget", href: "/blog/uk-graduate-visa-2-years-or-18-months-2026" }] },
       { heading: "The per-skill trap", paragraphs: ["An overall 6.5 with 5.0 in Writing does not meet a B2 requirement, because B2 is defined per skill. Candidates fail visa applications on this constantly, having comfortably exceeded the overall figure. Read your requirement carefully and find the lowest number you are allowed to score in any single skill, then treat that as your real target."], links: [{ label: "IELTS band score calculator", href: "/ielts-band-score-calculator" }] },
       { heading: "How to book IELTS for UKVI", paragraphs: ["In India, all IELTS tests are booked through IDP. The British Council stopped selling IELTS in India in 2021. On the booking page, choose IELTS for UKVI rather than IELTS on computer, then choose Academic or General Training. Those are two separate choices, and the first one is where people go wrong. Pick an approved centre, upload the passport you will bring on the day, and pay INR 19,250.", "Changing a UKVI booking is stricter than changing a standard one. You get one transfer per booking, only if you ask more than 14 days before the test, to a new date within three months, and there is an administration fee. Inside 14 days, a transfer counts as a cancellation. Check the details in your own booking before you commit to a date."], links: [{ label: "IELTS exam dates and slot booking in 2026", href: "/blog/ielts-exam-dates-slot-booking-2026" }] },
       { heading: "How long a UKVI result is valid", paragraphs: ["For a UK visa, your result must have been awarded in the two years before the date you apply. That counts from the date you apply, not the date you travel. If your test is 22 months old, you have about two months to submit, not two years.", "If one skill lands below your threshold, IELTS for UKVI on computer accepts One Skill Retake in selected locations, so you can re-sit only that skill rather than the whole test. If you think a band was marked wrongly, an Enquiry on Results is the other route, and it cannot lower your score."], links: [{ label: "IELTS One Skill Retake: fee, rules and when it is worth it", href: "/blog/ielts-one-skill-retake-guide" }, { label: "IELTS results, TRF validity and remarks", href: "/blog/ielts-results-trf-validity-remark" }] },
@@ -1163,6 +1370,9 @@ export const TOPIC_POSTS_2026: BlogPost[] = [
       { heading: "Practise for the per-skill minimum", paragraphs: ["If your requirement is per-skill, your weakest skill is the only one that matters. On IELTSVega you can see your band by skill after every practice set and mock test, get instant AI scoring on Writing and Speaking against all four criteria, and drill the one skill sitting below your threshold, which is exactly where visa applications are won or lost."], links: [{ label: "Build a UKVI study plan", href: "/blog/ielts-4-week-study-plan" }, { label: "IELTS Writing practice online with AI band scores", href: "/blog/ielts-writing-practice-online" }] },
     ],
     faqs: [
+      { q: "What does UKVI mean in IELTS?", a: "UKVI stands for UK Visas and Immigration, the part of the UK Home Office that decides visa applications. IELTS for UKVI is the version of IELTS it approves as a Secure English Language Test (SELT) for visas that need one. The questions and marking are the same as ordinary IELTS; what changes is where you sit it and how your result is reported." },
+      { q: "Is IELTS for UKVI Academic or General Training?", a: "Either. IELTS for UKVI comes in an Academic version and a General Training version, plus IELTS Life Skills (A1, A2 or B1) for some family and settlement routes. Students going to a UK university usually book IELTS for UKVI Academic; work routes usually accept either, so check what your visa or sponsor names." },
+      { q: "IELTS UKVI vs normal IELTS: what is the difference?", a: "The test itself is the same: four skills, the same questions and the same band scores. Normal IELTS is accepted by universities and most employers. IELTS for UKVI is sat at a Home Office approved centre with stricter identity checks, costs slightly more, and is the version a UK visa asks for when it needs a SELT. If your UK university can assess your English itself, normal IELTS Academic may be enough, so ask the university before paying for UKVI." },
       { q: "What is the difference between IELTS for UKVI and IELTS Academic?", a: "The test content, questions and marking are identical. IELTS for UKVI is delivered at UK Home Office approved centres under extra identity and security requirements, and your details are reported to the Home Office. It costs slightly more and produces a Test Report Form a visa caseworker can verify." },
       { q: "Do I need IELTS for UKVI for a UK student visa?", a: "It depends on your institution. Many UK universities can assess English themselves for degree-level courses and accept standard IELTS Academic; many still require UKVI. Confirm with your university's admissions team in writing before booking, because the wrong booking cannot be used." },
       { q: "What IELTS score do I need for a UK Skilled Worker visa?", a: "From 8 January 2026, first-time Skilled Worker, Scale-up and High Potential Individual applicants must meet CEFR B2, which on IELTS for UKVI means at least 5.5 in each of the four skills. It is a per-skill minimum, so an overall 6.5 with 5.0 in one skill does not qualify." },
@@ -1435,6 +1645,7 @@ export const TOPIC_POSTS_2026: BlogPost[] = [
     category: "Requirements",
     date: "August 2026",
     publishedAt: "2026-08-13",
+    updatedAt: "2026-11-26",
     readMins: 9,
     keywords: [
       "ielts vs pte",
@@ -1455,6 +1666,7 @@ export const TOPIC_POSTS_2026: BlogPost[] = [
       { heading: "Cost and results speed", bullets: ["IELTS: typically USD 230 to 490 equivalent depending on the country; results in 3 to 5 days for computer-delivered tests.", "PTE Academic: generally somewhat cheaper than IELTS in most markets; results usually within about two days.", "Duolingo English Test: substantially cheaper than both; results usually within about two days.", "Fees and turnaround change. Check the current figures on each provider's site before deciding on price."] },
       { heading: "Which is actually easier?", paragraphs: ["None of them is easier in the abstract, but they reward different people. IELTS suits candidates who are comfortable talking to a person, have good general reading stamina, and write reasonable essays. PTE suits candidates who are comfortable with a microphone, dislike being watched, and are willing to learn a fairly mechanical task technique. Duolingo suits candidates who want a short, cheap, adaptive test and are not applying anywhere that demands a traditional test.", "The one honest generalisation: PTE's AI scoring is more predictable and less forgiving of technique errors, IELTS Writing and Speaking are more forgiving of technique but harder to game, and Duolingo's brevity means a single bad ten minutes weighs more heavily."] },
       { heading: "Choose in three steps", bullets: ["Step 1: list every institution and visa route you might apply to, and check what each accepts. If only one test appears on every list, you are done.", "Step 2: if several are accepted, take a free practice test of the two frontrunners and compare how they feel, not how they are described.", "Step 3: pick the one where your weakest skill is least exposed. If Speaking to a person terrifies you, that is a real argument for PTE. If your written English is your strength and your microphone technique is not, that is an argument for IELTS."] },
+      { heading: "IELTS vs Duolingo in Peru", paragraphs: ["For students in Peru the decision usually comes down to where you are applying, because the two tests are sat very differently. IELTS is taken at a test centre, on computer, in Lima or Arequipa, with a face-to-face Speaking interview. The Duolingo English Test is taken at home online, so it is available anywhere in Peru with a reliable connection and a quiet room."], bullets: ["Applying to US or Canadian universities: many accept the Duolingo English Test, and it is cheaper and faster to book. Confirm on each university's admissions page before choosing it.", "Applying to UK universities with a student visa: book IELTS for UKVI or another UK-approved test. The Duolingo English Test is not a UK visa test, even where a university accepts it for admission.", "Applying for migration or a work visa anywhere: choose IELTS (or PTE where it is accepted). Duolingo coverage for visas is thin.", "Not sure yet: IELTS keeps every door open, which matters if your list of countries could still change."], links: [{ label: "IELTS on paper vs computer in Peru: what you can book now", href: "/blog/ielts-online-vs-paper-based" }, { label: "IELTS vs TOEFL: which test to take", href: "/blog/ielts-vs-toefl" }] },
       { heading: "One thing to avoid", paragraphs: ["Do not choose a test because it is cheaper or shorter and then discover your target university requires something else. A cheap test your institution rejects costs you the whole fee plus the delay of booking the right one, and application deadlines rarely wait. The fee difference between these tests is small compared with the cost of applying twice."] },
       { heading: "If you choose IELTS, prepare for the format", paragraphs: ["Once IELTS is decided, format-specific practice is what moves your band. IELTSVega covers every IELTS question type across Academic and General Training, gives instant AI band scoring on Writing and Speaking against all four official criteria, and lets you sit full computer-delivered mock tests on real timing, so nothing about test day is new."] },
     ],
@@ -1462,6 +1674,8 @@ export const TOPIC_POSTS_2026: BlogPost[] = [
       { q: "Is IELTS or PTE easier?", a: "Neither is easier by design. PTE is fully computer-based with AI scoring and rewards a learnable, quite mechanical technique; IELTS has a live Speaking interview and a wider range of question types. Choose the format that exposes your weakest skill least." },
       { q: "Is the Duolingo English Test accepted for visas?", a: "Acceptance for study is broad, with more than 5,000 universities and programmes, but it is noticeably thinner for immigration and visa purposes than IELTS. If your route involves a visa English requirement, verify acceptance on the official immigration guidance before booking." },
       { q: "Which English test is cheapest?", a: "The Duolingo English Test is generally the cheapest, followed by PTE Academic, with IELTS usually the most expensive. The saving is small compared with the cost of taking a test your institution does not accept, so check acceptance before price." },
+      { q: "Which is better in Peru, IELTS or Duolingo?", a: "It depends on where you are applying. Many US and Canadian universities accept the Duolingo English Test, which you take at home and which costs less. For a UK student visa, or for migration and work visas, IELTS is the safer choice, and it is taken at test centres in Lima and Arequipa. Check every university and visa on your list before booking." },
+      { q: "PTE vs Duolingo: which is easier and which is better for Canadian universities?", a: "Neither is easier overall. Duolingo is shorter (about an hour, at home) and adaptive; PTE is about two hours at a test centre and rewards a learnable technique. Many Canadian universities accept both, so check your programme's page. If a Canadian immigration route is involved later, note that Duolingo is not an accepted test for it." },
       { q: "Can I switch to IELTS if I already took PTE or Duolingo?", a: "Yes, there is nothing stopping you sitting a different test, and many candidates do after a disappointing result. You pay the new fee in full, so it is worth taking a free practice test of the new format first to confirm it genuinely suits you better." },
     ],
   },

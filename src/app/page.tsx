@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { currentRecentPost } from "@/lib/blog";
 import Image from "next/image";
 import {
   ArrowRight, ArrowUpRight,
@@ -126,6 +127,7 @@ const QUESTION_HUB: {
       { label: "Matching questions in Listening", href: "/resources/listening#matching" },
       { label: "Sentence and summary completion", href: "/resources/listening#sentence-summary-completion" },
       { label: "Listening strategies that actually work", href: "/blog/ielts-listening-strategies" },
+      { label: "Recent Listening topics this month", href: `/blog/${currentRecentPost("listening").slug}` },
     ],
   },
   {
@@ -143,6 +145,7 @@ const QUESTION_HUB: {
       { label: "Summary, note and table completion", href: "/resources/reading#completion-tasks" },
       { label: "Short-answer questions", href: "/resources/reading#short-answer" },
       { label: "Reading tips to improve your score fast", href: "/blog/ielts-reading-tips-improve-score" },
+      { label: "Recent Reading passages this month", href: `/blog/${currentRecentPost("reading").slug}` },
     ],
   },
   {
@@ -163,6 +166,9 @@ const QUESTION_HUB: {
       { label: "Advantages and disadvantages essays", href: "/resources/writing/task-2/advantages-disadvantages" },
       { label: "Problem and solution essays", href: "/resources/writing/task-2/problem-solution" },
       { label: "Two-part questions", href: "/resources/writing/task-2/two-part" },
+      { label: "Recent Writing Task 2 topics this month", href: `/blog/${currentRecentPost("writing").slug}` },
+      { label: "Recent Task 1 charts, maps and processes", href: `/blog/${currentRecentPost("task1").slug}` },
+      { label: "Recent General Training letter topics", href: `/blog/${currentRecentPost("letter").slug}` },
     ],
   },
   {
@@ -179,7 +185,8 @@ const QUESTION_HUB: {
       { label: "Part 3: the abstract two-way discussion", href: "/resources/speaking#part-3-discussion" },
       { label: "Sentence banks for Speaking Part 2", href: "/templates" },
       { label: "Band descriptors: Band 6 vs 7 vs 8", href: "/blog/ielts-speaking-band-descriptors" },
-      { label: "Recent Speaking questions this cycle", href: "/blog/recent-ielts-speaking-questions-september-october-2026" },
+      { label: "Recent Speaking questions this month", href: `/blog/${currentRecentPost("speaking").slug}` },
+      { label: "All recent IELTS questions, every skill", href: "/ielts-recent-questions" },
     ],
   },
 ];
@@ -195,6 +202,9 @@ const SKILLS = [
 // Signed-in visitors are sent to /dashboard by src/proxy.ts on cookie presence,
 // before the CDN. Checking the session here made the page dynamic and put a
 // database round trip in front of every anonymous visit to the top landing page.
+// Daily, so the "this month" Speaking link follows the calendar between deploys.
+export const revalidate = 86400;
+
 export default function Home() {
   return (
     <div className="landing min-h-svh bg-paper text-ink">

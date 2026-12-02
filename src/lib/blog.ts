@@ -7,7 +7,7 @@
  * Every call-to-action points at IELTSVega; we never link to other platforms.
  */
 
-import type { BlogPost } from "./blog-types";
+import type { BlogPost, BlogSection } from "./blog-types";
 import { TOPIC_POSTS_2026 } from "./blog-2026-topics";
 import { PRACTICE_POSTS } from "./blog-practice";
 import { PARTNER_POSTS } from "./blog-partners";
@@ -36,6 +36,31 @@ function rawScoreRows(): string[][] {
 /** Re-exported so `import type { BlogPost } from "@/lib/blog"` keeps working. */
 export type { BlogPost, BlogSection } from "./blog-types";
 
+/**
+ * Shared closing block for the monthly recent-questions posts.
+ *
+ * Those posts take most of the site's search traffic (83% of non-branded
+ * clicks, Nov 2026) but linked only to each other, so none of their authority
+ * reached the evergreen test-admin pages stuck at positions 13–30 (booking,
+ * band calculator, One Skill Retake, UKVI). Readers of these posts are usually
+ * close to a test date, so these are also the next questions they have.
+ */
+const BOOKING_AND_RETAKE_SECTION: BlogSection = {
+  heading: "Booking, fees, results and retakes",
+  paragraphs: [
+    "If your test is close, the practical questions usually follow: what the test costs, how to book or move a date, how to plan the weeks before it, what your practice scores add up to, and what to do if a result falls short. These guides answer each one.",
+  ],
+  links: [
+    { label: "How to book IELTS with IDP or British Council, and what moving a date costs", href: "/blog/how-to-book-ielts-test" },
+    { label: "IELTS band score calculator: your overall band from four skill scores", href: "/ielts-band-score-calculator" },
+    { label: "IELTS One Skill Retake: re-sit one skill within 60 days", href: "/blog/ielts-one-skill-retake-guide" },
+    { label: "IELTS for UKVI vs IELTS Academic: which test a UK visa needs", href: "/blog/ielts-ukvi-vs-ielts-academic" },
+    { label: "IELTS exam fee 2026 by country, and why IELTS is so expensive", href: "/blog/ielts-exam-fee-2026" },
+    { label: "IELTS study plan: 1, 4, 8 and 12-week schedules, including UKVI", href: "/blog/ielts-4-week-study-plan" },
+    { label: "How long an IELTS remark takes, and when it is worth the fee", href: "/blog/ielts-results-trf-validity-remark" },
+  ],
+};
+
 export const POSTS: BlogPost[] = [
 
   /* ---------------------------------------------------------------- *
@@ -47,15 +72,421 @@ export const POSTS: BlogPost[] = [
    * Add a new one each month; keep publishedAt current.
    * ---------------------------------------------------------------- */
   {
+    slug: "recent-ielts-writing-task-1-topics-november-december-2026",
+    seoTitle: "Recent IELTS Writing Task 1 Topics Nov–Dec 2026",
+    title: "Recent IELTS Writing Task 1 topics: November & December 2026",
+    excerpt:
+      "IELTS Academic Writing Task 1 charts, maps and processes reported in 2026, with an overview sentence for each type and a free scored Task 1 practice.",
+    category: "Writing",
+    date: "November 2026",
+    publishedAt: "2026-11-19",
+    updatedAt: "2026-11-25",
+    readMins: 6,
+    keywords: [
+      "recent ielts writing task 1 topics 2026",
+      "ielts writing task 1 november 2026",
+      "ielts writing task 1 december 2026",
+      "ielts academic writing task 1 recent questions",
+      "ielts task 1 bar chart line graph pie chart 2026",
+      "ielts writing task 1 map and process",
+      "ielts writing task 1 practice",
+      "ielts practice",
+    ],
+    sections: [
+      { paragraphs: ["Recent IELTS Academic Writing Task 1 questions in 2026 have covered housework hours by gender, recycling rates over three decades, government spending by sector, waste per person by country, how instant noodles are made, and a town centre before and after redevelopment. Every Task 1 is one of six visual types: line graph, bar chart, pie chart, table, map or process. The subjects change, but the language each type needs does not, so a November or December test is best prepared type by type.", "Below are the visuals candidates reported this year, in our own wording, with what to compare in each. The practice link under every prompt opens a Task 1 that is scored on the four official criteria. It gives you a Task 1 of the same kind, not this exact chart."] },
+      { heading: "Task 1 visuals reported in 2026", paragraphs: ["Reported by candidates and collected by IELTS prep sites. The charts are described in our words; exact figures from the real test are not public."], table: {
+        headers: ["Visual type", "Prompt (our wording)", "What to compare"],
+        practice: { next: "/practice/writing/writing_task1_academic", label: "Write a Task 1 report, scored free", column: 1 },
+        rows: [
+          ["Bar chart", "Weekly hours spent on housework by men and women, split by whether they are employed", "Gender gap within each group, and how employment changes it"],
+          ["Line graph", "The share of household waste recycled in one country over thirty years", "The overall rise, the fastest period, any plateau"],
+          ["Pie charts", "How a government divided its spending between sectors in two different years", "The largest sector, the biggest increase and decrease"],
+          ["Table", "Waste produced per person in five countries", "Highest and lowest, then countries that are close together"],
+          ["Process", "How instant noodles are produced in a factory", "Number of stages, start and end point, the passive voice"],
+          ["Maps", "A town centre today and after a planned twenty-year redevelopment", "What is added, removed and converted"],
+          ["Line graph", "Overseas visitors to three countries between 1990 and 2020", "Which country led, when the order changed"],
+          ["Bar chart", "How commuters travelled to work in a capital city in 2000 and 2020", "The shift between transport modes over twenty years"],
+          ["Maps", "A fishing village that became a tourist resort", "Land use before and after, new roads and buildings"],
+          ["Bar chart", "Household ownership of digital devices from 2018 to 2024", "Devices that grew, devices that fell"],
+          ["Climate graph", "Monthly temperature and rainfall in three cities", "Hottest and wettest months, the city with the most variation"],
+          ["Process", "The life cycle of the honeybee", "Each stage in order, how long the cycle takes"],
+          ["Table", "Workers (men and women) and factories in the silk industry in England and Wales, 1851 to 1901", "Workforce falling while factories rose then fell; women outnumbering men throughout"],
+        ],
+      } },
+      { heading: "What the list tells you", bullets: ["Environment and spending dominate. Recycling, waste and government budgets make up a third of the reports, so learn the vocabulary of proportion: a quarter, the majority, a small fraction.", "Two of the thirteen are maps and two are processes. Candidates who only practise graphs lose time on these, because they need different language: was converted into, was replaced by, once the mixture has cooled.", "Comparison over time is in most of them. Practise past tenses with trend verbs (rose, fell, levelled off) and the prepositions that go with numbers (by 10%, to 40%)."] },
+      { heading: "The overview: the sentence that decides Task Achievement", paragraphs: ["A Task 1 answer without a clear overview cannot score above Band 5 for Task Achievement, however accurate the details. Write it second, straight after the one-sentence introduction, and give the two biggest features with no numbers.", "Line graph (recycling): \"Overall, the proportion of waste recycled rose steadily across the thirty years, with the sharpest growth in the final decade.\"", "Process (instant noodles): \"Overall, production involves eight stages, beginning with the delivery of flour and ending with sealed cups ready for sale.\"", "Maps (town centre): \"Overall, the plan would make the centre far more pedestrian-friendly, replacing the car park and main road with open public space.\""] },
+      { heading: "Task 1 in 20 minutes", bullets: ["Three minutes reading the visual: find the two biggest features before you write anything.", "One sentence of introduction, paraphrasing the title. Do not copy it.", "The overview, then two body paragraphs grouping the data logically, not one sentence per bar.", "Aim for 160–190 words. Going far past 200 costs time you need for Task 2, which is worth twice as much.", "Two minutes checking tenses: past for past data, future forms for predictions and planned maps."] },
+      { heading: "How we built this list", paragraphs: ["IELTS does not publish its Writing questions. We looked for candidate reports from October and November 2026 and found few that were specific, so this list also includes visuals candidates reported earlier in 2026. Task 1 visuals are reused across test dates, which makes earlier reports a fair guide. Treat the list as a guide to the kinds of visual in circulation, not a promise of what you will get."] },
+      { heading: "Recent questions for the other skills", paragraphs: ["The same cycle's lists:"], links: [
+        { label: "IELTS Writing Task 2 topics December 2026", href: "/blog/recent-ielts-writing-task-2-topics-december-2026" },
+        { label: "Recent IELTS General Training letter topics: November & December 2026", href: "/blog/recent-ielts-general-training-letter-topics-november-december-2026" },
+        { label: "IELTS Speaking questions December 2026", href: "/blog/recent-ielts-speaking-questions-december-2026" },
+        { label: "IELTS Writing Task 1 guide: how to reach Band 9", href: "/blog/ielts-writing-task-1-guide-band-9" },
+        { label: "All recent IELTS questions, this month", href: "/ielts-recent-questions" },
+      ] },
+      { heading: "Write a Task 1 report and get a band today", paragraphs: ["Reading model sentences is not the same as producing 170 accurate words in 20 minutes. On IELTSVega you can write an Academic Task 1 on a chart, map or process and get an instant band on Task Achievement, Coherence and Cohesion, Lexical Resource and Grammar, with notes on what is holding the score down."] },
+    ],
+    faqs: [
+      { q: "What are the recent IELTS Writing Task 1 topics in 2026?", a: "Candidates reported Academic Task 1 visuals on housework hours by gender, recycling rates over thirty years, government spending by sector, waste per person in five countries, instant noodle production, a town centre redevelopment, tourism to three countries, commuting modes and the life cycle of the honeybee." },
+      { q: "Will these charts come up in November or December 2026?", a: "No one can know. Task 1 visuals are reused across test dates, so recent reports show the kinds of chart in circulation, but the exact visual you get is confidential. Prepare all six types rather than these exact charts." },
+      { q: "Which Task 1 type is hardest?", a: "Most candidates find maps and processes harder than graphs, because they need different language: changes in land use for maps, and sequencing with the passive voice for processes. Practise at least one of each before the test." },
+      { q: "How many words should Task 1 be?", a: "At least 150. Around 160 to 190 is the sensible target in 20 minutes. Writing much more does not raise your band and takes time away from Task 2, which counts for twice as much." },
+    ],
+  },
+  {
+    slug: "recent-ielts-general-training-letter-topics-november-december-2026",
+    seoTitle: "Recent IELTS General Training Letter Topics Nov–Dec 2026",
+    title: "Recent IELTS General Training letter topics: November & December 2026",
+    excerpt:
+      "IELTS General Training Writing Task 1 letter topics reported in late 2026, with the right tone for each, a plan, an opening line and free scored practice.",
+    category: "Writing",
+    date: "November 2026",
+    publishedAt: "2026-11-19",
+    readMins: 6,
+    keywords: [
+      "recent ielts general training letter topics 2026",
+      "ielts general writing task 1 november 2026",
+      "ielts letter topics december 2026",
+      "ielts gt letter writing recent questions",
+      "ielts formal letter topics",
+      "ielts informal letter topics",
+      "ielts general training writing task 1 practice",
+      "ielts practice",
+    ],
+    sections: [
+      { paragraphs: ["Recent IELTS General Training Writing Task 1 letters reported in late 2026 include a suggestion to a library manager, a complaint to a car hire company, a complaint about a faulty online clothing order, a letter telling a friend you have moved house, a request to join a college course after the deadline, a resignation, and an application for restaurant work. Every GT letter gives you a situation and three bullet points, and you have 20 minutes and at least 150 words.", "The situations change, but the decisions do not: who you are writing to, which tone that needs, and one paragraph per bullet. Below are the reported situations in our own wording, with the tone each needs. The practice link under every situation opens a GT letter that is scored on the four official criteria. It gives you a letter of the same kind, not this exact situation."] },
+      { heading: "Letter situations reported this autumn", paragraphs: ["Reported by candidates and collected by IELTS prep sites, described in our words."], table: {
+        headers: ["Letter type", "Situation (our wording)", "Tone"],
+        practice: { next: "/practice/writing/writing_task1_general", label: "Write a GT letter, scored free", column: 1 },
+        rows: [
+          ["Suggestion", "Write to the manager of your local library suggesting improvements to its services", "Formal"],
+          ["Complaint", "Write to a car hire company about a problem with the car you rented", "Formal"],
+          ["Complaint", "Write to an online clothing shop about an order that arrived damaged or wrong", "Formal"],
+          ["Informal news", "Write to a friend telling them you have moved house and inviting them to visit", "Informal"],
+          ["Request", "Write to a college enrolment officer asking to join a course after the deadline", "Formal"],
+          ["Resignation", "Write to your manager to say you are leaving your job", "Semi-formal"],
+          ["Application", "Write to a restaurant owner applying for a part-time job", "Formal"],
+          ["Request", "Write to your landlord about a repair that has not been done", "Semi-formal"],
+          ["Apology", "Write to a friend apologising for missing an important event", "Informal"],
+        ],
+      } },
+      { heading: "Choose the tone from who you are writing to", table: {
+        headers: ["Tone", "When", "Open with", "Close with"],
+        rows: [
+          ["Formal", "A company or a person whose name you do not know", "Dear Sir or Madam,", "Yours faithfully,"],
+          ["Semi-formal", "Someone you know by name but not well: a manager, a landlord, a neighbour", "Dear Mr Patel,", "Yours sincerely,"],
+          ["Informal", "A friend or family member", "Dear Sam,", "Best wishes, / Take care,"],
+        ],
+      } },
+      { heading: "Reported situation 1: a complaint to a car hire company (formal)", paragraphs: ["Bullets you might get: describe the problem, explain how it affected your trip, say what you want the company to do.", "Plan: Paragraph 1, the booking and what went wrong (the car broke down on the second day). Paragraph 2, the effect (a missed meeting, a taxi you paid for). Paragraph 3, the action you want (a refund for two days and the taxi fare).", "Opening line: \"I am writing to complain about a car I hired from your airport branch on 3 November, which broke down on the second day of my rental.\""] },
+      { heading: "Reported situation 2: joining a course after the deadline (formal)", paragraphs: ["Bullets you might get: say which course you want to join, explain why you missed the deadline, say why you should still be accepted.", "Plan: Paragraph 1, the course and the start date. Paragraph 2, the reason (a delayed visa, a family emergency), told briefly and factually. Paragraph 3, why you would still succeed (relevant experience, willingness to catch up on missed classes).", "Opening line: \"I am writing to ask whether I could still enrol on the evening accounting course that begins on 10 November, although I have missed the application deadline.\""] },
+      { heading: "Reported situation 3: telling a friend you have moved (informal)", paragraphs: ["Bullets you might get: describe your new home, explain why you moved, invite your friend to visit.", "Plan: Paragraph 1, the new place and what you like about it. Paragraph 2, the reason (closer to work, a bigger flat). Paragraph 3, the invitation, with a date and what you will do together.", "Opening line: \"Guess what? I've finally moved, and I'm writing this from my new balcony with a view of the river.\""] },
+      { heading: "Four habits that lift a letter to Band 7", bullets: ["One paragraph per bullet point, in the order given. Missing a bullet caps Task Achievement, however good the English.", "State the purpose in the first sentence. The reader should know why you are writing before line two.", "Keep the tone consistent. A formal complaint that slips into \"anyway, hope you're well\" loses marks for register.", "Aim for 160–180 words in 20 minutes, and keep five minutes at the end of the hour for Task 2."] },
+      { heading: "How we built this list", paragraphs: ["IELTS does not publish its Writing questions. These situations come from candidate reports collected by IELTS prep sites in autumn 2026. Where a report was only a fragment, we kept the situation and wrote the bullets ourselves. GT letters reuse the same situations across test dates, so treat this as a guide to the letter types in circulation, not a promise of what you will get."] },
+      { heading: "More on GT letters and other recent questions", links: [
+        { label: "How to write the General Training letter, with model letters", href: "/blog/ielts-letter-writing" },
+        { label: "IELTS Writing Task 2 topics December 2026", href: "/blog/recent-ielts-writing-task-2-topics-december-2026" },
+        { label: "Recent IELTS Writing Task 1 topics: November & December 2026", href: "/blog/recent-ielts-writing-task-1-topics-november-december-2026" },
+        { label: "IELTS Speaking questions December 2026", href: "/blog/recent-ielts-speaking-questions-december-2026" },
+        { label: "All recent IELTS questions, this month", href: "/ielts-recent-questions" },
+      ] },
+      { heading: "Write a letter and get a band today", paragraphs: ["Knowing the openings is the easy part. On IELTSVega you can write a General Training letter and get an instant band on Task Achievement, Coherence and Cohesion, Lexical Resource and Grammar, including whether your tone matches the situation."] },
+    ],
+    faqs: [
+      { q: "What are the recent IELTS General Training letter topics?", a: "Candidates reported letters in late 2026 suggesting library improvements, complaining to a car hire company and an online clothing shop, telling a friend about moving house, asking to join a college course late, resigning from a job, applying for restaurant work, asking a landlord for a repair and apologising to a friend." },
+      { q: "How do I know whether a GT letter should be formal or informal?", a: "From who you are writing to. A company or someone whose name you do not know needs a formal letter (Dear Sir or Madam, Yours faithfully). Someone you know by name but not well needs semi-formal (Dear Mr Patel, Yours sincerely). A friend or relative needs informal." },
+      { q: "Are these the real GT letters for November and December 2026?", a: "No. Live IELTS questions are confidential. These are situations candidates reported after their tests, and the same kinds of situation come back with different details." },
+      { q: "How long should a General Training letter be?", a: "At least 150 words. Around 160 to 180 is a good target in 20 minutes, which leaves the remaining 40 minutes for Task 2, which counts for twice as much." },
+    ],
+  },
+  {
+    slug: "recent-ielts-reading-topics-november-december-2026",
+    seoTitle: "Recent IELTS Reading Topics Nov–Dec 2026 (Academic)",
+    title: "Recent IELTS Reading topics: November & December 2026",
+    excerpt:
+      "IELTS Academic Reading passage topics reported in autumn 2026, the question types that came with them, and how to prepare for a November or December test.",
+    category: "Reading",
+    date: "November 2026",
+    publishedAt: "2026-11-16",
+    readMins: 6,
+    keywords: [
+      "recent ielts reading topics 2026",
+      "ielts reading topics november 2026",
+      "ielts reading topics december 2026",
+      "recent ielts reading passages",
+      "ielts reading actual test 2026",
+      "ielts academic reading topics 2026",
+      "ielts reading recent exam passages",
+      "ielts reading practice test",
+      "ielts practice",
+    ],
+    sections: [
+      { paragraphs: ["IELTS Academic Reading passages reported by candidates in October and November 2026 include the cane toad problem in Australia, Jean Piaget and child development, memory champions, future food supply and traditional Māori fish hooks. Earlier this cycle, candidates reported passages on dolls through history, bird migration and moving sand dunes. Reading passages are reused across test dates and countries, so any of these can come up again in November or December.", "This page lists the reported topics, the question types they usually carry, and a short plan for the weeks before your test. You will not get the same passage you read here, because the exact texts are confidential. What you can prepare is the type of text and the question types."] },
+      { heading: "Reading passages reported this autumn", paragraphs: ["Reported by candidates and collected by IELTS prep sites. Titles are descriptive, not the official passage names."], table: {
+        headers: ["Reported topic", "Passage type", "Question types to expect"],
+        rows: [
+          ["Cane toads in Australia", "Science / ecology problem", "True / False / Not Given, summary completion"],
+          ["Jean Piaget and child development", "Biography and theory", "Matching features (researchers to ideas), multiple choice"],
+          ["Memory champions and memory techniques", "Psychology research", "Yes / No / Not Given, sentence completion"],
+          ["Future food supply", "Argument on a global issue", "Matching headings, multiple choice"],
+          ["Māori fish hooks", "History and archaeology", "Matching information, note or table completion"],
+          ["Dolls through the ages", "Cultural history", "True / False / Not Given, short answers"],
+          ["Bird migration", "Natural science", "Diagram or flow-chart completion, multiple choice"],
+          ["Living (moving) sand dunes", "Earth science", "Sentence completion, matching information"],
+        ],
+        practice: { next: "/practice/reading", label: "Do a timed Reading passage, scored free", column: 0 },
+      } },
+      { heading: "What the reported topics tell you", bullets: ["Science and natural history dominate. At least half of the reported passages are about animals, ecology or the earth, so read popular science, not just news.", "One passage in each test is usually about a person or a theory (Piaget this cycle). Those passages bring matching features: link a researcher to the claim they made.", "Psychology research passages (memory, learning, behaviour) tend to carry Yes / No / Not Given, which is about the writer's claims, not facts.", "Historical passages (fish hooks, dolls) often use matching information: which paragraph contains a detail. Read the questions first and scan for names, dates and places."] },
+      { heading: "A two-week plan for a November or December test", table: {
+        headers: ["Days", "Focus", "Task"],
+        rows: [
+          ["1–3", "Timing", "One passage a day in exactly 20 minutes, including the time to write answers"],
+          ["4–6", "Weakest question type", "Find the type you get wrong most often and do 15 questions of only that type"],
+          ["7–9", "Science texts", "One popular-science article a day; write a one-line summary of each paragraph"],
+          ["10–12", "Full tests", "Two full 60-minute Reading tests with no pauses"],
+          ["13–14", "Review", "For every wrong answer, find the exact line in the text that gives the right one"],
+        ],
+      } },
+      { heading: "How we built this list", paragraphs: ["IELTS does not publish its passages. This list comes from candidate reports collected by IELTS prep sites in September to November 2026. Where two sites reported the same topic, we kept it; where only one did, we kept it only if it matched a recurring passage type. Treat it as a guide to the kinds of texts in circulation, not a list of guaranteed passages."] },
+      { heading: "Recent questions for the other skills", paragraphs: ["The same cycle's lists for the other skills:"], links: [
+        { label: "Recent IELTS Writing Task 1 topics: November & December 2026", href: "/blog/recent-ielts-writing-task-1-topics-november-december-2026" },
+        { label: "Recent IELTS General Training letter topics: November & December 2026", href: "/blog/recent-ielts-general-training-letter-topics-november-december-2026" },
+        { label: "All recent IELTS questions, this month", href: "/ielts-recent-questions" },
+        { label: "IELTS Speaking questions December 2026", href: "/blog/recent-ielts-speaking-questions-december-2026" },
+        { label: "IELTS Writing Task 2 topics December 2026", href: "/blog/recent-ielts-writing-task-2-topics-december-2026" },
+        { label: "Recent IELTS Listening topics: November & December 2026", href: "/blog/recent-ielts-listening-topics-november-december-2026" },
+        { label: "IELTS Reading tips to improve your score fast", href: "/blog/ielts-reading-tips-improve-score" },
+      ] },
+      BOOKING_AND_RETAKE_SECTION,
+      { heading: "Practise Reading under exam timing", paragraphs: ["Knowing the topics helps, but Reading is lost on time. On IELTSVega you can take full Academic and General Training Reading passages with every official question type, timed like the real test, and see exactly which question types cost you marks."] },
+    ],
+    faqs: [
+      { q: "What are the recent IELTS Reading topics in 2026?", a: "Candidates reported Academic passages in autumn 2026 on cane toads in Australia, Jean Piaget and child development, memory champions, future food supply, Māori fish hooks, dolls through history, bird migration and moving sand dunes. Science and natural history make up most of the list." },
+      { q: "Do IELTS Reading passages repeat?", a: "Yes. The same tests are used on different dates and in different countries, which is why candidate reports from one month are useful for the next. You will not see the exact text in advance, but the type of passage and its question types repeat." },
+      { q: "Are these the real IELTS Reading passages for December 2026?", a: "No one can know that. These are topics candidates reported after their tests. Any site claiming to have the real December passages is guessing or breaking IELTS rules." },
+      { q: "Is General Training Reading included?", a: "This list is for Academic Reading, which is what candidates report most. General Training Sections 1 and 2 use everyday and workplace texts such as notices, adverts and policies, and Section 3 is a longer general-interest text." },
+    ],
+  },
+  {
+    slug: "recent-ielts-listening-topics-november-december-2026",
+    seoTitle: "Recent IELTS Listening Topics Nov–Dec 2026 (Parts 1–4)",
+    title: "Recent IELTS Listening topics: November & December 2026",
+    excerpt:
+      "What comes up in each IELTS Listening part in November and December 2026, why 'real test' videos are not real, and a two-week plan before your test.",
+    category: "Listening",
+    date: "November 2026",
+    publishedAt: "2026-11-16",
+    readMins: 6,
+    keywords: [
+      "recent ielts listening topics 2026",
+      "ielts listening topics november 2026",
+      "ielts listening topics december 2026",
+      "ielts listening actual test 2026",
+      "recent ielts listening test",
+      "ielts listening part 1 topics",
+      "ielts listening part 4 topics",
+      "ielts listening practice test",
+      "ielts practice",
+    ],
+    sections: [
+      { paragraphs: ["Unlike Speaking cue cards, IELTS Listening topics are not reported reliably month by month. The recordings are reused across dates, and candidates remember the situation (a hotel booking, a campus tour, a lecture on a natural process) far better than the questions. What does stay the same is the shape of each part. For a November or December 2026 test, prepare for the situations below, because every Listening test follows them.", "One warning first. The YouTube videos titled 'real November 2026 IELTS Listening test with answers' are practice tests recorded by the channel. They can be useful practice, but they are not the actual exam, and their difficulty often does not match it."] },
+      { heading: "What comes up in each part", table: {
+        headers: ["Part", "Situation", "Typical topics", "Question types"],
+        rows: [
+          ["Part 1", "Two people, an everyday transaction", "Booking a hotel or venue, joining a club or gym, renting a flat, a job enquiry, reporting lost property", "Form or note completion: names, numbers, dates, addresses"],
+          ["Part 2", "One speaker, an everyday talk", "A guided tour, a facility or museum orientation, a local event, volunteering information", "Map or plan labelling, multiple choice, matching"],
+          ["Part 3", "Students and a tutor discussing study", "A group assignment, a research project, feedback on a presentation, choosing a topic", "Multiple choice, matching opinions to people"],
+          ["Part 4", "A lecture on an academic subject", "A natural process (how an island formed), animal behaviour, a history of a technology or material, urban design", "Note, sentence or flow-chart completion"],
+        ],
+        practice: { next: "/practice/listening", label: "Take a timed Listening test, scored free", column: 0 },
+      } },
+      { heading: "Where marks are lost in each part", bullets: ["Part 1: spelling and numbers. A misspelt name or street is wrong, and so is writing 15 for 50. Practise letters and numbers spoken fast.", "Part 2: maps. Learn the direction language (opposite, to the left of the entrance, at the far end) before the test, not during it.", "Part 3: distractors. Speakers often suggest an answer and then reject it. Wait for the agreement, not the first option mentioned.", "Part 4: no break in the middle. Read all the questions in Part 4 before it starts, and follow the headings in the notes so you never lose your place."] },
+      { heading: "A two-week plan for a November or December test", table: {
+        headers: ["Days", "Focus", "Task"],
+        rows: [
+          ["1–3", "Part 1 accuracy", "Two Part 1 recordings a day; check every spelling and number"],
+          ["4–6", "Maps and plans", "Three map-labelling tasks; learn the direction words you miss"],
+          ["7–9", "Parts 3 and 4", "One of each a day; for every wrong answer, find the distractor in the transcript"],
+          ["10–12", "Full tests", "Two full 30-minute tests, audio played once, answers written as you go"],
+          ["13–14", "Review", "List your three most common errors and do one targeted section for each"],
+        ],
+      } },
+      { heading: "How we built this guide", paragraphs: ["We looked for candidate reports of Listening topics from October and November 2026 and found too few to list honestly. So this page describes what every Listening test contains, based on the official test format, and the topics that have recurred across years of reported tests. If reliable reports appear, we will add them here."] },
+      { heading: "Recent questions for the other skills", paragraphs: ["The same cycle's lists for the other skills:"], links: [
+        { label: "Recent IELTS Writing Task 1 topics: November & December 2026", href: "/blog/recent-ielts-writing-task-1-topics-november-december-2026" },
+        { label: "Recent IELTS General Training letter topics: November & December 2026", href: "/blog/recent-ielts-general-training-letter-topics-november-december-2026" },
+        { label: "All recent IELTS questions, this month", href: "/ielts-recent-questions" },
+        { label: "IELTS Speaking questions December 2026", href: "/blog/recent-ielts-speaking-questions-december-2026" },
+        { label: "IELTS Writing Task 2 topics December 2026", href: "/blog/recent-ielts-writing-task-2-topics-december-2026" },
+        { label: "Recent IELTS Reading topics: November & December 2026", href: "/blog/recent-ielts-reading-topics-november-december-2026" },
+        { label: "IELTS Listening strategies that actually work", href: "/blog/ielts-listening-strategies" },
+      ] },
+      BOOKING_AND_RETAKE_SECTION,
+      { heading: "Practise Listening the way the test plays it", paragraphs: ["Listening is a skill you build by doing it under test conditions. On IELTSVega the audio plays once, exactly like exam day, across all four parts and 40 questions, and you get your band and the questions you missed straight away."] },
+    ],
+    faqs: [
+      { q: "What are the recent IELTS Listening topics in 2026?", a: "Listening topics are not reported reliably by month, but every test follows the same pattern: an everyday booking or enquiry in Part 1, a tour or orientation talk in Part 2, a student discussion in Part 3 and an academic lecture in Part 4." },
+      { q: "Are the 'real IELTS Listening test November 2026' videos real?", a: "No. They are practice tests made by the channels that post them. Real IELTS recordings are confidential. The videos can still be useful practice if the difficulty is close to the real test." },
+      { q: "Do IELTS Listening tests repeat?", a: "Recordings are reused across dates and countries, which is why candidates in different places sometimes describe the same situation. You will not know which one you will get, so prepare for each part's situation rather than a specific recording." },
+      { q: "Which Listening part is the hardest?", a: "For most candidates, Part 4, because it is a single academic lecture with no pause in the middle. Part 1 is where easy marks are lost to spelling and numbers." },
+    ],
+  },
+  {
+    slug: "recent-ielts-speaking-questions-december-2026",
+    seoTitle: "IELTS Speaking Questions December 2026 (Parts 1–3)",
+    title: "IELTS Speaking questions December 2026: cue cards, Part 1 & 3",
+    excerpt:
+      "IELTS Speaking questions for December 2026: the last month of the Sept–Dec cue card pool, with Part 1 topics, Part 3 questions and model answers.",
+    category: "Speaking",
+    date: "November 2026",
+    publishedAt: "2026-11-16",
+    readMins: 8,
+    keywords: [
+      "ielts speaking questions december 2026",
+      "ielts cue cards december 2026",
+      "ielts speaking topics december 2026",
+      "ielts speaking questions december 2026 with answers",
+      "ielts speaking part 1 questions december 2026",
+      "ielts speaking forecast december 2026",
+      "ielts speaking cue cards september to december 2026",
+      "ielts cue cards january 2027",
+      "latest ielts speaking topics 2026",
+      "ielts practice",
+    ],
+    sections: [
+      { paragraphs: ["If your IELTS Speaking test is in December 2026, you will almost certainly get a Part 2 cue card from the pool that opened in September. December is the last month of the September–December cycle, so the cards below have now been reported for three months and are the safest ones to prepare. Cue cards are widely reported to change in January, so a test on or after 1 January 2027 may draw on a new pool.", "This page covers the cards most reported this cycle that our November page did not, with Part 1 topics, Part 3 questions and model answers. Use both pages together: the pool is the same."] },
+      { heading: "What December means for your preparation", bullets: ["Part 2: no new pool is expected before January. Every card reported since September is still in play, so December is the best-documented month of the cycle.", "Person cards are the most reported type this cycle. Have at least two people stories ready.", "Part 1: the opener (work or study, home, hometown) never changes. The short topic frames after it rotate more often, so expect one you have not seen.", "Part 3: follows your cue card topic, so it depends on which card you get.", "Testing in early January? See the section near the end: prepare this pool, but practise unfamiliar cards too."] },
+      { heading: "Part 2 cue cards to prepare for December 2026", paragraphs: ["These cards appear across this cycle's published cue card banks, which are built from candidate reports. They are grouped by type, because one well-prepared story usually covers two or three cards of the same type."], table: {
+        headers: ["Type", "Cue card (our wording)", "One story that covers it"],
+        practice: { next: "/practice/speaking/speaking_part2", label: "Record a cue card, scored free", column: 1 },
+        rows: [
+          ["Person", "Describe a person you met only once and would like to know better.", "Someone on a train, at a wedding or at a workshop"],
+          ["Person", "Describe someone older than you whom you admire.", "A grandparent, a senior colleague or a neighbour"],
+          ["Person", "Describe a happy person you know.", "A friend or relative whose mood lifts a room"],
+          ["Person", "Describe a person who is very well organised.", "A manager, a sibling or a classmate with a system"],
+          ["Experience", "Describe a time you helped someone in your community.", "Helping a neighbour, a stranger or a local event"],
+          ["Experience", "Describe a time you were very busy.", "Exam season, a family wedding, a launch at work"],
+          ["Experience", "Describe a time you changed your mind about something.", "A food, a person, a career plan"],
+          ["Object", "Describe something you bought that you did not use much.", "Gym equipment, a gadget, clothes worn once"],
+          ["Place", "Describe a quiet place you like to go to.", "A library, a park bench, a temple, a rooftop"],
+          ["Place", "Describe a city you would like to live in for a short time.", "A city you have visited or read about"],
+          ["Activity", "Describe a skill you would like to learn that takes a long time.", "An instrument, a language, driving, coding"],
+          ["Media", "Describe a website or app you use often.", "A map, banking, video or learning app"],
+        ],
+      } },
+      { heading: "Part 2 model answer: a person you met only once", paragraphs: ["Card: Describe a person you met only once and would like to know better. You should say who this person was, where you met them, what you talked about, and explain why you would like to know them better.", "Model: \"Last spring I was on a long train journey from Ahmedabad to Delhi, and the woman in the seat opposite me turned out to be a retired engineer who had helped build bridges in the north-east. We started talking because I was struggling with a crossword, and she quietly gave me three answers in a row. For the next few hours she told me about working in remote areas in the eighties, where her team sometimes waited weeks for a single spare part. What struck me was how practical she was. Every story ended with what she had learned, not with what had gone wrong. We got off at different stations and, rather stupidly, I never asked for her number. I'd like to know her better because I'm studying civil engineering myself, and I think one more conversation with her would teach me more than a semester of lectures.\"", "Why it works: a clear setting, one specific detail (the crossword), a reason that links back to the speaker's own life, and natural phrases such as 'what struck me was' instead of memorised ones."] },
+      { heading: "Part 1 topics for December 2026", paragraphs: ["After the work, study and home questions, expect two short topic frames. These have been reported this cycle:"], bullets: ["Headphones: do you use headphones often? When do you not like using them?", "Teachers: did you have a favourite teacher at school? What made them good?", "Emails and letters: do you write emails or letters? Have you ever received a handwritten letter?", "Social media: which apps do you use most? Do you spend too much time on them?", "Weekends: what did you do last weekend? Are weekends different now from when you were a child?", "Gifts: do you like receiving gifts? What was the last gift you bought?", "Cold weather: do you like winter? What do people in your country do when it is cold?"] },
+      { heading: "Part 1 model answer", paragraphs: ["Q: Did you have a favourite teacher at school?", "Model: \"Yes, my maths teacher in Class 10. She never just gave us the formula. She made us work out why it worked first, which was frustrating at the time, but it's the reason I still enjoy numbers.\"", "One answer, one reason, one detail. About 20 seconds is the right length for Part 1."] },
+      { heading: "Part 3 questions to expect in December", paragraphs: ["Part 3 takes your cue card topic and asks about society, not you. Likely follow-ups for this cycle's cards:"], bullets: ["People and strangers: is it easier to make friends now than in the past? Should children be taught to talk to strangers?", "Older people: what can young people learn from older generations? Do older people get enough respect today?", "Happiness: does money make people happier? Why are some people naturally more positive?", "Organisation: is being organised a skill you can learn? Do schools teach time management well enough?", "Community: why do fewer people know their neighbours today? Should volunteering be compulsory for students?", "Shopping: why do people buy things they do not need? Has online shopping made this worse?"] },
+      { heading: "Part 3 model answer", paragraphs: ["Q: What can young people learn from older generations?", "Model: \"I'd say patience more than anything. Older people grew up without instant everything, so they tend to plan further ahead and are less thrown by setbacks. My grandparents saved for years to buy their first scooter, and that attitude to money is something a lot of people my age could use. That said, it isn't one-way. Young people are often better at adapting to new technology, so the best families are the ones where the learning goes in both directions.\"", "Structure: answer, reason, example, counterpoint. That pattern lifts Fluency and Coherence without sounding rehearsed."] },
+      { heading: "Testing in early January 2027?", paragraphs: ["Cue cards are widely reported to refresh at the start of January, though IELTS never confirms the date. If your test is in the first weeks of January, prepare this pool anyway, because carried-over cards are common in a new cycle. Then spend a third of your practice on cards you have never seen, with a strict one-minute prep, so an unfamiliar card does not throw you. We will publish the January 2027 list once candidates start reporting the new pool."] },
+      { heading: "A seven-day plan if your test is in December", table: {
+        headers: ["Day", "Focus", "Task"],
+        rows: [
+          ["1", "Stories", "Write one-line notes for five stories: two people, an experience, a place, an object"],
+          ["2", "Part 2", "Record the two person cards above with one minute to prepare and two minutes to speak"],
+          ["3", "Part 1", "Answer every Part 1 frame above in about 20 seconds each"],
+          ["4", "Part 3", "Answer five Part 3 questions using answer, reason, example, counterpoint"],
+          ["5", "November pool", "Record two cards from our November list, since the pool is the same"],
+          ["6", "Full test", "One full mock: Part 1, a fresh cue card and Part 3, timed, without stopping"],
+          ["7", "Review", "Listen back, score yourself on the four criteria and fix the weakest one"],
+        ],
+      } },
+      { heading: "How we built this forecast", paragraphs: ["Nobody outside IELTS knows the December questions in advance. This list is drawn from the September–December 2026 cue card banks published by IELTS prep sites, which are built from candidate reports, and we chose cards that cover the most common card types. It is a forecast, not a leak. Use it to prepare stories, not to memorise scripts."] },
+      { heading: "Earlier this cycle", paragraphs: ["December uses the same pool as September, October and November, so work through those cards as well."], links: [
+        { label: "IELTS Speaking questions November 2026", href: "/blog/recent-ielts-speaking-questions-november-2026" },
+        { label: "Recent IELTS Speaking questions: September & October 2026", href: "/blog/recent-ielts-speaking-questions-september-october-2026" },
+        { label: "IELTS Writing Task 2 topics December 2026", href: "/blog/recent-ielts-writing-task-2-topics-december-2026" },
+        { label: "Recent IELTS Listening topics: November & December 2026", href: "/blog/recent-ielts-listening-topics-november-december-2026" },
+        { label: "Recent IELTS Reading topics: November & December 2026", href: "/blog/recent-ielts-reading-topics-november-december-2026" },
+      ] },
+      BOOKING_AND_RETAKE_SECTION,
+      { heading: "Practise December's cue cards with instant band scores", paragraphs: ["Reading a cue card list will not raise your band. Speaking does. On IELTSVega you can record Part 1, 2 and 3 answers with the built-in one-minute Part 2 prep timer, then get an instant band on Fluency, Vocabulary, Grammar and Pronunciation, so you know which of the four is costing you marks before test day."] },
+    ],
+    faqs: [
+      { q: "What are the IELTS Speaking questions for December 2026?", a: "No one can give you the exact questions, because live IELTS questions are confidential. December is the last month of the September to December cycle, so the cue cards reported since September, such as a person you met once, someone older you admire or a quiet place you like, are the ones to prepare." },
+      { q: "Do IELTS cue cards change in December?", a: "Not usually. Part 2 cue cards are widely reported to refresh in January, May and September, so a December test normally draws on the pool that started in September. IELTS does not confirm these dates." },
+      { q: "Will the cue cards change in January 2027?", a: "A new pool is widely expected from January, based on the pattern candidates have reported for years. Some cards usually carry over, so prepare the September–December pool and also practise unfamiliar cards." },
+      { q: "Is there a PDF of IELTS Speaking questions for December 2026 with answers?", a: "Any PDF claiming to hold the real December questions is guessing. A topic list with model answers is the honest version. Do not memorise the answers, because examiners are trained to spot rehearsed speech and it lowers your Fluency score." },
+      { q: "How many cue cards should I prepare for December?", a: "Prepare five strong stories rather than fifty answers: two people, an experience, a place and an object cover most of this cycle's cards with small changes." },
+    ],
+  },
+  {
+    slug: "recent-ielts-writing-task-2-topics-december-2026",
+    seoTitle: "IELTS Writing Task 2 Topics December 2026",
+    title: "IELTS Writing Task 2 topics December 2026: recent essay questions",
+    excerpt:
+      "IELTS Writing Task 2 topics for December 2026, from themes candidates reported in November, grouped by question type with essay plans.",
+    category: "Writing",
+    date: "November 2026",
+    publishedAt: "2026-11-16",
+    updatedAt: "2026-11-25",
+    readMins: 5,
+    keywords: [
+      "ielts writing task 2 topics december 2026",
+      "ielts essay topics december 2026",
+      "recent ielts essay questions december 2026",
+      "ielts writing task 2 questions december 2026 with answers",
+      "ielts writing task 2 topics 2026",
+      "latest ielts writing topics",
+      "ielts writing task 2 sample",
+      "ielts essay questions",
+      "ielts practice",
+    ],
+    sections: [
+      { paragraphs: ["IELTS Writing Task 2 topics for December 2026 are best predicted from what candidates reported in November: class sizes in education, animal extinction, the media and national culture, advertising, renting versus owning a home, artificial intelligence and jobs, attention spans, renewable energy and practical skills at school. Task 2 has no fixed rotation the way Speaking does, so the most useful preparation is a bank of arguments for each recurring theme. Below are the themes, a representative question for each in our own wording, and plans for three of them."] },
+      { heading: "Themes reported in November, to prepare for December", table: {
+        headers: ["Theme", "Representative question (our wording)", "Question type"],
+        practice: { next: "/practice/writing/writing_task2", label: "Write a Task 2 essay, scored free", column: 1 },
+        rows: [
+          ["Class size", "Some say small classes are essential for learning a language. Others think class size makes little difference. Discuss both views.", "Discussion"],
+          ["Extinction", "Some people think the extinction of animal species is a natural process and humans should not try to prevent it. To what extent do you agree?", "Opinion"],
+          ["Media and culture", "Films and TV shared across the world are making countries less different from each other. Is this a positive or negative development?", "Positive / negative"],
+          ["Advertising", "Advertising has a strong influence on what people buy. What are the effects of this, and should it be controlled?", "Two-part"],
+          ["Housing", "In some countries owning a home is seen as essential, while in others most people rent. What are the advantages and disadvantages of each?", "Advantages / disadvantages"],
+          ["AI and jobs", "Artificial intelligence will replace most human workers. To what extent do you agree?", "Opinion"],
+          ["Attention spans", "Many people now struggle to concentrate for long periods. What are the causes, and what can be done?", "Cause / solution"],
+          ["Renewable energy", "Governments should spend more on renewable energy than on other public services. To what extent do you agree?", "Opinion"],
+          ["Life skills", "Schools should teach practical skills such as cooking and managing money instead of only academic subjects. Do you agree?", "Opinion"],
+          ["Crime", "Some believe criminals are born, while others think crime is caused by environment and upbringing. Discuss both views.", "Discussion"],
+          ["Games and devices", "Entertainment such as video games on phones and handheld devices is harmful to individuals and to society. To what extent do you agree?", "Opinion"],
+        ],
+      } },
+      { heading: "Reported theme 1: AI and jobs (opinion)", paragraphs: ["\"Some people believe artificial intelligence will eventually replace most human workers. To what extent do you agree or disagree?\"", "Plan: Introduction, a clear partial-disagree position. Body 1, the case for: routine work such as data entry, basic customer service and simple translation is already being automated. Body 2, why 'most' goes too far: jobs built on judgement, care and physical skill (nursing, teaching, plumbing) are hard to automate, and new technology tends to create roles as well as remove them. Conclusion, AI will change most jobs but replace a minority.", "Band 8 opening: \"Artificial intelligence is already doing work that once needed a person, from answering bank queries to drafting simple reports. However, while it will reshape almost every job, I disagree that it will replace most workers.\""] },
+      { heading: "Reported theme 2: renting versus owning (advantages / disadvantages)", paragraphs: ["\"In some countries, owning a home is considered very important, while in others most people rent. What are the advantages and disadvantages of each?\"", "Plan: Body 1, owning: security, freedom to change the home, an asset to pass on; but a large debt and less freedom to move for work. Body 2, renting: flexibility, no maintenance costs, easier to move cities; but rising rents, no long-term asset and less control. Answer both halves of the question in roughly equal depth, or Task Response suffers."] },
+      { heading: "Reported theme 3: extinction as a natural process (opinion)", paragraphs: ["\"Some people say the extinction of animal species is a natural process and that humans should not try to stop it. To what extent do you agree?\"", "Plan: Disagree. Body 1, today's extinctions are mostly caused by humans (habitat loss, hunting, pollution), so calling them natural is misleading. Body 2, species matter to people directly, through pollination, food chains and medicines, so protecting them protects us. Concede in one sentence that conservation money is limited and must be spent where it works."] },
+      { heading: "Turning a theme into a band 7+ essay", bullets: ["Name the question type before you plan. A two-part question needs both parts answered, and an advantages question needs both sides.", "Give each theme two arguments and one concrete example, in your own notes, so you never start from nothing in the exam.", "State your position in the introduction and keep it the same to the end. A changing position costs Task Response marks.", "Spend five minutes planning. A clear plan saves more time than it costs."] },
+      { heading: "Earlier topics", paragraphs: ["Task 2 themes repeat across months, so the November list is still worth working through."], links: [
+        { label: "Recent IELTS Writing Task 1 topics: November & December 2026", href: "/blog/recent-ielts-writing-task-1-topics-november-december-2026" },
+        { label: "Recent IELTS General Training letter topics: November & December 2026", href: "/blog/recent-ielts-general-training-letter-topics-november-december-2026" },
+        { label: "All recent IELTS questions, this month", href: "/ielts-recent-questions" },
+        { label: "IELTS Writing Task 2 topics November 2026", href: "/blog/recent-ielts-writing-task-2-topics-november-2026" },
+        { label: "Recent IELTS Writing Task 2 topics: September & October 2026", href: "/blog/recent-ielts-writing-task-2-topics-september-october-2026" },
+        { label: "IELTS Speaking questions December 2026", href: "/blog/recent-ielts-speaking-questions-december-2026" },
+        { label: "Recent IELTS Reading topics: November & December 2026", href: "/blog/recent-ielts-reading-topics-november-december-2026" },
+        { label: "Recent IELTS Listening topics: November & December 2026", href: "/blog/recent-ielts-listening-topics-november-december-2026" },
+      ] },
+      BOOKING_AND_RETAKE_SECTION,
+      { heading: "Write December's essays and get a band instantly", paragraphs: ["A plan is the easy part. Writing 260 clear words in 40 minutes is where bands are lost. On IELTSVega you can write a Task 2 essay on any of these themes and get an instant band on Task Response, Coherence and Cohesion, Lexical Resource and Grammar, with notes on exactly what is holding the score down."] },
+    ],
+    faqs: [
+      { q: "What are the IELTS Writing Task 2 topics for December 2026?", a: "IELTS does not publish its questions, so no list is official. Based on what candidates reported in November 2026, expect themes such as class size, animal extinction, the media and culture, advertising, renting versus owning, AI and jobs, attention spans, renewable energy and life skills at school." },
+      { q: "Do IELTS Writing topics change in December?", a: "Not on a fixed schedule. Unlike Speaking cue cards, Task 2 has no reported rotation. The same broad themes return with different wording, which is why preparing by theme works better than collecting monthly lists." },
+      { q: "Are these the real IELTS essay questions for December?", a: "No. They are representative questions we wrote around the themes candidates reported. Anyone selling the real December questions is guessing or breaking IELTS rules." },
+      { q: "How should I practise Task 2 before a December test?", a: "Write one timed essay every two days on a different theme from the table, then check it against the four criteria. Feedback matters more than volume: ten essays with the same mistake only teach the mistake." },
+    ],
+  },
+  {
     slug: "recent-ielts-speaking-questions-november-2026",
     seoTitle: "IELTS Speaking Questions November 2026 (Parts 1–3)",
     title: "IELTS Speaking questions November 2026: cue cards, Part 1 & 3",
     excerpt:
       "IELTS Speaking questions for November 2026 tests: the Part 2 cue cards still in the Sept–Dec pool, Part 1 topics, Part 3 questions and model answers.",
     category: "Speaking",
-    date: "October 2026",
+    date: "November 2026",
     publishedAt: "2026-10-27",
-    readMins: 8,
+    updatedAt: "2026-11-23",
+    readMins: 9,
     keywords: [
       "ielts speaking questions november 2026",
       "ielts cue cards november 2026",
@@ -70,9 +501,13 @@ export const POSTS: BlogPost[] = [
     ],
     sections: [
       { paragraphs: ["If your IELTS Speaking test is in November 2026, you will most likely get a Part 2 cue card from the pool that opened in September, not a brand-new set. Cue cards are widely reported to change in January, May and September, so November sits in the middle of the September–December cycle. Below are the cue cards, Part 1 topics and Part 3 questions to prepare for November, with model answers. IELTS never publishes live questions. This is a forecast built from this cycle's published cue card banks, not an official list."] },
+      { heading: "Late-November update: what candidates actually reported", paragraphs: ["Updated 23 November 2026. With most of November's tests done, the reports confirm the forecast: no new pool arrived, and the cards below are still the ones to prepare. The one shift is in card type. Person cards were reported more often than any other type this month, especially a person you met only once, someone older you admire, a happy person and a very organised person. If your test is in the last week of November, prepare two person stories alongside the object and experience stories on this page.", "From 1 December, use our December page. It is the same September–December pool, with the person cards and the Part 1 frames reported in November added, and a note on what to do if your test falls in early January 2027, when cue cards are widely reported to refresh."], links: [
+        { label: "IELTS Speaking questions December 2026", href: "/blog/recent-ielts-speaking-questions-december-2026" },
+      ] },
       { heading: "What changes in November, and what does not", bullets: ["Part 2 cue cards: no new pool is expected. The cards reported since September should keep appearing until the end of December.", "Part 1: the opener (work or study, home, hometown) never changes. The two short topic frames after it rotate more often, so expect a few you have not seen in any list.", "Part 3: always follows from your Part 2 card. Prepare the card well and Part 3 has a predictable direction.", "Wording: the topic repeats, the sentence does not. A card about 'an object you value' may arrive as 'something you own that you would never sell'."] },
       { heading: "Part 2 cue cards to prepare for November 2026", paragraphs: ["These cards appear in this cycle's published cue card banks and forecasts. They are grouped by type, because one well-prepared story usually covers two or three cards of the same type."], table: {
         headers: ["Type", "Cue card (our wording)", "One story that covers it"],
+        practice: { next: "/practice/speaking/speaking_part2", label: "Record a cue card, scored free", column: 1 },
         rows: [
           ["Object", "Describe something you own that is important to you.", "A gift, a watch, a phone or a notebook with a history"],
           ["Object", "Describe a gift you gave someone that they liked.", "Same object story, told from the giver's side"],
@@ -107,10 +542,12 @@ export const POSTS: BlogPost[] = [
       } },
       { heading: "How we built this forecast", paragraphs: ["Nobody outside IELTS knows the November questions in advance. This list is drawn from the September–December 2026 cue card banks and forecasts published by IELTS prep sites, which are themselves built from candidate reports, and we chose cards that cover the most common card types. It is a forecast, not a leak. Use it to prepare stories and ideas, not to memorise answers."] },
       { heading: "Earlier this cycle", paragraphs: ["The September and October cards are still in use, so work through those as well."], links: [
+        { label: "IELTS Speaking questions December 2026", href: "/blog/recent-ielts-speaking-questions-december-2026" },
         { label: "Recent IELTS Speaking questions: September & October 2026", href: "/blog/recent-ielts-speaking-questions-september-october-2026" },
         { label: "IELTS Writing Task 2 topics November 2026", href: "/blog/recent-ielts-writing-task-2-topics-november-2026" },
         { label: "Recent IELTS Speaking questions: July 2026", href: "/blog/recent-ielts-speaking-questions-july-2026" },
       ] },
+      BOOKING_AND_RETAKE_SECTION,
       { heading: "Practise November's cue cards with instant band scores", paragraphs: ["Reading a cue card list will not raise your band. Speaking does. On IELTSVega you can record Part 1, 2 and 3 answers with the built-in one-minute Part 2 prep timer, then get an instant band on Fluency, Vocabulary, Grammar and Pronunciation, so you know which of the four is costing you marks before test day."] },
     ],
     faqs: [
@@ -146,6 +583,7 @@ export const POSTS: BlogPost[] = [
       { paragraphs: ["IELTS Writing Task 2 topics for November 2026 are best predicted from what candidates reported in October: industry and pollution, cities and migration, poverty, education access, health and exercise, public services and the media. Task 2 has no fixed rotation the way Speaking does, so the most useful preparation is a bank of arguments for each recurring theme. Below are the themes, a representative question for each, and three worked plans with Band 8 openings. These are questions we have written around reported themes. IELTS never releases its real exam questions."] },
       { heading: "Themes reported in October, to prepare for November", table: {
         headers: ["Theme", "Representative question (our wording)", "Question type"],
+        practice: { next: "/practice/writing/writing_task2", label: "Write a Task 2 essay, scored free", column: 1 },
         rows: [
           ["Pollution and industry", "Should industries that pollute most pay higher taxes, or are there better ways to cut pollution?", "Discussion"],
           ["Cities and migration", "More people are moving from the countryside to cities. What problems does this cause, and how can they be solved?", "Problem / solution"],
@@ -165,10 +603,15 @@ export const POSTS: BlogPost[] = [
       { heading: "Reported theme 3: university and success (discussion)", paragraphs: ["\"Some people think a university education is essential for success. Others believe people can be successful without one. Discuss both views and give your opinion.\"", "Plan: Body 1, why a degree matters: professions such as medicine and law require one, and graduates tend to earn more over a career. Body 2, other routes: apprenticeships, technical trades and online learning, and well-known founders without degrees. Conclusion: a degree is essential for some careers but is only one route to success.", "Band 8 opening: \"While a degree remains the only way into professions such as medicine or law, I would argue that success in most fields depends more on skills and persistence than on a university certificate.\""] },
       { heading: "Turning a theme into a band 7+ essay", bullets: ["Name the question type before you plan. A discussion question that gets only your opinion loses Task Response marks, however good the English.", "Give each theme two arguments and one concrete example, written in your own notes, so you are never thinking of ideas from nothing in the exam.", "State your position in the introduction and keep it the same through the conclusion. Changing your mind halfway is the most common Task Response mistake.", "Keep to 260–290 words and 40 minutes: 5 to plan, 30 to write, 5 to check articles, plurals and verb tenses."] },
       { heading: "Earlier topics", paragraphs: ["Task 2 themes repeat across months, so the September and October list is still worth working through."], links: [
+        { label: "Recent IELTS Writing Task 1 topics: November & December 2026", href: "/blog/recent-ielts-writing-task-1-topics-november-december-2026" },
+        { label: "Recent IELTS General Training letter topics: November & December 2026", href: "/blog/recent-ielts-general-training-letter-topics-november-december-2026" },
+        { label: "All recent IELTS questions, this month", href: "/ielts-recent-questions" },
+        { label: "IELTS Writing Task 2 topics December 2026", href: "/blog/recent-ielts-writing-task-2-topics-december-2026" },
         { label: "Recent IELTS Writing Task 2 topics: September & October 2026", href: "/blog/recent-ielts-writing-task-2-topics-september-october-2026" },
         { label: "IELTS Speaking questions November 2026", href: "/blog/recent-ielts-speaking-questions-november-2026" },
         { label: "Recent IELTS Writing Task 2 topics: July 2026", href: "/blog/recent-ielts-writing-task-2-topics-july-2026" },
       ] },
+      BOOKING_AND_RETAKE_SECTION,
       { heading: "Write November's essays and get a band instantly", paragraphs: ["A plan is the easy part. Writing 260 clear words in 40 minutes is where bands are lost. On IELTSVega you can write a Task 2 essay on any of these themes and get an instant band on Task Response, Coherence and Cohesion, Lexical Resource and Grammar, with notes on exactly what is holding the score down."] },
     ],
     faqs: [
@@ -509,7 +952,7 @@ export const POSTS: BlogPost[] = [
       "How to structure IELTS Academic Writing Task 1: how to write a high-scoring overview, describe data accurately, and reach Band 9, with a full model answer.",
     category: "Writing",
     date: "July 2026",
-    updatedAt: "2026-09-14",
+    updatedAt: "2026-11-26",
     readMins: 10,
     keywords: [
       "ielts writing",
@@ -530,6 +973,7 @@ export const POSTS: BlogPost[] = [
       { heading: "The overview is where marks are won or lost", paragraphs: ["Without a clear overview you are capped at Band 5 for Task Achievement, no matter how accurate your figures are. The overview zooms out: what's the highest, the lowest, the overall direction, the biggest gap? Signal it with \"Overall, …\" so the examiner can't miss it."] },
       { heading: "Language for describing data", bullets: ["Increase: rose, climbed, surged, grew, went up.", "Decrease: fell, declined, dropped, plummeted, decreased.", "Stability: remained stable, held steady, plateaued, levelled off.", "Degree + speed: a sharp rise, a gradual decline, a slight increase, a dramatic fall.", "Vary your grammar: \"Sales rose sharply\" (verb + adverb) and \"There was a sharp rise in sales\" (adjective + noun)."] },
       { heading: "Band 9 model answer (line graph: coffee vs tea consumption)", paragraphs: ["Introduction: \"The line graph illustrates how much coffee and tea were consumed per person in a European country between 2000 and 2020.\"", "Overview: \"Overall, coffee consumption rose steadily across the period and overtook tea, which had been the more popular drink at the start but declined consistently by the end.\"", "Body 1: \"In 2000, tea was clearly dominant at around 4 kg per person, compared with just 2 kg for coffee. Tea then fell gradually, dipping below 3 kg by 2010 and reaching roughly 2 kg by 2020.\"", "Body 2: \"Coffee, meanwhile, climbed steadily throughout, passing tea at approximately 3 kg around 2012 before peaking at about 4.5 kg in 2020. More than double its starting figure.\""] },
+      { heading: "Band 9 model answers for every Task 1 chart type", paragraphs: ["The line graph above is one of seven Task 1 types, and each one rewards a slightly different overview. A line graph wants the overall trend; a pie chart wants the biggest and smallest shares; a process wants the number of stages and where it starts and ends; a map wants the most visible change. Each guide below has a full Band 9 model answer, the paragraph plan behind it, and the language that type needs."], bullets: ["Line graph: trends over time, with the overall direction in the overview.", "Bar chart: comparisons between categories, grouped rather than listed bar by bar.", "Pie chart: proportions, led by the largest and smallest segments.", "Table: the highest, lowest and any clear pattern, never every number.", "Process diagram: stages in order, in the passive, with the stage count in the overview.", "Map: what was added, removed or moved, in past or present perfect tenses.", "Mixed charts: one overview that connects both visuals."], links: [{ label: "Band 9 line graph model answer", href: "/resources/writing/task-1/line-graph" }, { label: "Band 9 bar chart model answer", href: "/resources/writing/task-1/bar-chart" }, { label: "Band 9 pie chart model answer", href: "/resources/writing/task-1/pie-chart" }, { label: "Band 9 table model answer", href: "/resources/writing/task-1/table" }, { label: "Band 9 process diagram model answer", href: "/resources/writing/task-1/process-diagram" }, { label: "Band 9 map model answer", href: "/resources/writing/task-1/map" }, { label: "Band 9 mixed charts model answer", href: "/resources/writing/task-1/mixed-charts" }, { label: "Linking words for Task 1, by chart type", href: "/blog/ielts-linking-words" }] },
       { heading: "Timing and word count", paragraphs: ["Spend no more than 20 minutes on Task 1 and leave 40 for Task 2 (it's worth twice the marks). Write at least 150 words, under-length answers are penalised, but don't pad; examiners reward selection of key features, not every tiny detail."] },
       { heading: "Task 1 vs Task 2: don't confuse them", paragraphs: ["Task 1 is a factual description (150+ words, 20 minutes); Task 2 is an argumentative essay (250+ words, 40 minutes) worth double. If you're short on time, protect Task 2. A strong essay lifts your Writing band more than a perfect Task 1."] },
       { heading: "Practise with instant band feedback", paragraphs: ["Task 1 improves fastest when you write under time and get specific feedback on your overview and data accuracy. On IELTSVega you can practise real Academic Task 1 charts (and General Training letters), then get instant AI band scoring against all four criteria, so you know exactly which paragraph is costing you marks before test day."] },
@@ -707,7 +1151,7 @@ export const POSTS: BlogPost[] = [
       "Paper-based IELTS is being withdrawn from mid-2026. What you can book instead, computer vs Writing on Paper vs IELTS Online, and how to pick your format.",
     category: "Basics",
     date: "July 2026",
-    updatedAt: "2026-10-09",
+    updatedAt: "2026-11-26",
     readMins: 10,
     keywords: [
       "ielts computer or paper",
@@ -724,12 +1168,14 @@ export const POSTS: BlogPost[] = [
       { heading: "What's the same in every format", paragraphs: ["The four skills, the question types, the timing and the marking are identical. IELTS's own research on the move found scores comparable across formats, both overall and within each band, so a Band 7 on computer means exactly what a Band 7 on paper meant. Speaking is a live interview with a human examiner whichever version you book."] },
       { heading: "Computer vs the old paper test: what actually changed", paragraphs: ["Most comparisons you will find online, including Reddit threads, forum answers and videos from 2023 and 2024, were written when both formats ran side by side. They describe the experience accurately. They just no longer describe a choice. This is what moving from paper to computer changes for you on test day."], table: { caption: "Old paper-based IELTS against IELTS on computer", headers: ["", "Old paper-based test", "IELTS on computer"], rows: [["Listening audio", "Usually loudspeakers for the whole room", "Your own headphones, volume set by you"], ["Checking Listening answers", "10 minutes to transfer answers to a sheet", "About 2 minutes to check, because answers are typed as you go"], ["Reading", "Whole passage on a printed page, annotate freely", "Split screen, with on-screen highlighting and notes"], ["Writing", "Handwritten, words counted by you", "Typed, with a live word count and free editing"], ["Results", "About 13 days", "Often 3 to 5 days"], ["Test dates", "Often monthly, filling early", "Several a week, sometimes several a day"]] } },
       { heading: "Writing on Paper: the one handwriting option left", paragraphs: ["Writing on Paper is a version of the computer test, not a return of the paper test. Listening and Reading run on screen exactly as normal, and only Writing Task 1 and Task 2 are handwritten. It exists because some candidates genuinely write faster by hand, and it is offered only at selected centres in selected markets, so check your centre's booking page before you plan around it.", "What you give up is the live word count and free editing, and possibly some results speed, since handwritten scripts can take longer to mark. One more rule matters if things go badly: a One Skill Retake has to be taken in the same delivery mode as the original test, so if you handwrote Writing, a Writing retake is handwritten too."], links: [{ label: "Writing on Paper in detail: what you gain and what you give up", href: "/blog/ielts-writing-on-paper-option" }, { label: "IELTS One Skill Retake: rules and when it is worth it", href: "/blog/ielts-one-skill-retake-guide" }] },
+      { heading: "IELTS on paper vs computer in Peru", paragraphs: ["Peru follows the same global change. IELTS on Computer is the standard format at test centres in Lima and Arequipa, and the full paper-based test is being withdrawn there as it is everywhere else. Plan your preparation around the computer test.", "Be careful with older pages. Several Peruvian pages that rank for this question, including provider pages written in 2020 and 2021, still describe paper and computer as equal choices. Treat the booking system as the authority: if a paper session is not offered when you register, it is not available, whatever an article says.", "Writing on Paper, where you handwrite only the Writing section, is offered in some markets. It has not been confirmed for Peru, so ask the centre before you rely on it. IELTS for UKVI is computer-only in Peru, as in every other country."], bullets: ["Booking in Peru: check the session list for Academic or General Training and the format shown at registration.", "Preparing in Peru: practise Reading on screen and Writing on a keyboard, under time, because that is the format you will sit.", "An old paper result from Peru stays valid for its normal two years. The format change does not cancel it."] },
       { heading: "Can you type fast enough?", paragraphs: ["This is now the real format decision, between the standard test and Writing on Paper, and it is rarely asked directly. Task 2 is 250 words in 40 minutes and Task 1 is 150 words in 20. If you type at around 25 words per minute or better, the computer is comfortably faster than handwriting and you gain time for planning and checking. Below that, typing itself starts eating the time you need for the actual writing.", "The counter-argument is real too. On screen you can restructure a paragraph without rewriting the page, the word count is displayed for you, and no examiner ever has to decipher your handwriting. Many candidates with mediocre typing still do better on computer for those reasons alone.", "Test it rather than guessing. Write one full Task 2 answer by hand against the clock, then write another on a keyboard, and compare both the time and how much of it went on the writing rather than the mechanics. Typing speed is also the most fixable variable here: ten minutes of daily drills for two weeks moves most people from the low 20s past 35 words per minute."], links: [{ label: "Free IELTS typing test: check your speed and exam pace", href: "/ielts-typing-test" }] },
       { heading: "What the computer test room is like", bullets: ["Individual headphones for Listening, so the volume is yours and room noise is not your problem.", "Smaller rooms with fewer candidates than the old paper halls.", "An on-screen timer that counts down each section for you.", "Paper for notes and planning in every section, even though answers are typed.", "Speaking is a face-to-face interview with an examiner, sometimes on the same day and sometimes on a separate day close to it."] },
       { heading: "Which should you choose?", paragraphs: ["Neither version is marked more generously. Choose on how you work, what you need the score for, and what your centre offers."], table: { caption: "Picking your IELTS format in 2026", headers: ["Choose", "If"], rows: [["IELTS on computer", "You type at about 25 words per minute or better, need results in days, need IELTS for UKVI, or want the widest choice of dates"], ["IELTS on computer with Writing on Paper", "You clearly write faster and more legibly by hand, your centre offers it, and you do not need IELTS for UKVI"], ["IELTS Online", "You need Academic only, every university you are applying to accepts it in writing, and no visa depends on the result"], ["Waiting for a paper date", "Not a realistic option in most countries from mid-2026"]] } },
       { heading: "Practise the way you'll test", paragraphs: ["Whichever version you book, Listening and Reading will be on a screen, so prepare on one. IELTSVega runs entirely in your browser with a typed Writing editor and word count, on-screen Listening and Reading with highlighting, and full timed mock tests that mirror the computer-delivered experience, plus instant AI band scores on Writing and Speaking so you know where you stand before test day."], links: [{ label: "What the computer-delivered screen actually looks like", href: "/blog/computer-delivered-ielts-guide" }, { label: "When your results arrive and how long they stay valid", href: "/blog/ielts-results-trf-validity-remark" }] },
     ],
     faqs: [
+      { q: "Can I take IELTS on paper in Peru?", a: "Plan on computer. The full paper-based test is being withdrawn in Peru as part of the 2026 global change, and IELTS on Computer is the standard format at centres in Lima and Arequipa. Writing on Paper has not been confirmed for Peru, so check the session list when you book. Older Peruvian pages that still list paper as an equal option predate the change." },
       { q: "Is paper-based IELTS still available in 2026?", a: "Not as a full paper test in most markets. IELTS announced that paper delivery ends from mid-2026, with timing set market by market, and that all tests move to computer. In selected markets you can still handwrite the Writing section through the 'Writing on Paper' option, while Listening and Reading are on screen." },
       { q: "Is computer-delivered IELTS easier than paper-based?", a: "Neither is easier. The questions, marking criteria and band scales are identical, and IELTS's research found scores comparable across formats overall and within each band. The differences are practical: headphones, typed answers, a live word count and faster results." },
       { q: "Can I handwrite my essay on computer-delivered IELTS?", a: "Only if your centre offers Writing on Paper, which is available in selected markets. On the standard computer test, Writing is typed and you get paper for notes and planning only. Writing on Paper is not offered for IELTS for UKVI." },
@@ -888,6 +1334,7 @@ export const POSTS: BlogPost[] = [
         links: [
           { label: "IELTS exam fee 2026: what the test costs in each country", href: "/blog/ielts-exam-fee-2026" },
           { label: "IELTS slot booking: how to find an available date fast", href: "/blog/ielts-exam-dates-slot-booking-2026" },
+          { label: "When to book IELTS for 2027: a date for every intake", href: "/blog/when-to-book-ielts-2027" },
           { label: "IELTS on computer or paper: which format to book", href: "/blog/ielts-online-vs-paper-based" },
           { label: "IELTS Academic vs General Training: which version you need", href: "/blog/ielts-academic-vs-general-training" },
           { label: "IELTS for UKVI vs IELTS Academic: when you need UKVI", href: "/blog/ielts-ukvi-vs-ielts-academic" },
@@ -1141,7 +1588,7 @@ export const POSTS: BlogPost[] = [
     excerpt: "The 9-band scale, how each section is marked, how the overall band is averaged and rounded, and where the rounding rule quietly costs people half a band.",
     category: "Scoring",
     date: "July 2026",
-    updatedAt: "2026-09-14",
+    updatedAt: "2026-11-26",
     readMins: 6,
     /**
      * TARGETING: the METHOD — criteria, weighting, rounding.
@@ -1187,6 +1634,34 @@ export const POSTS: BlogPost[] = [
         },
       },
       {
+        heading: "Know three scores? What the fourth skill needs",
+        paragraphs: [
+          "If you already have three of your four bands, from a test or from mocks, this is the score the last skill needs for each overall band. It uses the official rule: add the four, divide by four, and round to the nearest half band, with .25 and .75 rounding up.",
+        ],
+        table: {
+          caption: "Minimum band in the fourth skill. Computed with the IELTS rounding rule. — means the overall band cannot be reached even with a 9.",
+          headers: ["Your three scores", "For 6.5 overall", "For 7.0 overall", "For 7.5 overall"],
+          rows: [
+            ["6.5 + 6.5 + 7.5", "4.5", "6.5", "8.5"],
+            ["6.5 + 6.5 + 6.0", "6.0", "8.0", "—"],
+            ["6.0 + 6.5 + 6.5", "6.0", "8.0", "—"],
+            ["6.0 + 6.0 + 6.5", "6.5", "8.5", "—"],
+            ["6.0 + 6.0 + 6.0", "7.0", "9.0", "—"],
+            ["7.0 + 7.0 + 7.0", "4.0", "6.0", "8.0"],
+            ["7.5 + 7.5 + 7.0", "3.0", "5.0", "7.0"],
+            ["7.5 + 7.5 + 6.5", "3.5", "5.5", "7.5"],
+            ["7.5 + 7.5 + 6.0", "4.0", "6.0", "8.0"],
+            ["7.5 + 7.5 + 5.5", "4.5", "6.5", "8.5"],
+          ],
+        },
+        bullets: [
+          "The overall band is only half the requirement. Most universities and visas also set a minimum in each skill, often 6.0 or 6.5, so a 3.5 that the arithmetic allows would still fail the application.",
+          "Four scores you already have: 8.0 + 8.0 + 8.0 + 7.5 averages 7.875 and rounds to 8.0; 7.0 + 7.0 + 7.0 + 6.5 averages 6.875 and rounds to 7.0; 6.5 + 6.5 + 7.5 + 6.0 averages 6.625 and rounds to 6.5; 6.0 + 6.5 + 6.5 + 6.0 averages 6.25 and rounds up to 6.5.",
+          "An average such as 5.875 rounds to 6.0, because it is nearer 6.0 than 5.5.",
+        ],
+        links: [{ label: "IELTS band score calculator: enter four skills, get your overall band", href: "/ielts-band-score-calculator" }],
+      },
+      {
         heading: "Why one weak skill is worth fixing first",
         paragraphs: ["Because the overall band is a mean, half a band anywhere moves the average by 0.125, and the rounding boundaries sit close together. Take the third row above: 7.0, 7.0, 6.5, 6.0 gives an overall 6.5. Lifting Speaking alone from 6.0 to 6.5 makes the average 6.75, which rounds up to a 7.0 overall. The same half-band added to Listening instead, taking it from 7.0 to 7.5, produces an average of 6.75 as well — so either works, but the weak skill is almost always the cheaper place to find it.", "This is also why chasing your strongest skill is a poor strategy. Going from 7.0 to 8.0 in Reading, which is hard, moves the overall by the same amount as going from 6.0 to 7.0 in Speaking, which for most candidates is considerably easier."],
       },
@@ -1216,6 +1691,7 @@ export const POSTS: BlogPost[] = [
     ],
     faqs: [
       { q: "Is Band 6.5 a good IELTS score?", a: "Band 6.5 shows a competent user and is enough for many undergraduate courses and some visa routes. However, competitive universities and professional registrations often ask for 7.0 or higher, so check your specific requirement." },
+      { q: "How do I count my IELTS score?", a: "Add your four section bands (Listening, Reading, Writing and Speaking), divide by four, and round to the nearest half band. An average ending in .25 rounds up to the next half band and one ending in .75 rounds up to the next whole band. For example, 6.5 + 6.5 + 7.5 + 6.0 = 26.5, divided by four is 6.625, which rounds to 6.5." },
       { q: "How is the overall IELTS band calculated?", a: "It's the average of your four skill bands (Listening, Reading, Writing, Speaking), rounded to the nearest half-band. An average ending in .25 rounds up to the next half-band and .75 rounds up to the next whole band." },
       { q: "Can I raise my IELTS band quickly?", a: "Yes, because the overall band is an average, lifting your single weakest skill by half a band is often the fastest route. Fixing careless Listening/Reading errors and adding a clear Writing structure are the quickest wins." },
       { q: "What does an IELTS average of 6.25 round to?", a: "6.5. An average ending in .25 is rounded up to the next half-band. So skill bands of 6.5, 6.5, 6.0 and 6.0 average 6.25 and are reported as an overall 6.5." },
@@ -1252,12 +1728,12 @@ export const POSTS: BlogPost[] = [
   },
   {
     slug: "ielts-4-week-study-plan",
-    seoTitle: "IELTS Study Plan: 1, 4, 8 and 12-Week Schedules",
+    seoTitle: "IELTS Study Plan: 1, 4, 8 & 12-Week Schedules, Incl. UKVI",
     title: "IELTS study plan: how long you need, and a schedule for each timeframe",
     excerpt: "Pick the IELTS study plan that matches your band gap: one week, four, eight or twelve. With a weekly timetable, a UKVI section and what to settle first.",
     category: "Study plan",
     date: "July 2026",
-    updatedAt: "2026-09-19",
+    updatedAt: "2026-11-26",
     readMins: 12,
     keywords: ["ielts study plan", "ielts practice", "ielts study timetable", "ielts ukvi study plan", "ielts exam", "band ielts", "ielts preparation schedule", "ielts writing", "ielts speaking", "listening ielts"],
     sections: [
@@ -1275,7 +1751,8 @@ export const POSTS: BlogPost[] = [
       { heading: "The 12-week plan, when the gap is 1.5 bands or more", paragraphs: ["The mistake at this range is starting with test technique. If your English is a band and a half below target, technique polishes a number that is not there yet. Weeks 1 to 4 go on general English: daily reading and listening for range and speed, systematic vocabulary, and the grammar structures that Writing Task 2 actually needs.", "Weeks 5 to 8 introduce the test: format, question types, and one timed section per skill per week. Weeks 9 to 12 are the four-week plan run properly — drilling, productive skills under time, then full mocks.", "Re-test with a full mock at week 4 and week 8. If the gap has not narrowed by week 8, extend rather than compress; sitting the test early to 'see how it goes' costs a fee and tells you what the mock already told you."] },
       { heading: "Your weekly timetable", paragraphs: ["Adapt this rather than following it exactly. The light column is a realistic weekday load alongside work or study; the intensive column is for candidates preparing full time."], table: { caption: "A week of IELTS preparation", headers: ["Day", "Focus", "Light", "Intensive"], rows: [["Monday", "Listening", "30 min", "60 min"], ["Tuesday", "Reading", "45 min", "90 min"], ["Wednesday", "Writing Task 2", "60 min", "2 hours"], ["Thursday", "Speaking", "30 min", "60 min"], ["Friday", "Writing Task 1 and error log", "45 min", "90 min"], ["Saturday", "One full timed section", "60 min", "Full mock"], ["Sunday", "Review, vocabulary, rest", "30 min", "60 min"]] } },
       { paragraphs: ["Ninety minutes of focused work beats four hours of unfocused reading, and consistency beats volume. Protect the Saturday block whatever else slips: stamina under exam conditions is a separate skill from accuracy on individual questions, and it is the one that collapses first on test day."] },
-      { heading: "If you are taking IELTS for UKVI", paragraphs: ["The preparation is identical. IELTS for UKVI tests the same content under the same band descriptors, and your study plan does not change because of it. What changes is administrative, and it is worth settling in week 0 rather than week 4.", "You must book at a centre approved to deliver UKVI tests, the identity and security requirements are stricter, and the Test Report Form is marked as a UKVI test. Check whether your route needs Academic or General Training, and confirm the per-skill minimum, which is where most UKVI applications actually fail. An at-home test does not qualify: IELTS Online cannot be used where a UKVI-approved test is required."], links: [{ label: "Which UKVI test you need, and the scores the UK asks for", href: "/blog/ielts-ukvi-vs-ielts-academic" }] },
+      { heading: "If you are taking IELTS for UKVI: a 6-week schedule", paragraphs: ["The content is identical. IELTS for UKVI tests the same four skills under the same band descriptors, so your practice material does not change. Two things do change the plan: UK visas set a minimum in every skill rather than an overall band, and the booking rules are stricter. So a UKVI study schedule is built around your weakest skill, not your average.", "Start by finding your route's minimum in the table, then compare it with a timed mock. The gap between your lowest skill and that minimum decides how long you need."], table: { caption: "UK visa English levels on IELTS for UKVI. Confirm against your visa's own guidance on gov.uk before you book.", headers: ["Visa route", "Level", "IELTS for UKVI needs"], rows: [["Student visa, degree level", "CEFR B2", "5.5 in each skill (your university may ask for more)"], ["Student visa, below degree level", "CEFR B1", "4.0 in each skill"], ["Skilled Worker visa", "CEFR B2", "5.5 in each skill"], ["Family visa (partner or parent)", "CEFR A1", "IELTS Life Skills A1 (Speaking and Listening only)"], ["Settlement and citizenship", "CEFR B1", "IELTS Life Skills B1, unless you already meet it another way"]] }, links: [{ label: "Which UKVI test you need, and the scores the UK asks for", href: "/blog/ielts-ukvi-vs-ielts-academic" }] },
+      { heading: "Week by week: the UKVI plan", table: { caption: "Six weeks for a candidate within about one band of the minimum in their weakest skill. Add two weeks per extra half band in that skill.", headers: ["Week", "Focus", "Done when"], rows: [["0", "Confirm your visa route, Academic or General Training, and the per-skill minimum. Book at a UKVI-approved centre.", "You have a test date and the exact minimum written down"], ["1", "One full timed mock. Record a band per skill and mark every skill below the minimum.", "You know which skill is the real risk"], ["2–3", "Two-thirds of your time on the weakest skill, by question type. One timed section of each other skill per week.", "Weakest skill reaches the minimum once under time"], ["4", "Second full mock in the format you booked. Writing and Speaking marked against the four criteria.", "Every skill at or above the minimum"], ["5", "Repeat the weakest skill under time; Speaking out loud daily; one Writing task a day.", "Minimum reached in three timed attempts in a row"], ["6", "Light practice, ID and test-day admin, sleep. No new material.", "Same passport as your booking, and the venue checked"]] }, bullets: ["Your average does not matter for a UKVI visa. A 7.0 overall with 5.0 in Writing fails a B2 route that a flat 5.5 passes.", "Book the UKVI version only. A standard IELTS result is not accepted where a UKVI-approved test is required, and IELTS Online never is.", "Bring the identity document you booked with. UKVI centres photograph you and check ID at every stage."] },
       { heading: "Daily habits that compound", bullets: ["Practise Listening with a single play, never replaying.", "Keep an error log and review it before each session.", "Read/listen to English daily for range and speed.", "Sit at least two full mock tests before the real exam."], links: [{ label: "Question-type reading practice", href: "/resources/reading" }, { label: "Sit a full timed mock", href: "/signup" }] },
     ],
     faqs: [
@@ -1291,3 +1768,53 @@ export const POSTS: BlogPost[] = [
 ];
 
 export const POST_BY_SLUG = Object.fromEntries(POSTS.map((p) => [p.slug, p])) as Record<string, BlogPost>;
+
+/* ---------------------------------------------------------------- *
+ * Monthly "recent questions" posts go stale on a schedule. The slug
+ * carries the month(s) the list is for ("…-september-october-2026"),
+ * so the month a post stops being current is derived, never hand-kept:
+ * the blog page shows an "out of date" pointer on expired lists and the
+ * homepage always links the list for this month.
+ * ---------------------------------------------------------------- */
+export type RecentKind = "speaking" | "writing" | "task1" | "letter" | "listening" | "reading";
+
+const RECENT_PREFIX: Record<RecentKind, string> = {
+  speaking: "recent-ielts-speaking-questions-",
+  writing: "recent-ielts-writing-task-2-topics-",
+  task1: "recent-ielts-writing-task-1-topics-",
+  letter: "recent-ielts-general-training-letter-topics-",
+  listening: "recent-ielts-listening-topics-",
+  reading: "recent-ielts-reading-topics-",
+};
+const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+
+/** Kind and last covered month (year*12 + monthIndex) of a recent-questions post, or null. */
+export function recentInfo(slug: string): { kind: RecentKind; lastMonth: number } | null {
+  for (const kind of Object.keys(RECENT_PREFIX) as RecentKind[]) {
+    if (!slug.startsWith(RECENT_PREFIX[kind])) continue;
+    const parts = slug.slice(RECENT_PREFIX[kind].length).split("-");
+    const year = Number(parts.pop());
+    const month = MONTHS.indexOf(parts.pop() ?? "");
+    if (!Number.isFinite(year) || month < 0) return null;
+    return { kind, lastMonth: year * 12 + month };
+  }
+  return null;
+}
+
+const monthNow = (now: Date) => now.getUTCFullYear() * 12 + now.getUTCMonth();
+
+/** The list a candidate testing now should read: the earliest one still covering this month, else the newest. */
+export function currentRecentPost(kind: RecentKind, now = new Date()): BlogPost {
+  const lists = POSTS.map((p) => ({ p, info: recentInfo(p.slug) }))
+    .filter((x): x is { p: BlogPost; info: { kind: RecentKind; lastMonth: number } } => x.info?.kind === kind)
+    .sort((a, b) => a.info.lastMonth - b.info.lastMonth);
+  return (lists.find((x) => x.info.lastMonth >= monthNow(now)) ?? lists[lists.length - 1]).p;
+}
+
+/** For an expired recent-questions post, the current list to send readers to; null when the post is still current. */
+export function supersedingRecentPost(slug: string, now = new Date()): BlogPost | null {
+  const info = recentInfo(slug);
+  if (!info || info.lastMonth >= monthNow(now)) return null;
+  const current = currentRecentPost(info.kind, now);
+  return current.slug === slug ? null : current;
+}

@@ -1,8 +1,18 @@
 import Link from "next/link";
 
 import { RecordHeader, type RecordTab } from "@/components/student-record/record-header";
+import { pauseEndsAt } from "@/lib/account-status";
 import type { AdminStudentSubject } from "@/lib/admin";
-import { formatDate } from "@/lib/format-date";
+import { formatDate, formatDateTime } from "@/lib/format-date";
+
+/** For an automatic pause only: when it lifts by itself (at their next sign-in). */
+function pauseNote(s: { deactivatedAt: Date | null; deactivationReason: string | null }): string {
+  const ends = pauseEndsAt(s);
+  if (!ends) return "";
+  return ends > new Date()
+    ? `. Lifts automatically at their first sign-in after ${formatDateTime(ends) ?? "—"}, or press Enable now.`
+    : ". The 48 hours are up: it lifts at their next sign-in.";
+}
 
 /**
  * The top of every console page about one candidate — overview, practice, mock
@@ -57,6 +67,7 @@ export function AdminStudentHeader({
           <p className="mt-1 text-xs text-danger">
             Disabled {formatDate(student.deactivatedAt) ?? "—"}
             {student.deactivationReason ? ` — ${student.deactivationReason}` : ""}
+            {pauseNote(student)}
           </p>
         )
       }

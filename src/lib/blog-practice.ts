@@ -50,7 +50,7 @@ export const PRACTICE_POSTS: BlogPost[] = [
       { heading: "6. Does it show progress by skill, over time?", paragraphs: ["Your overall band is the average of four skills, rounded to the nearest half band, so the fastest route up is almost always lifting your weakest skill. You cannot do that if the platform only shows you today's score.", "Look for a history view with a band per skill across attempts. It answers the only question that matters mid-preparation: is the thing I have been working on for two weeks actually moving?"] },
       { heading: "7. How much can you do before paying?", paragraphs: ["A platform confident in its scoring lets you test the scoring. If you cannot get at least one real Writing or Speaking band out of it before entering a card, that is a signal about the scoring, not about the business model.", "Equally, be suspicious of \"completely free forever\" platforms with AI marking. Marking Writing and Speaking properly costs money per submission, and something has to pay for it, usually your data or the quality of the model doing the marking."] },
       { heading: "8. Is the content accurate, or scraped?", bullets: ["Check a Reading passage for the tell-tale signs of scraped content: broken figure references, missing charts, odd line breaks mid-sentence.", "Check that Academic Task 1 questions actually include the chart. A surprising number of platforms give you the prompt text with no image, which is not the task.", "Check Listening audio quality and whether accents vary. Real IELTS uses British, Australian, North American and other accents deliberately.", "Check that answer keys explain why, not just what. An answer key without explanations cannot teach you the pattern."] },
-      { heading: "9. Does it cost less than one exam fee?", paragraphs: ["Keep the economics in proportion. IELTS costs somewhere between USD 230 and 490 depending on your country. A preparation platform is worth it if it meaningfully reduces the chance of paying that twice. If a platform costs more than the exam, it needs to be doing something remarkable to justify it, and almost none of them are."] },
+      { heading: "9. Does it cost less than one exam fee?", links: [{ label: "IELTS exam fee 2026: what the test costs in each country", href: "/blog/ielts-exam-fee-2026" }], paragraphs: ["Keep the economics in proportion. IELTS costs somewhere between USD 230 and 490 depending on your country. A preparation platform is worth it if it meaningfully reduces the chance of paying that twice. If a platform costs more than the exam, it needs to be doing something remarkable to justify it, and almost none of them are."] },
       { heading: "The twenty-minute test", paragraphs: ["Sign up for the free tier. Write one Task 2 essay you know is mediocre, deliberately: a clear position but thin development, and repetitive vocabulary. Submit it.", "If the platform comes back with a band per criterion, marks Task Response down for under-developed ideas, and tells you specifically which paragraph lacks support, it understands IELTS. If it comes back with a generic score and a compliment, close the tab. You have learned what you needed in twenty minutes and it cost you nothing."] },
       { heading: "What we built, and why", paragraphs: ["IELTSVega is built to pass its own checklist: instant AI band scoring on Writing and Speaking against all four official criteria, practice broken down to individual question types, full timed mock tests in a computer-delivered interface, 15,000+ Academic and General Training questions, and a per-skill progress history so you can see which band is moving. It is free to start, so you can run the twenty-minute test above on it before deciding anything."] },
     ],
@@ -85,7 +85,7 @@ export const PRACTICE_POSTS: BlogPost[] = [
     ],
     sections: [
       { paragraphs: ["You can prepare a long way for IELTS without paying anyone. You cannot prepare all the way. Knowing exactly where the free line sits saves you both money and the more expensive mistake of assuming free material has told you your real band.", "Here is what is genuinely free and worth using, what free versions structurally cannot do, and how to sequence a preparation plan that spends as little as possible."] },
-      { heading: "What is genuinely free and genuinely good", bullets: ["Official sample tests from the British Council, IDP and Cambridge. These are the real thing, with real answer keys, and they are free. Start here and do not skip them.", "The official band descriptors, published in full. Reading the Writing and Speaking descriptors is free and worth more than most paid courses.", "Free Listening and Reading practice on almost any reputable platform. These auto-mark against a key, so they cost nothing to serve, and a good free Listening test is as useful as a paid one.", "Free tiers that include a limited number of scored Writing or Speaking submissions. This is where free tiers get genuinely valuable.", "English input: podcasts, documentaries, broadsheet journalism. Free, unlimited, and the only thing that raises your actual English level rather than your test technique."], links: [{ label: "Free IELTS band score calculator", href: "/ielts-band-score-calculator" }, { label: "Free IELTS typing test for computer-delivered Writing", href: "/ielts-typing-test" }] },
+      { heading: "What is genuinely free and genuinely good", bullets: ["Official sample tests from the British Council, IDP and Cambridge. These are the real thing, with real answer keys, and they are free. Start here and do not skip them.", "The official band descriptors, published in full. Reading the Writing and Speaking descriptors is free and worth more than most paid courses.", "Free Listening and Reading practice on almost any reputable platform. These auto-mark against a key, so they cost nothing to serve, and a good free Listening test is as useful as a paid one.", "Free tiers that include a limited number of scored Writing or Speaking submissions. This is where free tiers get genuinely valuable.", "English input: podcasts, documentaries, broadsheet journalism. Free, unlimited, and the only thing that raises your actual English level rather than your test technique."], links: [{ label: "IELTS study plan: a weekly timetable for 1, 4, 8 or 12 weeks", href: "/blog/ielts-4-week-study-plan" }, { label: "Free IELTS band score calculator", href: "/ielts-band-score-calculator" }, { label: "Free IELTS typing test for computer-delivered Writing", href: "/ielts-typing-test" }] },
       { heading: "What free almost never includes", paragraphs: ["Marked Writing and Speaking, in volume. There is a hard economic reason: marking an essay or a recording against four criteria costs real money every single time, whether a human or a model does it. Auto-marked Listening and Reading cost effectively nothing. That asymmetry is why every platform's free tier is generous with two skills and stingy with the other two.", "This matters because Writing and Speaking are usually where your band is lost. A study plan built entirely on free material tends to produce someone who has done forty Reading tests and eleven unmarked essays, which is precisely backwards."] },
       { heading: "How to spot low-quality free material", bullets: ["Academic Task 1 prompts with no chart. If the image is missing, it is not the task.", "Reading passages with broken figure references, stray line breaks or missing paragraphs, which indicates scraped content.", "Answer keys with no explanations. The explanation is the entire educational value.", "Listening audio in one accent throughout. The real test deliberately mixes British, Australian, North American and other accents.", "Sites promising \"real exam questions\" or \"leaked papers\". These are fabricated, and the questions are usually wrong in ways that teach you bad habits."] },
       { heading: "A free-first study plan that actually works", paragraphs: ["Week 1, all free: sit one official sample test in each skill to find your baseline. Read the band descriptors for Writing and Speaking properly. Identify your two weakest skills.", "Weeks 2 and 3, mostly free: drill Listening and Reading by question type on free material until careless losses stop. Write essays daily but do not leave them unmarked — this is where you spend your free scored submissions, one or two a week, on your worst essays rather than your best.", "Week 4, spend something: if Writing or Speaking is your weak skill, unlimited marked practice for a month costs a fraction of an exam fee and is the only thing that reliably moves those two bands. If Listening and Reading are your weak skills, you can genuinely stay free the whole way."] },
@@ -554,7 +554,7 @@ export const PRACTICE_POSTS: BlogPost[] = [
       { heading: "The rough distances", bullets: ["Band 6.5 to 7.0: typically four to eight weeks of focused work. This is usually a technique gap, not a language gap, and it is the fastest jump in IELTS.", "Band 6.0 to 7.0: typically two to four months. Part technique, part genuine language range, especially in Writing.", "Band 5.5 to 7.0: realistically four to six months. This is a language-level move, and no amount of exam technique will shortcut it.", "Band 7.0 to 7.5 or 8.0: four to twelve weeks, and increasingly about precision rather than range. The marginal effort per half band rises sharply up here.", "These are medians, not promises. People with strong English and no exam familiarity move faster; people who have plateaued for years usually have one specific untreated weakness."] },
       { heading: "Why the rounding rule decides your plan", paragraphs: ["Your overall band is the average of four skills, rounded to the nearest half band. An average ending in .25 rounds up to the next half band, and .75 rounds up to the next whole band, so a 6.75 average becomes 7.0.", "That arithmetic has a strategic consequence: lifting your weakest skill by half a band is almost always cheaper than lifting your strongest by half a band, and it moves the average by the same amount. If your bands are 7.5, 7.5, 7.0 and 6.0, everything you spend on Reading is wasted. All of it belongs to the 6.0."] },
       { heading: "Which skills move fastest", paragraphs: ["Listening moves fastest, because most losses are mechanical: spelling, word limits, plurals, and failing to recover after a missed answer. Two weeks of disciplined practice regularly buys half a band, sometimes a full one, with no improvement in English at all.", "Reading moves fast if your losses are in one or two question types, and slowly if you genuinely cannot read the passages at speed. The five-bucket review will tell you which you are within one test.", "Writing is the slowest, because it is production and it is marked on four things at once. Expect half a band per four to six weeks of properly marked practice, and be sceptical of anything promising faster.", "Speaking sits in between, and it moves surprisingly fast for candidates who simply have not been speaking. Going from almost no practice to daily recorded answers often produces half a band in three weeks."] },
-      { heading: "A realistic weekly commitment", bullets: ["One hour a day, five days a week, is enough for most people to move half a band in a month, provided it is targeted.", "Of that hour: about 40 minutes on your weakest skill and 20 on maintenance of the others. Not equal quarters.", "Two to four full mocks across the whole preparation, not weekly. Mocks measure; drills improve.", "Two to three marked Writing pieces a week if Writing is your weak skill, plus one rewrite.", "Ten minutes a day of English input that has nothing to do with IELTS: a podcast, an article, a documentary. This is what raises the ceiling everything else operates under."] },
+      { heading: "A realistic weekly commitment", links: [{ label: "IELTS study plan: week-by-week schedules for 1, 4, 8 and 12 weeks", href: "/blog/ielts-4-week-study-plan" }], bullets: ["One hour a day, five days a week, is enough for most people to move half a band in a month, provided it is targeted.", "Of that hour: about 40 minutes on your weakest skill and 20 on maintenance of the others. Not equal quarters.", "Two to four full mocks across the whole preparation, not weekly. Mocks measure; drills improve.", "Two to three marked Writing pieces a week if Writing is your weak skill, plus one rewrite.", "Ten minutes a day of English input that has nothing to do with IELTS: a podcast, an article, a documentary. This is what raises the ceiling everything else operates under."] },
       { heading: "The two things that change the timeline most", paragraphs: ["First: whether anyone is marking your Writing and Speaking. Unmarked production practice is close to worthless, because you cannot see your own patterns. This is the single biggest difference between candidates who move and candidates who plateau.", "Second: whether you are targeting a weakness or doing general practice. Doing another full test because it feels like studying is the most common way to spend three months at exactly the same band. Diagnose, then drill the diagnosis."] },
       { heading: "When you are ready to book", paragraphs: ["When your timed mock scores sit at or above your target band across at least three attempts, including any per-skill minimum your institution requires. One good result is noise; three in a row is a signal.", "Booking on a single good mock is how people end up paying the exam fee twice, and the fee is several times the cost of another month of preparation."] },
       { heading: "Practise the skill that is actually holding you back", paragraphs: ["On IELTSVega your history shows a band per skill across every attempt, so the weakest one is obvious rather than a guess, and you can drill it by individual question type. Writing and Speaking come back with an instant AI band for each of the four official criteria, which is the marked practice that decides whether the timeline above is four weeks or four months."] },
@@ -714,7 +714,7 @@ export const PRACTICE_POSTS: BlogPost[] = [
     sections: [
       { paragraphs: ["Every practice platform now shows you a predicted band. The reasonable question is whether that number means anything, and the honest answer is: it depends entirely on which skill it is predicting and how you produced the work it is scoring.", "Here is where automated prediction is genuinely reliable, where it drifts, and how to use it."] },
       { heading: "Listening and Reading: prediction is essentially exact", paragraphs: ["There is no prediction happening here at all. These are marked against a fixed answer key and converted to a band via a published raw-score conversion table. Get 30 out of 40 in Listening and the band is determined arithmetically.", "The only real variance is that different tests have slightly different conversion tables to account for difficulty. So a predicted Listening band from a practice test is as accurate as the test's difficulty calibration, which for reputable material is very close.", "If a platform gets Listening and Reading bands wrong, it is a content problem, not a scoring one."] },
-      { heading: "Writing and Speaking: this is where the word 'predictor' earns its keep", paragraphs: ["These are marked by judgement against four criteria each, which means a real examiner's score is itself a distribution rather than a fixed truth. Two trained examiners can disagree by half a band, which is why the Enquiry on Results process exists at all.", "So the right question is not \"is the AI exactly right\" but \"is the AI within the range two human examiners would produce\". A well-built scorer typically is, and it has one genuine advantage over a human: perfect consistency. It marks your twentieth essay to the same standard as your first, which is what makes progress measurable at all."] },
+      { heading: "Writing and Speaking: this is where the word 'predictor' earns its keep", links: [{ label: "How an IELTS remark (Enquiry on Results) works, and how long it takes", href: "/blog/ielts-results-trf-validity-remark" }], paragraphs: ["These are marked by judgement against four criteria each, which means a real examiner's score is itself a distribution rather than a fixed truth. Two trained examiners can disagree by half a band, which is why the Enquiry on Results process exists at all.", "So the right question is not \"is the AI exactly right\" but \"is the AI within the range two human examiners would produce\". A well-built scorer typically is, and it has one genuine advantage over a human: perfect consistency. It marks your twentieth essay to the same standard as your first, which is what makes progress measurable at all."] },
       { heading: "Where automated scoring is most reliable", bullets: ["Grammatical Range and Accuracy: highest reliability. Error detection and structural variety are exactly what language models handle well.", "Lexical Resource: high. Repetition, imprecise collocation and register mismatches are consistently detected.", "Coherence and Cohesion: good. Paragraph structure, missing topic sentences and mechanical connective chains are visible in the text.", "Pronunciation, in Speaking: good at the level that matters, which is intelligibility, word stress and rhythm rather than accent.", "Fluency and Coherence, in Speaking: good, because hesitation, filler rate, speech rate and abandoned sentences are measurable."] },
       { heading: "Where it drifts", paragraphs: ["Task Response is the weak point, in both directions. It requires judging whether an argument genuinely addresses the question and whether support is relevant, which is the most human of the four criteria.", "The characteristic failure is generosity toward an essay that is well-structured and empty. Structure is easy to detect; substance is not. If your feedback consistently praises organisation and never questions your ideas, treat Task Response as the least certain number on the page.", "Speaking has its own drift: an AI cannot reproduce test-day nerves, and most candidates lose a little Fluency on the day. Practice Speaking bands run slightly optimistic for that reason alone."] },
       { heading: "How to use a predicted band properly", bullets: ["Use the trend, not the single number. Whether your Writing band moved from 6.0 to 6.5 across ten essays is far more meaningful than whether the tenth essay is exactly 6.5.", "Use the criterion breakdown, not the overall. The lowest criterion is the instruction; the composite is just a summary.", "Leave a margin. Book when you are consistently half a band above your requirement, not exactly on it. That absorbs both nerves and scorer variance.", "Cross-check with a full timed mock rather than a casual practice piece. A predicted band from an untimed essay written with a dictionary open is not predicting anything.", "Do not chase the number. Optimising for the scorer rather than for the descriptors is how people learn to write essays that score well on one platform and nowhere else."] },
@@ -816,6 +816,7 @@ export const PRACTICE_POSTS: BlogPost[] = [
     category: "Writing",
     date: "September 2026",
     publishedAt: "2026-09-26",
+    updatedAt: "2026-11-26",
     readMins: 14,
     keywords: [
       "ielts letter writing",
@@ -1040,20 +1041,22 @@ export const PRACTICE_POSTS: BlogPost[] = [
       { q: "Is it \"Yours faithfully\" or \"Yours sincerely\" in an IELTS letter?", a: "Use \"Yours faithfully\" after \"Dear Sir or Madam\", when you do not know the reader's name. Use \"Yours sincerely\" after a named greeting such as \"Dear Mr Khan\". In a semi-formal letter to someone you know, \"Kind regards\" is also natural. Informal letters end with \"Take care\" or \"Best wishes\"." },
       { q: "Can I use contractions in an IELTS letter?", a: "In an informal letter, yes, and you should: contractions are part of what makes the tone genuinely informal. In a semi-formal letter an occasional one is acceptable. In a formal letter, avoid them entirely and write \"I would\", \"I am\" and \"cannot\" in full." },
       { q: "What if the IELTS letter prompt does not say whether it is formal or informal?", a: "It never says so directly, but it always tells you who the reader is, and that decides it. A company or someone you do not know means formal. Someone you know in a formal relationship, like a manager or landlord, means semi-formal. A friend or relative means informal." },
+      { q: "Is the IELTS letter an email? What format should I use?", a: "The task asks for a letter, but the format is the one you would use for a clear email: a greeting (Dear Sir or Madam, Dear Mr Patel, or Dear Sam), an opening line that says why you are writing, one paragraph for each bullet point, and a sign-off that matches the greeting (Yours faithfully, Yours sincerely, or Best wishes). You do not need a subject line, addresses or a date." },
       { q: "Do Academic candidates write a letter in IELTS?", a: "No. The letter is General Training Writing Task 1 only. Academic Task 1 asks you to describe a graph, chart, table, process or map instead. Task 2, the essay, exists in both modules, so check which module you are booked for before you start preparing letters." },
       { q: "Can I use a memorised template for the IELTS letter?", a: "A structure, yes: greeting, purpose line, a paragraph per bullet, closing line, sign-off. Memorised sentences are riskier. Stock lines that do not fit the situation read as learned rather than written for the task, and they fill your word count without extending any bullet." },
     ],
   },
   {
     slug: "ielts-linking-words",
-    seoTitle: "IELTS Linking Words: List, Examples & How to Use Them",
+    seoTitle: "IELTS Linking Words for Writing Task 1, Task 2 & Speaking",
     title: "IELTS linking words: the list, examples, and how many to use",
     excerpt:
-      "IELTS linking words by function for Writing Task 1, Task 2 and Speaking, with examples, and why overusing them costs you marks in Coherence and Cohesion.",
+      "IELTS linking words for Writing Task 1 by chart type, with a marked model paragraph, plus Task 2 and Speaking, and why overusing them costs marks.",
     category: "Writing",
     date: "September 2026",
     publishedAt: "2026-09-26",
-    readMins: 10,
+    updatedAt: "2026-11-25",
+    readMins: 12,
     keywords: [
       "ielts linking words",
       "linking words for ielts writing task 2",
@@ -1066,6 +1069,8 @@ export const PRACTICE_POSTS: BlogPost[] = [
       "coherence and cohesion ielts",
       "reference and substitution ielts",
       "ielts linking words examples",
+      "connectors for ielts writing task 1",
+      "linkers for ielts writing task 1",
     ],
     sections: [
       {
@@ -1140,21 +1145,43 @@ export const PRACTICE_POSTS: BlogPost[] = [
       {
         heading: "Linking words for IELTS Writing Task 1",
         paragraphs: [
-          "Academic Task 1 has its own small set, because you are comparing figures and describing change rather than arguing.",
+          "Academic Task 1 has its own set, because you are reporting and comparing figures, not arguing. That changes which linkers do the work. Contrast and similarity words carry most Task 1 reports, time phrases carry line graphs, and sequence words carry process diagrams. Opinion and cause linkers (\"I believe\", \"because\") barely appear, since Task 1 asks you to describe the data, not explain it.",
         ],
         table: {
-          caption: "Task 1 linking words by chart type",
+          caption: "Task 1 linking words by what you are describing",
           headers: ["You are describing", "Useful linking words", "Example"],
           rows: [
-            ["A comparison", "whereas, while, by contrast, similarly, likewise, compared with", "Sales in Japan doubled, whereas those in Korea fell slightly."],
+            ["The overview", "Overall, In general, It is clear that, The most noticeable feature is", "Overall, car use rose while bus use declined."],
+            ["A difference", "whereas, while, by contrast, in comparison, however, conversely", "Sales in Japan doubled, whereas those in Korea fell slightly."],
+            ["A similarity", "similarly, likewise, a similar pattern was seen in, as was", "Spending on food rose by 10%, as did spending on rent."],
+            ["Two figures at once", "respectively, the former… the latter, compared with", "Men and women spent 12 and 15 hours online, respectively."],
             ["A trend over time", "over the period, from… to…, by 2020, thereafter, before levelling off", "Numbers rose steadily until 2010 and levelled off thereafter."],
+            ["Change in two stages", "followed by, after which, then, before", "There was a sharp rise in 2015, followed by a gradual decline."],
+            ["Adding a detail", "in addition, also, as well as, with", "Bus use fell, with the steepest drop in 2018."],
             ["A process diagram", "first, next, once, after which, subsequently, finally, at the same time", "Once the bottles are sorted, they are washed, after which they are crushed."],
-            ["A map", "meanwhile, in place of, to the north of, whereas previously", "The park remains, whereas the factory has been replaced by housing."],
-            ["The overview", "Overall, In general, It is clear that", "Overall, car use rose while bus use declined."],
+            ["A map", "meanwhile, in place of, to the north of, whereas previously, by contrast", "The park remains, whereas the factory has been replaced by housing."],
           ],
         },
+      },
+      {
+        heading: "A Task 1 paragraph with the linking words marked",
+        paragraphs: [
+          "Here is an overview and one body paragraph for a line graph showing car, bus and bicycle commuting in a city from 2000 to 2020. The linkers are in brackets.",
+          "\"[Overall,] car commuting increased over the period, [whereas] bus use fell and cycling remained the least common choice throughout.\"",
+          "\"In 2000, cars and buses each carried around 40% of commuters, [while] only 5% cycled. Car use then climbed steadily to 60% by 2020. Bus use, [by contrast,] dropped to 25%, with the sharpest fall between 2010 and 2015, [followed by] a slight recovery. Cycling doubled to 10%, [although] it was still far behind the other two.\"",
+          "Count them: five linkers across four sentences, and every one marks a comparison or a change in the data. There is no \"Firstly\", no \"Moreover\" and no \"In conclusion\". Task 1 needs none of them, and \"In conclusion\" in particular reads as a misunderstanding of the task, because a Task 1 report ends with the data, or with the overview if you put it last.",
+        ],
+        bullets: [
+          "Put the overview straight after the opening sentence that paraphrases the question. \"Overall\" signals it, so an examiner can find it at a glance.",
+          "Use \"respectively\" only with two lists in the same order: \"12 and 15 hours, respectively\", matching \"men and women\".",
+          "\"Whereas\" and \"while\" join two clauses in one sentence. \"By contrast\" and \"However\" start a new one.",
+          "Vary the sentence, not only the linker. \"Bus use, by contrast, dropped…\" and \"By contrast, bus use dropped…\" are equally correct, and mixing them stops the report sounding mechanical.",
+          "Do not explain causes the chart does not show. \"Because petrol became cheaper\" is a guess, and guessing is a Task Achievement problem, not a cohesion one.",
+        ],
         links: [
           { label: "IELTS writing templates and sentence patterns", href: "/templates" },
+          { label: "IELTS Writing Task 1 line graph: structure and model answer", href: "/resources/writing/task-1/line-graph" },
+          { label: "IELTS Writing Task 1 process diagram: sequence language", href: "/resources/writing/task-1/process-diagram" },
         ],
       },
       {
@@ -1235,6 +1262,7 @@ export const PRACTICE_POSTS: BlogPost[] = [
       { q: "Can I start a sentence with \"And\" or \"But\" in IELTS Writing?", a: "It is common in journalism, but in an IELTS essay it reads as informal. Use \"In addition\" or \"However\" to start a sentence, or join the ideas with \"and\" or \"but\" inside one sentence. In an informal General Training letter, starting with \"And\" or \"But\" is acceptable." },
       { q: "Which linking words should I use in IELTS Speaking?", a: "Short spoken markers: well, actually, to be honest, I mean, the thing is, that said, on the other hand, for instance. They sound natural and buy thinking time. Written connectors like moreover and furthermore sound like an essay read aloud, and a rehearsed chain of them can make answers sound memorised." },
       { q: "Do linking words matter in IELTS Writing Task 1?", a: "Yes, but the set is different. Task 1 is mostly comparison and change over time, so whereas, while, by contrast, similarly and thereafter do most of the work, and process diagrams need sequence words such as once, after which and finally. Start the overview with \"Overall\"." },
+      { q: "Should I use \"Firstly\" or \"In conclusion\" in IELTS Writing Task 1?", a: "No. Task 1 is a report of data, not an argument, so there are no points to number and nothing to conclude. Signal the overview with \"Overall\", then link your body sentences with comparison and time words such as whereas, by contrast, followed by and respectively. Ending with \"In conclusion\" and a new comment is a common sign the task was misunderstood." },
     ],
   },
   {
@@ -1536,6 +1564,7 @@ export const PRACTICE_POSTS: BlogPost[] = [
     category: "Reading",
     date: "October 2026",
     publishedAt: "2026-10-06",
+    updatedAt: "2026-11-26",
     readMins: 10,
     keywords: [
       "true false not given ielts",
@@ -1633,6 +1662,34 @@ export const PRACTICE_POSTS: BlogPost[] = [
         bullets: [
           "In Yes / No / Not Given, look for the writer's stance: words like \"argue\", \"clearly\", \"unfortunately\", \"it is a mistake to\". A view reported from someone else (\"critics say\") is not necessarily the writer's own.",
         ],
+      },
+      {
+        heading: "True False Not Given vocabulary: the paraphrases that decide the answer",
+        paragraphs: [
+          "The statement almost never repeats the passage word for word. It says the same thing in other words, or it changes one word so the meaning flips. Most wrong answers come from missing which of the two is happening. These are the pairs that come up again and again.",
+        ],
+        table: {
+          caption: "Our own examples. If the passage says the left column, the statement in the middle column is the answer on the right.",
+          headers: ["Passage says", "Statement says", "Answer"],
+          rows: [
+            ["The scheme was abandoned after two years", "The scheme ended within three years", "TRUE (paraphrase)"],
+            ["Most residents opposed the plan", "Few residents opposed the plan", "FALSE (quantity flipped)"],
+            ["The method may reduce costs", "The method reduces costs", "NOT GIVEN (a possibility is not a fact)"],
+            ["Prices rose after the factory opened", "The factory caused prices to rise", "NOT GIVEN (sequence is not cause)"],
+            ["The bridge was the first of its kind in Europe", "No bridge like it existed in Europe before", "TRUE (paraphrase)"],
+            ["Researchers rarely found the bird outside forests", "The bird never lives outside forests", "FALSE (rarely is not never)"],
+            ["The museum attracts many foreign visitors", "Most of the museum's visitors are foreign", "NOT GIVEN (many is not most)"],
+            ["Critics argue the policy is too expensive", "The policy is too expensive", "NOT GIVEN (an opinion the writer does not confirm)"],
+          ],
+        },
+        bullets: [
+          "Quantity words: all, most, many, some, few, none. Changing one of these is the commonest FALSE.",
+          "Frequency words: always, usually, often, rarely, never. \"Rarely\" against \"never\" is FALSE, not TRUE.",
+          "Certainty words: may, might, could, is believed to. A statement that removes the hedge is usually NOT GIVEN.",
+          "Cause words: because, led to, caused, as a result. If the passage only gives an order of events, the cause is NOT GIVEN.",
+          "Comparison words: more, the first, the largest, the only. Check the passage makes the same comparison, not just mentions both things.",
+        ],
+        links: [{ label: "IELTS paraphrasing: how to spot the same idea in different words", href: "/blog/ielts-paraphrasing" }],
       },
       {
         heading: "How to answer True False Not Given, step by step",
@@ -1898,6 +1955,7 @@ export const PRACTICE_POSTS: BlogPost[] = [
     category: "Writing",
     date: "September 2026",
     publishedAt: "2026-09-26",
+    updatedAt: "2026-11-26",
     readMins: 9,
     keywords: [
       "ielts paraphrasing",
@@ -2043,6 +2101,31 @@ export const PRACTICE_POSTS: BlogPost[] = [
         paragraphs: [
           "Not for learning, and never as a model. Automatic paraphrasers swap words for dictionary synonyms without checking collocation or register, so they produce sentences like \"The administration ought to finance open conveyance\" for \"The government should fund public transport\". Learning from output like that trains exactly the errors the Band 7 descriptor calls inappropriacies in style and collocation. In the exam you have no tool anyway. Practise the techniques above until they are automatic.",
         ],
+      },
+      {
+        heading: "15 IELTS paraphrasing examples",
+        paragraphs: ["Each example takes a sentence of the kind you meet in a Task 2 question, a Task 1 prompt or a Reading passage, and rewrites it without changing the meaning. The right-hand column names the technique, so you can see which move did the work. Notice that most good paraphrases combine two techniques rather than swapping words one by one."],
+        table: {
+          caption: "Our own examples. Keep the meaning, change the form.",
+          headers: ["Original", "Paraphrase", "Technique"],
+          rows: [
+            ["Many people believe that university education should be free.", "A large number of people think that students should not have to pay for higher education.", "Synonyms + word form"],
+            ["Governments should spend more money on public transport.", "More public funding ought to go into buses and trains.", "Change the subject"],
+            ["Some people think that children should start school at an early age.", "It is sometimes argued that formal education ought to begin when children are very young.", "Passive opening + synonyms"],
+            ["The number of people living alone has increased.", "There has been a rise in the number of one-person households.", "Verb to noun"],
+            ["Technology has made our lives easier.", "Daily life has become more convenient because of technology.", "Change the subject + clause order"],
+            ["Advertising encourages people to buy things they do not need.", "People are persuaded by advertisements to purchase unnecessary goods.", "Active to passive"],
+            ["Online learning is becoming more popular.", "A growing number of students are choosing to study online.", "General to specific"],
+            ["Crime rates are higher in cities than in the countryside.", "Urban areas experience more crime than rural ones.", "Synonyms + comparative"],
+            ["Young people today spend too much time on social media.", "The amount of time teenagers spend on social networks is excessive.", "Noun phrase subject"],
+            ["Tourism can damage the environment.", "The environment may be harmed by tourism.", "Active to passive + modal swap"],
+            ["Working from home has both advantages and disadvantages.", "Remote work brings benefits as well as drawbacks.", "Synonyms"],
+            ["The graph shows the percentage of households with internet access.", "The line graph illustrates the proportion of homes that had access to the internet.", "Task 1 opening"],
+            ["Fewer people are buying newspapers than in the past.", "Newspaper sales have fallen over time.", "Change the subject + verb"],
+            ["It is important for children to learn a foreign language.", "Learning a second language is essential for young people.", "Gerund subject"],
+            ["Some people prefer to live in a house, while others prefer an apartment.", "Opinions differ on whether a house or a flat is the better place to live.", "Restructure the whole sentence"],
+          ],
+        },
       },
       {
         heading: "IELTS paraphrasing exercises with answers",
