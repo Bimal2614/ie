@@ -43,7 +43,7 @@ export type PurchasePopupVariant = "visitor" | "credits_exhausted";
  * The low-barrier tier the card leads with: the cheapest plan that lifts the
  * AI scoring limit — the same tier the paywall names. Lite today.
  */
-const ENTRY_PLAN = cheapestPlanWith((p) => p.aiScoring);
+export const ENTRY_PLAN = cheapestPlanWith((p) => p.aiScoring);
 
 /** The longer commitment offered underneath, if it is on sale. */
 const LONG_PLAN = isOfferedPlan("premium") ? "premium" : null;
@@ -72,6 +72,45 @@ const COPY: Record<PurchasePopupVariant, { eyebrow: string; title: string; lead:
 };
 
 /* ------------------------------------------------------------------ *
+ * The visitor's currency, asked for once per page load
+ * ------------------------------------------------------------------ */
+
+let quote: Promise<BillingCurrency> | null = null;
+
+/**
+ * One `quoteCurrency` request shared by the offer banner and this popup — the
+ * banner asks on load, so the popup opens on the cached answer. A failed ask is
+ * forgotten, so the next caller tries again.
+ */
+export function quotedCurrency(): Promise<BillingCurrency> {
+  if (!quote) {
+    quote = quoteCurrency().catch((error: unknown) => {
+      quote = null;
+      throw error;
+    });
+  }
+  return quote;
+}
+
+/** The quoted currency once known; null before, or while `enabled` is false. */
+export function useQuotedCurrency(enabled: boolean): BillingCurrency | null {
+  const [currency, setCurrency] = useState<BillingCurrency | null>(null);
+  useEffect(() => {
+    if (!enabled) return;
+    let live = true;
+    quotedCurrency()
+      .then((c) => {
+        if (live) setCurrency(c);
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, [enabled]);
+  return enabled ? currency : null;
+}
+
+/* ------------------------------------------------------------------ *
  * Once per session
  * ------------------------------------------------------------------ */
 
@@ -96,9 +135,10 @@ function markOfferSeen(key: string): void {
  * The state a trigger needs: call `arm()` when the moment comes, and the popup
  * opens as soon as the currency is known.
  *
- * The currency is asked for at that moment, not on page load, so a visitor who
- * never scrolls costs no request. If the ask fails, the popup simply does not
- * open — better than showing someone the wrong currency.
+ * The currency is asked for at that moment (in the app, where no banner has
+ * already asked), so a candidate who never meets the trigger costs no request.
+ * If the ask fails, the popup does not open — better than showing someone the
+ * wrong currency — and the next trigger tries again.
  */
 export function useSessionOffer(sessionKey: string) {
   const [currency, setCurrency] = useState<BillingCurrency | null>(null);
@@ -116,7 +156,7 @@ export function useSessionOffer(sessionKey: string) {
   const arm = useCallback(() => {
     if (requested.current || hasSeenOffer(sessionKey)) return;
     requested.current = true;
-    quoteCurrency()
+    quotedCurrency()
       .then((c) => {
         if (alive.current) setCurrency(c);
       })

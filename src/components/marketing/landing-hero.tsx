@@ -61,7 +61,9 @@ export function LandingHero() {
         <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-paper-strong to-transparent sm:h-40" />
       </div>
 
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-5 pb-6 pt-24 sm:py-28">
+      {/* pt-32 on phones clears the fixed header: the offer banner (~49px) and
+          the nav row (~60px) stack above this, and pt-24 left the eyebrow under them. */}
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-5 pb-6 pt-32 sm:py-28">
         <motion.p
           {...rise(0)}
           className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/50 sm:text-xs sm:tracking-[0.22em]"

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { ArrowRight, LayoutDashboard } from "lucide-react";
 import { useAuth } from "@/components/auth/auth-provider";
@@ -26,9 +26,23 @@ const LINKS = [
   { label: "FAQ", href: "/faq" },
 ];
 
-export function LandingNav({ alwaysSolid = false }: { alwaysSolid?: boolean }) {
+export function LandingNav({
+  alwaysSolid = false,
+  banner,
+}: {
+  alwaysSolid?: boolean;
+  /**
+   * A strip above the nav row (the home page's offer banner). Shown only while
+   * the page is at the top, then collapsed, so it reads as scrolling away with
+   * the page; it sits inside the fixed header, so it never shifts the layout.
+   */
+  banner?: ReactNode;
+}) {
   const [scrolled, setScrolled] = useState(false);
+  const [atTop, setAtTop] = useState(true);
   const solid = alwaysSolid || scrolled;
+  const hasBanner = banner != null;
+  const showBanner = hasBanner && atTop && !solid;
   // Shared app-wide auth state (one probe, see AuthProvider). null = unknown:
   // guests see the default CTAs immediately; logged-in visitors get "Dashboard".
   const { authenticated: authed } = useAuth();
@@ -36,12 +50,15 @@ export function LandingNav({ alwaysSolid = false }: { alwaysSolid?: boolean }) {
   useEffect(() => {
     // Pages with a dark hero start transparent; flip to solid past the hero.
     // Pages passing `alwaysSolid` (light pages, no hero) skip the listener.
-    if (alwaysSolid) return;
-    const onScroll = () => setScrolled(window.scrollY > window.innerHeight * 0.8);
+    if (alwaysSolid && !hasBanner) return;
+    const onScroll = () => {
+      setScrolled(window.scrollY > window.innerHeight * 0.8);
+      setAtTop(window.scrollY < 24);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, [alwaysSolid]);
+  }, [alwaysSolid, hasBanner]);
 
   return (
     <header
@@ -51,6 +68,17 @@ export function LandingNav({ alwaysSolid = false }: { alwaysSolid?: boolean }) {
         solid ? "px-3 pt-3 sm:px-5" : "px-0 pt-0",
       )}
     >
+      {hasBanner && (
+        <div
+          inert={!showBanner}
+          className={cn(
+            "grid transition-[grid-template-rows] duration-300",
+            showBanner ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
+          )}
+        >
+          <div className="overflow-hidden">{banner}</div>
+        </div>
+      )}
       <div
         className={cn(
           "mx-auto flex w-full max-w-6xl items-center justify-between transition-all duration-300",

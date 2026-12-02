@@ -14,6 +14,7 @@ import { Reveal, ScrollWords } from "@/components/marketing/motion";
 import { LandingFooter } from "@/components/marketing/landing-footer";
 import { BlogStrip } from "@/components/marketing/blog-strip";
 import { HomePurchasePopup } from "@/components/marketing/home-purchase-popup";
+import { OfferBanner } from "@/components/marketing/offer-banner";
 import { SITE_URL } from "@/lib/site";
 import {
   WEBSITE_ID,
@@ -211,7 +212,7 @@ export default function Home() {
       <StructuredData />
 
       {/* Sticky header across the whole landing (transparent → solid on scroll) */}
-      <LandingNav />
+      <LandingNav banner={<OfferBanner />} />
 
       {/* ══ Hero — dark, image-backed, one quiet entrance ══ */}
       <LandingHero />
