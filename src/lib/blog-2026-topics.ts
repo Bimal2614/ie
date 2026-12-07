@@ -18,6 +18,315 @@ import type { BlogPost } from "./blog-types";
  */
 export const TOPIC_POSTS_2026: BlogPost[] = [
   /**
+   * Timely fee post (7 Dec 2026): IELTS fee in India rises on 1 January 2027.
+   * Source: IDP India fee page, https://ieltsidpindia.com/information/ielts-test-fee ,
+   * read in Chrome on 7 Dec 2026 (the page returns 403 to automated fetches).
+   * IDP says the fee is revised from 1 Jan 2027 and that a booking paid by
+   * 31 Dec 2026 keeps the current fee for any future test date, 2027 included.
+   *
+   * HEDGE: IDP's table heads the new figures "Proposed revised fee (w.e.f. 1st
+   * Jan, 2027)", so every new figure is written as "IDP lists" / "IDP says",
+   * with a "confirm on the booking screen" line. 2027 transfer and EOR fees are
+   * NOT published; the post says so. Transfer/cancel/EOR figures are the
+   * current ones from the same page. Arithmetic: +1,900 (computer, WoP, UKVI),
+   * +1,800 (Life Skills), +1,250 (OSR); about 10% on each.
+   * Remove the "Proposed" hedge once IDP drops the word, and set updatedAt.
+   */
+  {
+    slug: "ielts-fee-increase-2027",
+    seoTitle: "IELTS Fee Hike 2027 India: INR 20,900 From 1 January",
+    title: "IELTS fee in India rises to INR 20,900 on 1 January 2027",
+    excerpt:
+      "IDP says the IELTS fee in India goes from INR 19,000 to INR 20,900 on 1 January 2027. Pay by 31 December and the old fee holds, even for a 2027 date.",
+    category: "Booking",
+    date: "December 2026",
+    publishedAt: "2026-12-07",
+    readMins: 6,
+    keywords: [
+      "ielts fee increase 2027",
+      "ielts fee hike 2027",
+      "ielts exam fee in india 2027",
+      "ielts new fee 1 january 2027",
+      "ielts fee 20900",
+      "book ielts before 31 december 2026",
+      "does ielts fee increase",
+      "ielts one skill retake fee 2027",
+      "ielts ukvi fee 2027",
+      "ielts fee in india",
+    ],
+    sections: [
+      { paragraphs: [
+        "Short answer: yes, the IELTS fee in India goes up on 1 January 2027. IDP says IELTS on computer, with or without the Writing on Paper option, will rise from INR 19,000 to INR 20,900, an increase of INR 1,900, or 10%. If you pay for your booking on or before 31 December 2026, you pay INR 19,000, even if your test date falls in 2027.",
+        "The fee is the same in every city and the same for Academic and General Training. In India you book IELTS through IDP. IDP's own table still calls the new figures a \"proposed revised fee\", so check the amount on the booking screen before you pay.",
+      ] },
+      {
+        heading: "Old and new IELTS fees in India",
+        table: {
+          caption: "From IDP India's IELTS test fee page, checked 7 December 2026. IDP labels the 2027 column \"proposed\". Confirm the amount on the booking screen.",
+          headers: ["Test", "Fee if you pay by 31 Dec 2026", "Fee from 1 Jan 2027", "Difference"],
+          rows: [
+            ["IELTS on computer (Academic or General Training)", "INR 19,000", "INR 20,900", "+INR 1,900"],
+            ["IELTS Writing on Paper", "INR 19,000", "INR 20,900", "+INR 1,900"],
+            ["IELTS on computer for UKVI", "INR 19,250", "INR 21,150", "+INR 1,900"],
+            ["IELTS Life Skills (A1 or B1)", "INR 18,000", "INR 19,800", "+INR 1,800"],
+            ["One Skill Retake", "INR 12,650", "INR 13,900", "+INR 1,250"],
+          ],
+        },
+        paragraphs: ["Every line rises by close to 10%. This is the second rise in a year: the standard fee went from INR 18,000 to INR 19,000 on 1 April 2026."],
+        links: [{ label: "IELTS exam fee 2026: costs by country and the hidden fees", href: "/blog/ielts-exam-fee-2026" }],
+      },
+      { heading: "The rule that matters: the day you pay, not the day you sit", paragraphs: [
+        "IDP ties the fee to your payment date. Pay by 31 December 2026 and you lock in the current fee for any test date it offers, including dates in 2027. Pay on 1 January 2027 or later and you pay the new fee, even for a test only a week away.",
+        "So a booking paid on 20 December for a test on 15 March 2027 costs INR 19,000. Under IDP's rule the current fee applies, so there is no difference to pay later. Keep your payment receipt and booking email in case of any query.",
+        "Only dates IDP has already released can be booked. If the month you want is not open yet, the old fee only helps if you are happy to take a date that is.",
+      ] },
+      { heading: "Who should book now, and who should wait", paragraphs: ["Saving INR 1,900 is worth having, but it is not worth a wasted test. Weigh it against what a change of plan costs:"], bullets: [
+        "Book now if you need a score in the first half of 2027 and your practice scores are already close to target. You save INR 1,900 for nothing.",
+        "Book now if your deadline is fixed, such as a September 2027 intake, and you can pick a date you are confident you will keep.",
+        "Think twice if you are not sure of the month. Moving the date costs INR 4,750 at today's rate, more than twice the saving.",
+        "Wait if you have not started preparing or do not know which test your university or visa needs. Cancelling costs at least 25% of the fee, about INR 4,750, and the wrong test version is a full fee lost.",
+        "If you need IELTS for UKVI, check that first. The UKVI fee also rises by INR 1,900, to INR 21,150.",
+      ], links: [
+        { label: "When to book IELTS for 2027: a date for every intake", href: "/blog/when-to-book-ielts-2027" },
+        { label: "How to book the IELTS test, step by step", href: "/blog/how-to-book-ielts-test" },
+      ] },
+      { heading: "One Skill Retake fee in 2027", paragraphs: [
+        "IDP lists the One Skill Retake fee rising from INR 12,650 to INR 13,900, an increase of INR 1,250. The same payment-date rule should apply, but you cannot book a retake until you have the result of your full test.",
+        "That matters for anyone sitting a test in December. If your result shows one skill short, a retake booked in January will be charged at the new fee. Remember the other rules too: One Skill Retake is for IELTS on computer, including the Writing on Paper option (a Writing retake uses the same mode as your original test), and it must be taken within 60 days of your original test, in the same country. Check that your university or visa route accepts it before you pay.",
+      ], links: [{ label: "IELTS One Skill Retake: rules, fee and who accepts it", href: "/blog/ielts-one-skill-retake-guide" }] },
+      {
+        heading: "Transfer, cancellation and remark fees",
+        paragraphs: ["These are the current figures on IDP's page. IDP has not published 2027 rates for transfers or remarks, so do not assume they stay the same."],
+        table: {
+          caption: "Current fees from IDP India, checked 7 December 2026. No 2027 figures have been published for these.",
+          headers: ["Fee", "Computer or Writing on Paper", "UKVI", "Life Skills", "One Skill Retake"],
+          rows: [
+            ["Transfer (reschedule)", "INR 4,750", "INR 4,850", "INR 4,500", "INR 3,200"],
+            ["Enquiry on Results (remark)", "INR 14,250", "INR 14,400", "INR 13,500", "INR 9,450"],
+          ],
+        },
+        bullets: [
+          "Cancellation: IDP's terms for IELTS on computer and Writing on Paper need supporting documents and its approval, and keep 25% of the fee as a charge. Read the current terms on IDP's fee page before you count on a refund.",
+          "Remark: the Enquiry on Results fee is refunded if your band changes.",
+          "Rescheduling a 2026-paid booking into 2027: IDP has not said whether the transfer fee will be charged at the 2027 rate, or whether the move triggers the new test fee. Ask IDP in writing before you move a date across the new year.",
+          "If the test centre cancels your test, you get a refund or a free transfer.",
+        ],
+      },
+      { heading: "How to avoid paying twice", paragraphs: [
+        "A 10% rise is INR 1,900. A second sitting is INR 20,900. The money that really matters is not the rise, it is whether you sit once.",
+      ], bullets: [
+        "Know your exact target, including any minimum per skill, before you book.",
+        "Pick a date you can keep, so you never pay a transfer fee.",
+        "Book only when your timed practice scores are at target, not when you hope they will be.",
+        "Practise on screen if you are sitting IELTS on computer, so the format holds no surprises.",
+      ] },
+      { heading: "Know you are ready before you pay", paragraphs: [
+        "On IELTSVega you can sit full timed mock tests on screen, the way the computer test runs, and get an instant AI band for Writing and Speaking. If your mocks are at target this month, booking before 31 December saves you INR 1,900. If they are not, the bigger saving is waiting until they are.",
+      ] },
+    ],
+    faqs: [
+      { q: "What is the IELTS fee in India from 1 January 2027?", a: "IDP lists INR 20,900 for IELTS on computer and Writing on Paper, INR 21,150 for IELTS for UKVI, INR 19,800 for Life Skills and INR 13,900 for One Skill Retake. IDP's table still calls these proposed, so confirm the amount on the booking screen." },
+      { q: "Can I pay the old IELTS fee for a test in 2027?", a: "Yes. IDP says a booking paid on or before 31 December 2026 is charged the current fee, INR 19,000, whatever the test date, including dates in 2027. Only dates IDP has already released can be booked." },
+      { q: "If I pay in December for a March test, will I pay the difference later?", a: "No. IDP says bookings made by 31 December 2026 are charged the current fee, even for future test dates, so there is nothing to top up. Keep your receipt and booking confirmation." },
+      { q: "Should I book IELTS now if I am not ready?", a: "Usually not. The saving is INR 1,900, but a transfer costs INR 4,750 at today's rate and a cancellation loses at least 25% of the fee. Book now only if you can name a date you will keep." },
+      { q: "Does the IELTS fee depend on the city or test type?", a: "No. The fee is the same in every Indian city, and Academic and General Training cost the same. Only UKVI, Life Skills and One Skill Retake have different fees." },
+      { q: "Will the IELTS transfer and remark fees also rise in 2027?", a: "IDP has not published 2027 figures for them. Today a transfer costs INR 4,750 and an Enquiry on Results INR 14,250 for IELTS on computer or Writing on Paper. Check IDP's fee page before you change a booking in 2027." },
+    ],
+  },
+  /**
+   * Timely policy post (7 Dec 2026): UK settlement (ILR) English rises from B1
+   * to B2 for applications made on or after 26 March 2027.
+   * Primary source: Statement of Changes HC 1691, LAID 5 March 2026; the B2
+   * settlement changes come INTO FORCE 26 March 2027 (explanatory memorandum
+   * paras 5.60 to 5.62; rule text splits on "date of application"). Appendix
+   * KoLL (B2 speaking and listening, test taken within 2 years) and Appendix
+   * English Language (65+/under-18/disability exemptions, EL 4.1 country list,
+   * EL 5.2 degree route) checked on gov.uk 7 Dec 2026. IELTS for UKVI B2 =
+   * 5.5 in each of the four skills and Life Skills tops out at B1, per the
+   * Home Office approved SELT lists (.ods, UK and outside UK). As of that list
+   * there is no 2-skill test at B2. Earned settlement: response published
+   * 2 Nov 2026, rules NOT laid as of 7 Dec 2026, so it is written as a plan.
+   */
+  {
+    slug: "uk-ilr-b2-english-requirement-2027",
+    seoTitle: "IELTS for UK ILR in 2027: B2 English From 26 March",
+    title: "UK ILR English rises to B2 in March 2027: the IELTS score you need",
+    excerpt:
+      "From 26 March 2027 most UK settlement routes need B2 English, not B1. Who it hits, the IELTS for UKVI score, why Life Skills B1 fails, and the exemptions.",
+    category: "Requirements",
+    date: "December 2026",
+    publishedAt: "2026-12-07",
+    readMins: 8,
+    keywords: [
+      "b2 english for uk settlement",
+      "ilr english requirement 2027",
+      "ielts for ilr 2027",
+      "b2 english requirement ilr march 2027",
+      "ielts life skills b1 ilr",
+      "ielts score for uk ilr",
+      "uk settlement english b2",
+      "indefinite leave to remain english test",
+      "hc 1691 english language",
+      "ielts for ukvi b2 settlement",
+    ],
+    sections: [
+      { paragraphs: ["Short answer: if you apply for UK Indefinite Leave to Remain on or after 26 March 2027, you will need English at CEFR level B2 in speaking and listening, up from B1. On the Home Office list of approved tests, the only IELTS that reaches B2 is IELTS for UKVI (Academic or General Training), and B2 means at least 5.5 in each of the four skills. IELTS Life Skills, the test most people used for settlement until now, only goes up to B1, so it will not be enough after that date.", "The change is already law. It was laid before Parliament on 5 March 2026 in Statement of Changes HC 1691, and its start was pushed back a year so that people already on a route to settlement had time to prepare. What decides which level you need is the date you submit your settlement application, not the date you first came to the UK."] },
+      { heading: "What changes, and when", paragraphs: ["Under HC 1691, the settlement English requirement moves from B1 to B2 across a long list of routes. The rules are written as a date switch: where the date of application is before 26 March 2027, B1 still applies; on or after that date, B2 applies. The Home Office says plainly that this covers people who are already on a pathway to settlement, so no one already in the UK is protected by an older visa."], table: {
+        caption: "Checked against HC 1691 and its explanatory memorandum on gov.uk, 7 December 2026.",
+        headers: ["", "Before 26 March 2027", "On or after 26 March 2027"],
+        rows: [
+          ["English level for ILR", "CEFR B1, speaking and listening", "CEFR B2, speaking and listening"],
+          ["IELTS Life Skills B1", "Meets it", "Does not meet it"],
+          ["IELTS for UKVI", "4.0 in each skill", "5.5 in each skill"],
+          ["Life in the UK test", "Required", "Still required, not changed by HC 1691"],
+          ["What decides your level", "Date you submit the ILR application", "Date you submit the ILR application"],
+        ],
+      } },
+      { heading: "Which settlement routes are covered", paragraphs: ["The explanatory memorandum to HC 1691 lists the routes where settlement already needed B1 and now needs B2:"], bullets: ["Work and business: Skilled Worker, Scale-up, Global Talent, Innovator Founder, International Sportsperson, Minister of Religion (Tier 2) and Representative of an Overseas Business.", "Ancestry and residence: UK Ancestry, Long Residence and Private Life.", "Family and protection: Settlement Family Life, Bereaved Partner, and Child Relative (Sponsors with Protection).", "Appendix KoLL itself, the shared knowledge of language and life rule that many settlement routes point to, including family settlement. If your route's settlement rules refer to Appendix KoLL, the B2 level reaches you through it."], links: [
+        { label: "What changed in IELTS and UK visa rules in 2026", href: "/ielts-2026-changes" },
+      ] },
+      { heading: "The test to book: IELTS for UKVI, not Life Skills", paragraphs: ["The settlement rule only asks for speaking and listening at B2. The catch is in the Home Office list of approved Secure English Language Tests: every two-skill test on it (IELTS Life Skills, PTE Home, LanguageCert ESOL speaking and listening, Trinity GESE) stops at B1. Every B2 test on the list is a four-skill test. So unless a two-skill B2 test is added before you apply, you will sit Reading and Writing as well, and the minimum applies in all four.", "For IELTS that means IELTS for UKVI. Either module is accepted on the list. General Training is usually the more natural fit, because its Reading and Writing are built around everyday and work situations rather than academic ones."], table: {
+        caption: "From the Home Office approved SELT lists for tests taken in and outside the UK, as published on gov.uk. Check the current list before you book.",
+        headers: ["Test", "Skills tested", "Highest CEFR level", "Good for ILR from 26 March 2027?"],
+        rows: [
+          ["IELTS Life Skills B1", "Speaking and Listening", "B1", "No"],
+          ["IELTS for UKVI General Training", "All four", "Up to C2", "Yes, with 5.5 in each skill"],
+          ["IELTS for UKVI Academic", "All four", "Up to C2", "Yes, with 5.5 in each skill"],
+          ["Standard IELTS (not UKVI)", "All four", "Not on the SELT list", "No"],
+          ["Other approved SELTs (PTE Academic UKVI, LanguageCert, Skills for English, Trinity ISE II)", "All four", "B2 and above", "Yes, at their own B2 minimums"],
+        ],
+      }, links: [
+        { label: "IELTS for UKVI vs IELTS Academic: which one a UK visa needs", href: "/blog/ielts-ukvi-vs-ielts-academic" },
+        { label: "IELTS exam fee 2026, including IELTS for UKVI", href: "/blog/ielts-exam-fee-2026" },
+      ] },
+      { heading: "5.5 in each skill: the per-skill trap", paragraphs: ["B2 on IELTS for UKVI is a floor in every skill, not an overall band. A 6.5 overall with 5.0 in Writing fails, while a flat 5.5 across the board passes. For many settlement applicants Writing is the risk. You may have lived and worked in English for five years and still never written a timed 250-word essay, and the speaking and listening rule says nothing about that.", "IELTS for UKVI is only offered on computer, so plan to type both Writing tasks. Speaking is still a face-to-face interview with an examiner."], links: [
+        { label: "Computer-delivered IELTS: what the screen test is like", href: "/blog/computer-delivered-ielts-guide" },
+        { label: "Can you take IELTS for UKVI on paper?", href: "/blog/ielts-online-vs-paper-based" },
+      ] },
+      { heading: "Apply before 26 March 2027, or prepare for B2?", paragraphs: ["If you already meet every other settlement requirement, including the qualifying period, and can submit before 26 March 2027, the B1 rules apply and a Life Skills B1 pass (or another B1 route) still works. If your qualifying period ends on or after that date, you will be assessed at B2 whatever level you passed before.", "A B1 result you used for an earlier visa does not carry over, because the rules let you rely on an earlier pass only at the level your current application needs. If you are close to the line, sit IELTS for UKVI early. Appendix KoLL accepts a test taken up to two years before the date of application, so a pass in the first half of 2027 still covers an ILR application well into 2029."] },
+      { heading: "Who does not need a test", paragraphs: ["The B2 change raises the level, not the list of people who must meet it. Under Appendix English Language and Appendix KoLL you are exempt, or meet the requirement without a test, if:"], bullets: ["You are 65 or over, or under 18, on the date of application.", "A physical or mental condition makes it unreasonable to expect you to meet it, backed by a GOV.UK medical form from your GP or a GMC-registered consultant.", "You are a national of a majority English-speaking country on the Home Office list (for example Australia, Canada, New Zealand, the USA, Jamaica or Malta). India is not on that list.", "You hold a UK bachelor's, master's or PhD, or a degree taught or researched in English that the Home Office's qualifications provider confirms is equivalent.", "You are a partner, parent or child with an A2 speaking and listening qualification and a qualified teacher's letter confirming you are unlikely to reach the level through further study. This is narrow, so read the rule before relying on it."] },
+      { heading: "Two things most guides skip", bullets: ["Indian degrees: a degree from India can count only if it was taught in English and the Home Office's assessment provider confirms both the level and the language of teaching. Many Indian graduates qualify this way and never need a SELT, but the confirmation takes time, so start it before you plan around a test date.", "Your first visa score may already be B2. First-time Skilled Worker applicants since 8 January 2026 already proved B2 with 5.5 in each skill. Whether that same SELT counts again at ILR, years later, is not spelled out clearly for settlement, and Appendix KoLL asks for a test taken within two years. Do not assume it carries over; check it with an adviser before you skip a test."] },
+      { heading: "Earned settlement: announced, not law yet", paragraphs: ["Separately, the government published its earned settlement response on 2 November 2026, which would change how long people wait for ILR and what they must show. As of 7 December 2026, no Statement of Changes putting it into the Immigration Rules has been laid, and commencement dates have not been confirmed. Treat anything you read about it as a plan. The B2 change in HC 1691 is different: it is already in the rules and will apply from 26 March 2027 whatever happens to earned settlement."], links: [
+        { label: "UK Graduate visa: two years or 18 months?", href: "/blog/uk-graduate-visa-2-years-or-18-months-2026" },
+      ] },
+      { heading: "How long to prepare, and when to book", paragraphs: ["Take a full practice test first and look at your weakest skill, not your overall band. If every skill is already at 5.5 or above in timed practice, book within four to six weeks. If one skill sits at 5.0, allow six to eight weeks of focused work on it. Results arrive in a few days, but leave room for a second sitting before your ILR date."], links: [
+        { label: "IELTS study plan, with a 6-week UKVI schedule", href: "/blog/ielts-4-week-study-plan" },
+        { label: "IELTS results, TRF validity and remarks", href: "/blog/ielts-results-trf-validity-remark" },
+      ] },
+      { heading: "Check your four skills before you pay for the test", paragraphs: ["The fee is the same whether you pass or miss by half a band in one skill, so find out which skill is short first. On IELTSVega you can take full timed mock tests on screen, in the same computer format IELTS for UKVI uses, and get an instant AI band for Writing and Speaking, so you know you are at 5.5 in all four before you book."] },
+    ],
+    faqs: [
+      { q: "What IELTS score do I need for UK ILR from March 2027?", a: "For settlement applications made on or after 26 March 2027, you need CEFR B2. On IELTS for UKVI (Academic or General Training) that is at least 5.5 in each of Listening, Reading, Writing and Speaking. Applications made before that date still need B1, which is 4.0 in each skill on IELTS for UKVI." },
+      { q: "Is IELTS Life Skills B1 accepted for ILR after March 2027?", a: "No. IELTS Life Skills only goes up to B1, and from 26 March 2027 settlement needs B2. Life Skills B1 still works for ILR applications submitted before 26 March 2027." },
+      { q: "Does the B2 rule apply if I came to the UK before it was announced?", a: "Yes. The Home Office says the change applies to people already on a pathway to settlement. What matters is the date you submit your ILR application, not when your first visa was granted." },
+      { q: "Do I still need the Life in the UK test?", a: "Yes. HC 1691 raises the English level only. The Life in the UK test is still part of the knowledge of language and life requirement for settlement." },
+      { q: "Who is exempt from the B2 English requirement for settlement?", a: "Applicants aged 65 or over or under 18, people whose physical or mental condition makes it unreasonable to expect them to meet it, nationals of majority English-speaking countries on the Home Office list, and people with a UK degree or an equivalent degree taught in English. India is not on the nationality list." },
+      { q: "How long is an IELTS for UKVI result valid for ILR?", a: "Appendix KoLL accepts a test taken no more than two years before the date of your application. A result from early 2027 can therefore support an ILR application into early 2029, but it must be a B2 result if you apply on or after 26 March 2027." },
+    ],
+  },
+  /**
+   * Timely policy post (7 Dec 2026): Canada's 2027 study permit cap.
+   * Primary source: IRCC notice "2027 provincial and territorial allocations
+   * under the international student cap", dated 1 December 2026,
+   * https://www.canada.ca/en/immigration-refugees-citizenship/news/notices/2027-provincial-territorial-allocations-international-student-cap.html
+   * ANNOUNCED (set by that notice, applies to 2027): 309,670 PAL/TAL-required
+   * applications accepted for processing; issuance target up to 403,000
+   * (150,000 new arrivals + 253,000 extensions), down from 408,000 in 2026;
+   * provincial allocations identical to 2026; master's/doctoral at public DLIs,
+   * K-12, some priority/vulnerable groups and same-DLI-same-level extensions
+   * exempt. The notice says nothing about language tests or the PGWP.
+   * The 2026 new-arrival figure (155,000) is attributed to CIC News, not canada.ca.
+   * IN FORCE (unchanged): SDS ended 8 Nov 2024, 2 p.m. ET (IRCC notice);
+   * PGWP language rule CLB 7 university / CLB 5 college for PGWP applications
+   * made on or after 1 Nov 2024; results under 2 years old at submission;
+   * IELTS General Training (canada.ca PGWP eligibility + documents pages).
+   * IELTS-CLB values from the canada.ca Express Entry language-testing page,
+   * matching the table in ielts-score-for-canada-express-entry.
+   * A House of Commons CIMM report recommending country-specific caps is a
+   * recommendation only; the 2027 notice contains no country cap.
+   */
+  {
+    slug: "canada-study-permit-cap-2027",
+    seoTitle: "Canada Study Permit Cap 2027: What Indian Students Need",
+    title: "Canada study permit cap 2027: what it means for Indian students",
+    excerpt:
+      "Canada will issue up to 403,000 study permits in 2027, with only 150,000 for new arrivals. Who needs a PAL, who is exempt, and what IELTS score to aim for.",
+    category: "Requirements",
+    date: "December 2026",
+    publishedAt: "2026-12-07",
+    readMins: 8,
+    keywords: [
+      "canada study permit cap 2027",
+      "canada study permit 2027",
+      "canada international student cap 2027",
+      "pal cap 2027",
+      "canada student visa 2027 india",
+      "ielts for canada student visa 2027",
+      "pgwp language requirement ielts",
+      "provincial attestation letter 2027",
+      "canada study permit 2027 provincial allocation",
+      "pgwp clb 7 ielts",
+    ],
+    sections: [
+      { paragraphs: ["Short answer: on 1 December 2026, IRCC said it expects to issue up to 403,000 study permits in 2027. That is 5,000 fewer than the 2026 target, and the whole cut falls on newcomers. Only 150,000 permits are planned for new arrivals, and 253,000 are for students already in Canada who are extending. The cap on applications from students who need a provincial or territorial attestation letter (PAL/TAL) stays at 309,670, and every province gets the same share it had in 2026.", "For an Indian student aiming at a 2027 intake, three things follow. Fewer seats for new arrivals means apply early. Master's and PhD students at public universities still do not need a PAL. And IRCC announced no change to English tests: your university sets your IELTS score for admission, and the PGWP language rule from November 2024 still applies when you graduate."] },
+      { heading: "The 2027 numbers at a glance", paragraphs: ["Everything in this table comes from IRCC's 1 December 2026 notice unless it says otherwise. These are planning targets and caps for the 2027 calendar year, not a guarantee of how many permits will actually be approved."], table: {
+        caption: "Source: IRCC notice, 1 December 2026, unless marked. Figures are targets and caps for 2027.",
+        headers: ["Measure", "2027", "2026", "What it means for you"],
+        rows: [
+          ["Study permits IRCC expects to issue", "Up to 403,000", "408,000", "5,000 fewer permits overall"],
+          ["Permits for new arrivals", "150,000", "155,000 (reported by CIC News)", "The whole cut falls on first-time students"],
+          ["Extensions for students already in Canada", "253,000", "Not given in the 2027 notice", "Most permits go to people already studying there"],
+          ["PAL/TAL applications IRCC will process", "309,670", "309,670", "Same application cap as 2026"],
+          ["Provincial and territorial shares", "Same as 2026", "-", "No province gained or lost places"],
+          ["English test rules", "No change announced", "-", "Your university's IELTS score still decides admission"],
+        ],
+      } },
+      { heading: "How the 309,670 places are split by province", paragraphs: ["Each province and territory hands its share to its own colleges and universities, which issue the attestation letters. A seat in Ontario cannot be used in British Columbia, so the province you choose matters."], table: {
+        caption: "2027 PAL/TAL application allocations, unchanged from 2026. Source: IRCC notice, 1 December 2026.",
+        headers: ["Province or territory", "2027 allocation"],
+        rows: [
+          ["Ontario", "104,780"],
+          ["Quebec", "93,069"],
+          ["British Columbia", "32,596"],
+          ["Alberta", "32,271"],
+          ["Saskatchewan", "11,349"],
+          ["Manitoba", "11,196"],
+          ["Nova Scotia", "8,480"],
+          ["New Brunswick", "8,004"],
+          ["Newfoundland and Labrador", "5,507"],
+          ["Prince Edward Island", "1,376"],
+          ["Northwest Territories", "785"],
+          ["Yukon", "257"],
+          ["Nunavut", "0 (no designated post-secondary institutions)"],
+          ["Total", "309,670"],
+        ],
+      } },
+      { heading: "Do you need a PAL for 2027?", paragraphs: ["A PAL or TAL is a letter from the province confirming that your application uses one of its cap places. You get it through your college or university after you accept the offer, and it goes in with your study permit application. An offer letter alone does not guarantee one: the institution has a fixed number to give out."], bullets: ["You need one if you are applying for a diploma, a postgraduate certificate, an undergraduate degree, or a master's or PhD at a private institution. This covers most Indian students heading to Canadian colleges.", "You do not need one for a master's or doctoral programme at a public designated learning institution (DLI). This exemption, in place since 1 January 2026, continues in 2027.", "You do not need one for school (kindergarten to grade 12), if you belong to certain Government of Canada priority or vulnerable groups, or if you are extending your permit at the same institution and at the same level of study.", "Exempt applications do not count against the 309,670 cap, but they are still assessed in full. Exempt from the cap does not mean exempt from refusal."] },
+      { heading: "What the cut means for an Indian student in 2027", paragraphs: ["The 309,670 figure counts applications, not approvals, and the planned number of new arrivals is lower than in 2026. Each institution has a fixed share of attestation letters, so timing and the quality of your application both count."], bullets: ["Apply early. College and university PAL quotas for popular programmes in Ontario and BC can run out before the intake is full. Aim to have your offer, PAL and study permit application ready months before the course starts, not weeks.", "Make the application hard to refuse. Clear proof of funds, a study plan that explains why this course in Canada makes sense after your Indian qualifications, and documents that agree with each other.", "Clear the English requirement with room to spare. Since the Student Direct Stream ended, there is no IRCC fast-track that hinges on a fixed IELTS score, but your institution's minimum is still a hard gate. A score that only just meets it can leave you out if the programme fills with stronger applicants.", "Weigh a master's at a public university. It skips the PAL step entirely, although it still needs a full study permit approval."], links: [
+        { label: "When to book IELTS for 2027, worked back from your intake", href: "/blog/when-to-book-ielts-2027" },
+        { label: "IELTS Academic vs General Training: which one you need", href: "/blog/ielts-academic-vs-general-training" },
+      ] },
+      { heading: "What IELTS score do you need for a Canada study permit in 2027?", paragraphs: ["IRCC does not publish one IELTS minimum for study permits. Your college or university sets the English requirement for admission, and the visa officer looks at whether you meet it. Requirements vary by course and level: check the programme page for the overall band and the minimum in each skill.", "This changed on 8 November 2024, when IRCC closed the Student Direct Stream. SDS was the faster route many Indian students used, and it came with a fixed IELTS minimum. Since then everyone applies through the regular stream, so the test score you need is whatever your institution asks for. Nothing in the 2027 notice changes that, and IRCC announced no new English-test rule for students."] },
+      { heading: "The PGWP language rule, in IELTS bands", paragraphs: ["The English test that catches students out comes later. Anyone applying for a Post-Graduation Work Permit (PGWP) on or after 1 November 2024 must prove their language level, and the bar depends on what you studied:"], bullets: ["University graduates (bachelor's, master's, PhD or other university programme): CLB 7, which on IELTS General Training is 6.0 in Listening, Reading, Writing and Speaking.", "College graduates (college, polytechnic or other non-university programme): CLB 5, which on IELTS General Training is Listening 5.0, Reading 4.0, Writing 5.0 and Speaking 5.0.", "The result must be less than two years old on the day you submit the PGWP application. A test you took for admission before a two-year course will usually have expired by then.", "IRCC tells PGWP applicants to take IELTS General Training, not Academic. If you sat Academic for your university, plan on a General Training test before you graduate."], links: [
+        { label: "IELTS score for Canada PR: the full CLB chart", href: "/blog/ielts-score-for-canada-express-entry" },
+        { label: "IELTS vs PTE vs Duolingo: which test to take", href: "/blog/ielts-vs-pte-vs-duolingo" },
+      ] },
+      { heading: "What is announced, and what is already in force", bullets: ["Announced on 1 December 2026: the 2027 application cap, the 403,000 issuance target with its 150,000 and 253,000 split, the provincial allocations and the PAL exemptions. The notice sets these for the 2027 calendar year.", "Already in force: the end of SDS (8 November 2024), the PGWP language rule (PGWP applications made on or after 1 November 2024) and the master's and PhD PAL exemption (since 1 January 2026).", "Proposed only: a House of Commons immigration committee report recommended caps on nationals of countries with high overstay or asylum-claim rates. That is a recommendation, not a rule, and there is no country cap in the 2027 notice."], links: [
+        { label: "Australia student visa 2026: can you still bring your spouse?", href: "/blog/australia-student-visa-dependants-ban-2026" },
+        { label: "UK Graduate visa: two years or 18 months?", href: "/blog/uk-graduate-visa-2-years-or-18-months-2026" },
+      ] },
+      { heading: "Get your IELTS score secured before the rush", paragraphs: ["With fewer places for new students, the applications that move first are the ones with every document ready, and the English score is the one you control completely. On IELTSVega you can sit full timed mock tests on screen, the way computer-delivered IELTS runs, and get an instant AI band for Writing and Speaking, so you know you have margin over your university's minimum before you book."] },
+    ],
+    faqs: [
+      { q: "What is Canada's study permit cap for 2027?", a: "IRCC will accept up to 309,670 study permit applications from students who need a PAL or TAL in 2027, the same as 2026. Separately, it expects to issue up to 403,000 study permits in total: 150,000 to new arrivals and 253,000 to students extending their stay." },
+      { q: "Do master's students need a PAL for Canada in 2027?", a: "Not if the programme is at a public designated learning institution. Master's and doctoral students at public DLIs remain exempt in 2027, as do school students and people extending at the same institution and level. Master's students at private institutions still need one." },
+      { q: "Is the 2027 cap harder for Indian students?", a: "The cap is not country-specific, but it is tighter for anyone arriving for the first time: new-arrival permits fall to 150,000 and the whole 5,000 cut comes from that group. Many Indian students choose college programmes that need a PAL, so applying early matters more than before." },
+      { q: "Did IRCC change the IELTS requirement for a Canada study permit in 2027?", a: "No. The 1 December 2026 notice does not mention language tests. Your college or university sets the IELTS score for admission, and has done since the Student Direct Stream ended on 8 November 2024." },
+      { q: "What IELTS score do I need for a PGWP?", a: "CLB 7 if you studied at university, which is 6.0 in each skill on IELTS General Training. CLB 5 if you studied at a college or polytechnic, which is Listening 5.0, Reading 4.0, Writing 5.0 and Speaking 5.0. The result must be under two years old when you apply." },
+      { q: "Does an offer letter guarantee a PAL?", a: "No. Each institution receives a fixed number of attestation letters from its province, and they can run out. Accept your offer early and ask the admissions office how and when it issues PALs for your intake." },
+    ],
+  },
+  /**
    * Booking-season post (23 Nov 2026): "when should I book IELTS for 2027".
    * Nothing on the site answered it at peak booking season, while a competitor
    * refreshed its 2027 guide on 27 Oct. Distinct from ielts-exam-dates-slot-
@@ -36,6 +345,7 @@ export const TOPIC_POSTS_2026: BlogPost[] = [
     category: "Booking",
     date: "November 2026",
     publishedAt: "2026-11-23",
+    updatedAt: "2026-12-07",
     readMins: 8,
     keywords: [
       "when should i book ielts",
@@ -74,11 +384,14 @@ export const TOPIC_POSTS_2026: BlogPost[] = [
         { label: "IELTS results, TRF validity and remarks", href: "/blog/ielts-results-trf-validity-remark" },
         { label: "IELTS score for Canada Express Entry", href: "/blog/ielts-score-for-canada-express-entry" },
       ] },
-      { heading: "Leave room for one retake", paragraphs: ["Plan for a second attempt even if you do not expect to need one. If one skill misses your target, One Skill Retake lets you re-sit just that skill within 60 days of the original test and in the same country. It is offered for computer-delivered tests only and costs less than a full test: in India, INR 12,650 against INR 19,000 for IELTS on computer, or INR 19,250 for IELTS for UKVI. Confirm that your university or visa route accepts a One Skill Retake result before you rely on one.", "A first test three months before your deadline gives you time for a One Skill Retake and still leaves a full test as a backup. A first test three weeks before leaves you with no second chance."], links: [
+      { heading: "Leave room for one retake", paragraphs: ["Plan for a second attempt even if you do not expect to need one. If one skill misses your target, One Skill Retake lets you re-sit just that skill within 60 days of the original test and in the same country. It is offered for IELTS on computer, including the Writing on Paper option, and costs less than a full test: in India, INR 12,650 against INR 19,000 for IELTS on computer, or INR 19,250 for IELTS for UKVI. These fees rise on 1 January 2027, though a booking paid by 31 December keeps the current fee even for a 2027 date. Confirm that your university or visa route accepts a One Skill Retake result before you rely on one.", "A first test three months before your deadline gives you time for a One Skill Retake and still leaves a full test as a backup. A first test three weeks before leaves you with no second chance."], links: [
         { label: "IELTS One Skill Retake: rules, fee and who accepts it", href: "/blog/ielts-one-skill-retake-guide" },
         { label: "IELTS exam fee 2026", href: "/blog/ielts-exam-fee-2026" },
+        { label: "IELTS fee hike 2027: book before 31 December 2026", href: "/blog/ielts-fee-increase-2027" },
       ] },
-      { heading: "Policy dates that matter for 2027 plans", bullets: ["UK Graduate visa: 18 months for applications made from 1 January 2027, and two years for applications made on or before 31 December 2026. A two-year exception for some universities was announced in the 28 October Budget but is not yet law.", "Australia: since 2 October 2026 most new student visas cannot include a partner or children. No IELTS requirement changed.", "UK Skilled Worker: since 8 January 2026, first-time applicants need B2, which on IELTS for UKVI means 5.5 in every skill."], links: [
+      { heading: "Policy dates that matter for 2027 plans", bullets: ["UK Graduate visa: 18 months for applications made from 1 January 2027, and two years for applications made on or before 31 December 2026. A two-year exception for some universities was announced in the 28 October Budget but is not yet law.", "Australia: since 2 October 2026 most new student visas cannot include a partner or children. No IELTS requirement changed.", "UK Skilled Worker: since 8 January 2026, first-time applicants need B2, which on IELTS for UKVI means 5.5 in every skill.", "Canada: up to 403,000 study permits in 2027, only 150,000 of them for new arrivals, with the attestation letter cap unchanged at 309,670.", "UK settlement: ILR applications made on or after 26 March 2027 need B2 English, 5.5 in each skill on IELTS for UKVI, instead of B1."], links: [
+        { label: "B2 English for UK settlement from March 2027", href: "/blog/uk-ilr-b2-english-requirement-2027" },
+        { label: "Canada study permit cap 2027: what it means for Indian students", href: "/blog/canada-study-permit-cap-2027" },
         { label: "UK Graduate visa: two years or 18 months?", href: "/blog/uk-graduate-visa-2-years-or-18-months-2026" },
         { label: "Australia student visa 2026: can you still bring your spouse?", href: "/blog/australia-student-visa-dependants-ban-2026" },
         { label: "Is the IELTS format changing in 2027? The rumours checked", href: "/ielts-2026-changes" },
@@ -374,20 +687,34 @@ export const TOPIC_POSTS_2026: BlogPost[] = [
    * the lawsuit AAU v. DHS filed 5 Oct 2026 in the District of Massachusetts,
    * with a motion for a preliminary injunction and stay.
    * GUIDANCE, NOT A NEW RULE: the CPT regulation is unchanged; the broadcasts
-   * say they are not a rule or final action. No court order as of 13 Oct 2026.
-   * Update on any preliminary-injunction ruling, new SEVP guidance, or a rule.
+   * say they are not a rule or final action.
+   *
+   * Updated 7 Dec 2026 (news/drafts/2026-11-19-us-cpt-restrictions-lawsuit-
+   * 2026-update.md): on 17 Nov 2026 Judge Kobick granted a stay (5 U.S.C. 705)
+   * and a preliminary injunction (ECF 36, read in full from the aau.edu PDF on
+   * 7 Dec). Order para 1: both broadcasts STAYED, may not be enforced or
+   * applied pending judicial review (nationwide, per the opinion). Para 2: DHS
+   * ENJOINED from carrying out the broadcasts' reading of 8 CFR
+   * 214.2(f)(10)(i) as to the plaintiffs and their members, incl. members'
+   * employees and students, prospectively and for past approvals. The court
+   * REFUSED to order rescission of adverse actions or notice to every school.
+   * Preliminary; no appeal on the docket (last filing 17 Nov) as of 7 Dec.
    */
   {
     slug: "us-cpt-restrictions-lawsuit-2026",
-    seoTitle: "CPT 2026: Is It Banned? ICE Rules and the Lawsuit",
-    title: "Can F-1 students still do CPT? 2026 ICE restrictions and the lawsuit",
+    seoTitle: "CPT 2026: Court Pauses ICE Limits. Is CPT Back?",
+    title: "Can F-1 students do CPT again? The 2026 ICE limits and the court ruling",
     excerpt:
-      "ICE now says CPT must be required for every student in a program. It is guidance, not a new rule, and universities have sued. What it means for you.",
+      "A court has paused ICE's 2026 CPT restrictions. What it means for elective internships, Day 1 CPT and offers you already lost, and what is still uncertain.",
     category: "Requirements",
     date: "October 2026",
     publishedAt: "2026-10-13",
-    readMins: 8,
+    updatedAt: "2026-12-07",
+    readMins: 9,
     keywords: [
+      "cpt lawsuit ruling",
+      "court blocks cpt restrictions",
+      "is cpt allowed again",
       "cpt new rules 2026",
       "is cpt banned 2026",
       "is day 1 cpt banned",
@@ -402,8 +729,8 @@ export const TOPIC_POSTS_2026: BlogPost[] = [
     ],
     sections: [
       { paragraphs: [
-        "Short answer: CPT still exists, but far fewer internships now qualify, and many universities have stopped approving new CPT while a court case runs. In August 2026 the agency that oversees F-1 students told universities that Curricular Practical Training is allowed only when the training is required for every student in the program. An elective internship taken for credit no longer passes that test. Nothing in the regulation itself has changed.",
-        "On 5 October 2026 four university groups sued to reverse that reading. No court has ruled yet, so the narrow reading is what your school applies today. This post covers what ICE said, what it means for Day 1 CPT, what to do if you already have CPT, and what to ask a university before you accept an offer.",
+        "Short answer: yes, for now more internships can qualify again, but only your school can authorise CPT and many will move carefully. On 17 November 2026 a federal judge in Massachusetts paused the August 2026 ICE guidance that said Curricular Practical Training is allowed only when the training is required for every student in a program. That pause brings back, for the time being, the older reading under which an elective internship taken for credit could count.",
+        "It is a preliminary ruling, not the end of the case, and the government can appeal. This post covers what ICE said in August, what the court did, who the ruling protects, what it means for Day 1 CPT and for offers you already lost, and what to ask a university before you accept one.",
       ] },
       { heading: "What ICE told universities in August", paragraphs: [
         "The Student and Exchange Visitor Program (SEVP), part of Immigration and Customs Enforcement, sent two broadcast messages to designated school officials (DSOs), the staff who approve CPT. The first, on 12 August 2026 (BCM 2608-01), said SEVP was seeing CPT approvals that did not meet the regulation and would scrutinise them more closely. It told DSOs to approve CPT only where a degree could not be completed without it and where the work is required for all students in that degree.",
@@ -411,13 +738,13 @@ export const TOPIC_POSTS_2026: BlogPost[] = [
       ] },
       { heading: "Is this a new rule?", paragraphs: [
         "No. The CPT regulation has not been amended, and both broadcasts state that they are not a rule or a final agency action. What changed is how strictly ICE says the existing words must be read, and the warning attached to it. Universities have responded by applying the strict reading, because the risk of getting it wrong falls on the institution.",
-        "That is why the lawsuit matters. The universities argue that a change this large needed formal rulemaking with public comment. If a court agrees, it could pause the guidance. If it does not, the strict reading stays.",
+        "That is why the lawsuit mattered. On 17 November 2026 the court found the universities were likely to win on one point in particular: ICE had dropped its long-standing practice of treating elective for-credit training as CPT without admitting the change, explaining it or weighing the harm to schools and students that relied on the old practice. Under the Administrative Procedure Act that was enough to pause the guidance while the case goes on.",
       ] },
       { heading: "CPT before and after the August guidance", paragraphs: [
-        "The table compares how many schools handled CPT before August with what the broadcasts now require. Individual schools always had their own policies, so check yours.",
+        "The table compares how many schools handled CPT before August with what the broadcasts required. Since 17 November the broadcasts cannot be enforced, so the left-hand column is closer to what is allowed now. Individual schools always had their own policies, so check yours.",
       ], table: {
-        caption: "Based on SEVP broadcast messages 2608-01 (12 Aug 2026) and 2608-02 (24 Aug 2026) on ice.gov. Guidance, not a regulation change. Your DSO's current policy is what counts. Confirm with them before accepting any offer.",
-        headers: ["Situation", "Common practice before Aug 2026", "What the guidance now requires"],
+        caption: "Based on SEVP broadcast messages 2608-01 (12 Aug 2026) and 2608-02 (24 Aug 2026) on ice.gov. Guidance paused by the District of Massachusetts on 17 November 2026. Your DSO's current policy is what counts. Confirm with them before accepting any offer.",
+        headers: ["Situation", "Common practice before Aug 2026", "What the August guidance required (paused 17 Nov 2026)"],
         rows: [
           ["Internship as an optional elective for credit", "Often approved as CPT", "Does not qualify: optional training is not integral"],
           ["Internship required for every student in the program", "Approved", "Still qualifies"],
@@ -427,52 +754,62 @@ export const TOPIC_POSTS_2026: BlogPost[] = [
           ["OPT (after or during study)", "Separate from CPT", "Unchanged by this guidance. A fee is proposed separately"],
         ],
       } },
-      { heading: "Why universities are pausing CPT", paragraphs: [
+      { heading: "Why universities paused CPT, and whether they will restart", paragraphs: [
         "Because the penalty for a wrong approval lands on the school. SEVP warned that improper CPT could cost an institution its certification to enrol international students, which would affect every international student on campus, not just the ones on internships. Faced with that, many offices chose to stop approving anything that might not meet the strict reading until they had reviewed each program.",
-        "The pauses are written in similar terms. The University of Utah's international office said on 3 September 2026 that it would issue no new optional CPT until its review is complete. Iowa State's office paused new CPT for work that is not required for all students, regardless of citizenship, and said previously approved CPT stays valid until its current end date. Press reports also name Harvard, MIT, Boston University, Tufts, Penn and several University of California campuses among schools that have paused or narrowed CPT.",
+        "The pauses are written in similar terms. The University of Utah's international office said on 3 September 2026 that it would issue no new optional CPT until its review is complete. Iowa State's office paused new CPT for work that is not required for all students, regardless of citizenship, and said previously approved CPT stays valid until its current end date. Press reports also name Harvard, MIT, Boston University, Tufts, Penn and several University of California campuses among schools that paused or narrowed CPT.",
+        "After the ruling, expect schools to restart at different speeds. Some will resume approving elective CPT quickly. Others will wait to see whether the government appeals. Your international office's own notice is the answer for your school.",
       ] },
       { heading: "The lawsuit", paragraphs: [
         "The Association of American Universities, the Presidents' Alliance on Higher Education and Immigration, NAFSA and the Association of Independent Colleges and Universities in Massachusetts filed the case on 5 October 2026 in the federal district court in Massachusetts, against ICE, the Department of Homeland Security and the Department of Justice. With the complaint they asked the court for a preliminary injunction and a stay, which would pause the August guidance while the case is decided.",
-        "They argue that the broadcasts reversed about 35 years of practice without explanation or public comment, and that the threat of penalties is unlawful. They ask the court to restore the earlier CPT framework and to protect students and schools from penalties for past approvals. Those are the plaintiffs' claims, not findings. As of 13 October 2026 the court has not ruled on the motion, and ICE has said it does not comment on pending litigation.",
+        "They argued that the broadcasts reversed about 35 years of practice without explanation or public comment. The court heard the motion on 6 November 2026, and on 17 November Judge Julia E. Kobick granted it. Her order does two things. It stays both August broadcasts, so they cannot be enforced or applied anywhere while the case continues. It also bars DHS from applying the broadcasts' reading of the CPT regulation to the four groups that sued and their members, including member schools' students, both for new approvals and for approvals given before August.",
+        "The judge refused two other requests: an order making DHS undo actions already taken, and an order making it notify every certified school. It is preliminary relief, so the court has not decided the case in full. As of 7 December 2026 no appeal had been filed on the court docket.",
       ] },
       { heading: "If you already have CPT or an internship offer", paragraphs: [
-        "Most schools that paused CPT have said that authorisations already approved stay valid until their end date. Iowa State says so in writing. Press and plaintiff statements say some students with offers that were still pending lost them.",
-        "Do not start or continue work unless your CPT authorisation shows in SEVIS and on your I-20 for those exact dates and that employer. Working without it can break F-1 status, and that problem follows you into OPT, H-1B and any later visa. If your school withdraws or refuses CPT, ask your DSO in writing what changed and whether it will revisit the decision if a court acts.",
+        "Authorisations that were approved and never withdrawn stay valid as before. If your CPT was refused, withdrawn or allowed to expire under the August guidance, the ruling does not bring it back on its own, and the court specifically declined to order DHS to undo past actions. You need a fresh authorisation from your DSO, entered in SEVIS, before you start. If you lost an offer, ask the employer whether the start date can move, and ask your DSO in writing whether it will now review your program again.",
+        "Do not start or continue work unless your CPT authorisation shows in SEVIS and on your I-20 for those exact dates and that employer. Working without it can break F-1 status, and that problem follows you into OPT, H-1B and any later visa.",
       ] },
       { heading: "How much CPT can you do, and does it cost you OPT?", paragraphs: [
         "The regulation sets no overall cap on CPT, and the August guidance did not add one. Part-time CPT, 20 hours a week or less, has no effect on OPT. Full-time CPT is the trap: if you build up 12 months or more of full-time CPT, you lose eligibility for post-completion OPT. Less than 12 months of full-time CPT does not reduce your OPT.",
-        "CPT is also never mandatory for you as a student. It is a work authorisation your school grants when your program requires the training. Under the August guidance, that requirement has to apply to everyone in the program.",
+        "CPT is also never mandatory for you as a student. It is a work authorisation your school grants when the training is part of your curriculum.",
       ] },
       { heading: "If you are choosing a US university for 2027", paragraphs: [
         "If paid work during your degree is part of your plan, ask each university two questions in writing before you accept. First, is practical training required for every student in this program, international and domestic? Second, has the school paused or narrowed CPT since August 2026? A program built around a required co-op or practicum is in a much stronger position than one that offers internships as an option.",
-        "Be careful with programs sold mainly on Day 1 CPT. They are not banned, but they are exactly the kind of program SEVP said it is scrutinising, and ICE has warned schools they could lose certification. Put this together with the proposed OPT fee before you commit: both affect how much work, and how much income, a US degree can lead to.",
+        "Be careful with programs sold mainly on Day 1 CPT. The ruling helps them for now, but it is preliminary, the government can appeal, and SEVP has said it is scrutinising schools that use CPT mainly for work. A program built around a required co-op or practicum is safe whichever way the case ends. Put this together with the proposed OPT fee before you commit: both affect how much work, and how much income, a US degree can lead to.",
       ] },
       { heading: "What this does NOT change: your English requirement", paragraphs: [
         "The CPT guidance is about work during study, not about admission or the F-1 visa. There is no single US visa-level IELTS score. Universities set their own minimums, usually 6.5 to 7.0 for graduate programs and around 6.0 to 6.5 for undergraduate, and your I-20 records whether you met them.",
         "If the US route looks less attractive because of CPT, the OPT fee proposal and the duration-of-status case, you may compare other countries, each with its own English rules. One score that clears the strictest requirement keeps every option open.",
       ], links: [
         { label: "Will you have to pay $70,000 for OPT? The proposed rule explained", href: "/blog/us-opt-fee-70000-proposed-rule-2026" },
-        { label: "How long you can stay on an F-1 visa now the 4-year rule is blocked", href: "/blog/us-f1-duration-of-status-rule-blocked-2026" },
+        { label: "How long you can stay on an F-1 visa now the 4-year rule is struck down", href: "/blog/us-f1-duration-of-status-rule-blocked-2026" },
         { label: "IELTS vs TOEFL: which one US universities prefer", href: "/blog/ielts-vs-toefl" },
         { label: "IELTS band score calculator", href: "/ielts-band-score-calculator" },
       ] },
       { heading: "What to do now", bullets: [
         "Already on CPT: confirm with your DSO that your authorisation still stands, and do not work outside the dates and employer in SEVIS.",
-        "Holding an internship offer: ask your DSO before you accept whether your program meets the required-for-all test, and get the answer in writing.",
-        "Choosing a university: ask whether practical training is required for every student in the program, and whether CPT has been paused since August 2026.",
-        "Treat Day 1 CPT programs with caution until the court rules or SEVP clarifies.",
+        "Holding or chasing an internship offer: ask your DSO whether the school has resumed approving elective CPT since the 17 November ruling, and get the answer in writing.",
+        "Choosing a university: ask whether practical training is required for every student in the program, and whether CPT was paused after August 2026 and has restarted.",
+        "Treat Day 1 CPT programs with caution: the ruling is preliminary and can be appealed.",
+        "Do not start work on the strength of news about the ruling. Start only when your CPT shows in SEVIS and on your I-20 for that employer and those dates.",
         "Keep full-time CPT under 12 months in total if you want to keep OPT.",
         "Do not pay an agent or employer who promises CPT \"regardless\" of the new guidance. Only your DSO can authorise it.",
         "Finish your English test early. It is the one part of the plan no US rule change has touched.",
       ] },
+      { heading: "Sources", paragraphs: ["Checked on 7 December 2026. The case is ongoing, so check the date at the top of this post."], links: [
+        { label: "Memorandum and order on the motion for a preliminary injunction, AAU v. DHS, D. Mass. No. 1:26-cv-14520 (17 November 2026)", href: "https://www.aau.edu/uploads/files/general/District-Judge-Julia-E-Kobick-Memorandum-and-Order-on-Plaintiffs-Motion-for-a-Preliminary-Injuntion-11-17.pdf" },
+        { label: "CourtListener: district court docket, AAU v. DHS", href: "https://www.courtlistener.com/docket/74919449/association-of-american-universities-v-us-department-of-homeland-security/" },
+        { label: "ICE SEVP broadcast message 2608-01 (12 August 2026)", href: "https://www.ice.gov/doclib/sevis/pdf/bcm260801.pdf" },
+        { label: "ICE SEVP broadcast message 2608-02 (24 August 2026)", href: "https://www.ice.gov/doclib/sevis/pdf/bcm_260802.pdf" },
+      ] },
     ],
     faqs: [
-      { q: "Is CPT banned in 2026?", a: "No. CPT still exists, and the regulation has not changed. Since August 2026 ICE guidance says it is allowed only where the training is required for every student in the program, so many elective internships no longer qualify." },
-      { q: "Why is CPT being paused?", a: "SEVP warned in August 2026 that wrongly approved CPT could cost a school its certification to enrol international students. Many universities paused new CPT approvals while they check which programs meet the stricter required-for-all-students test." },
-      { q: "Is Day 1 CPT banned?", a: "Not as such. No rule bans CPT in the first term. But a Day 1 CPT program must meet the same test, training required for all students in the curriculum, and SEVP has said it is scrutinising schools that use CPT mainly for work." },
-      { q: "Can I do CPT for an elective internship?", a: "Under the August 2026 SEVP guidance, no. If the course is optional, the training is not integral to the curriculum, so a DSO should not authorise CPT for it. A court could change this if the lawsuit succeeds." },
+      { q: "Is CPT banned in 2026?", a: "No. CPT still exists and the regulation never changed. ICE guidance from August 2026 narrowed it to training required for every student in a program, but a federal court paused that guidance on 17 November 2026." },
+      { q: "Has a court blocked the new CPT guidance?", a: "Yes, for now. On 17 November 2026 Judge Julia E. Kobick in the District of Massachusetts stayed the two August 2026 SEVP broadcasts and granted a preliminary injunction protecting the university groups that sued and their members. It is a preliminary ruling and the government can appeal." },
+      { q: "Does the court ruling restore CPT I was refused?", a: "No, not automatically. The ruling does not authorise anyone to work, and the court declined to order DHS to undo past actions. If your CPT was refused, withdrawn or expired under the August guidance, you need a new authorisation from your DSO in SEVIS before you start." },
+      { q: "Why did universities pause CPT?", a: "SEVP warned in August 2026 that wrongly approved CPT could cost a school its certification to enrol international students. Many universities paused new CPT approvals to check which programs met the stricter test. Since the 17 November ruling, schools are deciding when to restart." },
+      { q: "Is Day 1 CPT banned?", a: "No rule bans CPT in the first term, and the 17 November 2026 ruling paused the stricter August test. Day 1 programs still face SEVP scrutiny, and the ruling could be appealed, so check with the school before relying on one." },
+      { q: "Can I do CPT for an elective internship?", a: "Possibly again. The 17 November 2026 ruling paused the guidance that excluded elective internships, so a school may authorise CPT for credit-bearing training that is part of your curriculum even if it is not required of everyone. Your DSO still decides, and some schools may wait to see if the government appeals." },
       { q: "How much CPT can an F-1 student do?", a: "There is no overall limit. Part-time CPT (20 hours a week or less) does not affect OPT, but 12 months or more of full-time CPT makes you ineligible for post-completion OPT." },
-      { q: "Has a court blocked the new CPT guidance?", a: "Not as of 13 October 2026. University groups sued on 5 October 2026 in the District of Massachusetts and asked for a preliminary injunction, but no order has been issued, so schools are applying the stricter reading." },
       { q: "Does the CPT guidance affect OPT?", a: "No. OPT is separate and unchanged by this guidance. A separate DHS proposal of 8 October 2026 would add a fee for OPT, but it is not law and does not cover CPT." },
       { q: "Has the IELTS score for US universities changed because of this?", a: "No. The guidance is about work during study. Universities still set their own English minimums, usually IELTS 6.5 to 7.0 for graduate programs, and the F-1 visa rules on English are unchanged." },
     ],
@@ -686,7 +1023,7 @@ export const TOPIC_POSTS_2026: BlogPost[] = [
         { label: "IELTS vs TOEFL: which one US universities prefer", href: "/blog/ielts-vs-toefl" },
         { label: "IELTS vs PTE vs Duolingo: which test is accepted where", href: "/blog/ielts-vs-pte-vs-duolingo" },
         { label: "CPT in 2026: what ICE changed and what the lawsuit asks for", href: "/blog/us-cpt-restrictions-lawsuit-2026" },
-        { label: "How long you can stay on an F-1 visa now the 4-year rule is blocked", href: "/blog/us-f1-duration-of-status-rule-blocked-2026" },
+        { label: "How long you can stay on an F-1 visa now the 4-year rule is struck down", href: "/blog/us-f1-duration-of-status-rule-blocked-2026" },
         { label: "The US green card freeze on Infosys, TCS and Microsoft, and what it means for H-1B", href: "/blog/us-green-card-freeze-perm-infosys-tcs-2026" },
         { label: "IELTS band score calculator", href: "/ielts-band-score-calculator" },
       ] },
@@ -712,43 +1049,51 @@ export const TOPIC_POSTS_2026: BlogPost[] = [
    * Timely policy post (24 Sep 2026) — DHS final rule ending "duration of
    * status" for F/J/I (Federal Register 2026-14439, 17 July 2026), due in force
    * 15 September 2026, BLOCKED by a nationwide preliminary injunction in the
-   * District of Massachusetts on 14 September 2026. Nothing in the rule is in
-   * force. Written so it stays true whether the injunction holds, is appealed
-   * or is lifted; update on every court step. Updated 2 Oct 2026: notice of
-   * appeal to the First Circuit filed 30 Sep 2026 (D. Mass. ECF 53, 1st Cir.
-   * No. 26-2112); no stay sought as of 2 Oct; injunction still in force.
+   * District of Massachusetts on 14 September 2026. Updated 2 Oct 2026: notice
+   * of appeal to the First Circuit filed 30 Sep 2026 (D. Mass. ECF 53, 1st Cir.
+   * No. 26-2112).
+   *
+   * Updated 7 Dec 2026 (news/drafts/2026-11-19-us-f1-duration-of-status-rule-
+   * blocked-2026-update.md): on 16 Nov 2026 Judge Saylor granted the
+   * plaintiffs' summary judgment, denied DHS's, and VACATED the rule under
+   * 5 U.S.C. 706 (ECF 73, final judgment ECF 74; read on the CourtListener
+   * docket 7 Dec). Appealable within 60 days (to about 15 Jan 2027); no notice
+   * of appeal on the docket as of its 23 Nov update and none reported by 7 Dec.
+   * The "1st Cir. appeal held in abeyance" report (VisaVerge only) was NOT
+   * confirmed, so it is not stated. Slug kept for its history and links.
    */
   {
     slug: "us-f1-duration-of-status-rule-blocked-2026",
-    seoTitle: "F-1 Visa 4-Year Limit Blocked: How Long Can You Stay?",
-    title: "How long can you stay on an F-1 visa now the 4-year rule is blocked?",
+    seoTitle: "F-1 4-Year Limit Struck Down: How Long Can You Stay?",
+    title: "How long can you stay on an F-1 visa now the 4-year rule is struck down?",
     excerpt:
-      "A court has blocked the rule that would have capped F-1 stays at four years. What is in force today, what changes if it returns, and what to do now.",
+      "A US court has struck down the rule that would have capped F-1 stays at four years. What applies now, whether it can come back, and what to do.",
     category: "Requirements",
     date: "September 2026",
     publishedAt: "2026-09-24",
-    updatedAt: "2026-10-02",
+    updatedAt: "2026-12-07",
     readMins: 6,
     keywords: [
+      "duration of status rule struck down",
+      "duration of status rule vacated",
+      "is the f1 4 year rule still in effect",
       "f1 visa new rules 2026",
       "duration of status rule blocked",
       "how long can you stay in the us on an f1 visa",
       "f1 4 year limit",
-      "f1 duration of status injunction",
       "duration of status appeal",
-      "duration of status rule first circuit",
       "f1 extension of stay i-539",
-      "f1 grace period 30 days",
+      "f1 grace period 60 days",
       "f1 transfer rules 2026",
       "ielts score for us student visa",
     ],
     sections: [
-      { paragraphs: ["Short answer: for now, as long as your program lasts and you keep your status, exactly as before. On 14 September 2026, one day before it was due to start, a federal judge in Massachusetts blocked the Department of Homeland Security rule that would have capped F-1 admission at four years. Duration of status, the system that ties your stay to your studies rather than to a fixed date, is still the rule.", "The block is a preliminary injunction, not the end of the case. The rule itself still exists, the government has appealed, and the court has not yet decided the case in full. So the useful question is not only what applies today, but what would change for you if the rule came back. This post covers both, and it will be updated as the case moves."] },
-      { heading: "What the court did", paragraphs: ["Judge F. Dennis Saylor IV of the US District Court for the District of Massachusetts granted a nationwide preliminary injunction on 14 September 2026. It stops DHS and Immigration and Customs Enforcement from implementing or enforcing the rule while the lawsuit continues. The judge found that the challengers, a coalition of higher-education groups, were likely to succeed in arguing that the rule broke the Administrative Procedure Act, the law that governs how federal agencies make regulations.", "Because the order is nationwide, it protects every F-1 and J-1 student, not only those at the universities that sued."] },
-      { heading: "Is the 4-year rule in force?", paragraphs: ["No. As of 2 October 2026 no part of it is in force. Students are still admitted for duration of status, shown as \"D/S\" on the I-94, and you can stay as long as you are enrolled, making normal progress and following the terms of your status, plus the existing 60-day grace period after you finish.", "One thing to watch: the DHS Study in the States summary of the rule still describes it without mentioning the injunction. That page describes the rule as written, not what is in force. Your school's international office is the best day-to-day source."] },
-      { heading: "What the rule would change if it comes back", paragraphs: ["If the injunction is lifted on appeal or the government wins the case, these are the provisions that would apply. None of them apply today."], table: {
-        caption: "Provisions of the DHS final rule published 17 July 2026 (Federal Register 2026-14439), all blocked by the 14 September 2026 injunction. Check studyinthestates.dhs.gov and your school's international office before acting on any of them.",
-        headers: ["Issue", "Today (duration of status)", "Under the blocked rule"],
+      { paragraphs: ["Short answer: as long as your program lasts and you keep your status, exactly as before. On 16 November 2026 a federal judge in Massachusetts struck down the Department of Homeland Security rule that would have capped F-1 admission at four years. This time the court did not just pause it. It vacated the whole rule, so duration of status remains the system for every F-1 and J-1 student.", "The government can still appeal, and DHS could try again with a new rule through fresh rulemaking. Neither had happened as of 7 December 2026. This post explains what the court decided, what it means for students already in the US and for 2027 starters, and what would have to happen for a four-year cap to return."] },
+      { heading: "What the court did", paragraphs: ["In September the court blocked the rule the day before it was due to start, which kept it on hold while the case was argued. On 16 November 2026 Judge F. Dennis Saylor IV decided the case itself. He granted summary judgment to the coalition of higher-education groups that brought it, refused the government's request for judgment, and vacated the rule under the Administrative Procedure Act, the law that governs how federal agencies make regulations. The order calls the rule arbitrary, capricious and an abuse of discretion, and enters final judgment for the challengers.", "According to NAFSA's summary of the decision, the court found that DHS had not properly weighed costs against benefits, had not backed up its fraud and security reasons, had not looked at less burdensome options and had not answered significant public comments. Because the rule is vacated rather than paused for particular schools, it applies to no one."] },
+      { heading: "Is the 4-year rule in force?", paragraphs: ["No. No part of it applies, and after the 16 November judgment it is no longer an enforceable rule. Students are admitted for duration of status, shown as \"D/S\" on the I-94. You can stay as long as you are enrolled, make normal progress and follow the terms of your status, plus the existing 60-day grace period after you finish.", "One thing to watch: the DHS Study in the States summary of the rule may still describe it without mentioning the court's decision. That page describes the rule as written, not what applies. Your school's international office is the best day-to-day source."] },
+      { heading: "What the rule would have changed", paragraphs: ["The rule could only come back if an appeals court reverses the 16 November decision, or if DHS writes a new rule and puts it through a fresh public comment period. If either happened, these are the provisions to know. None of them apply today."], table: {
+        caption: "Provisions of the DHS final rule published 17 July 2026 (Federal Register 2026-14439), vacated by the District of Massachusetts on 16 November 2026. Check your school's international office before acting on any of them.",
+        headers: ["Issue", "Today (duration of status)", "Under the struck-down rule"],
         rows: [
           ["How long you are admitted", "For as long as you are enrolled and maintain status", "Until the program end date on your I-20, capped at four years"],
           ["Grace period after your program", "60 days", "30 days"],
@@ -759,31 +1104,31 @@ export const TOPIC_POSTS_2026: BlogPost[] = [
           ["English language programs", "No fixed overall limit", "24 months in total"],
         ],
       } },
-      { heading: "If you are already in the US", paragraphs: ["Do nothing new. You do not need to file Form I-539 or request a fixed-date I-94. Keep your enrolment full-time, keep your I-20 current, and speak to your designated school official before changing program, school or level, as you always should.", "Even under the blocked rule, students already here on duration of status would have been allowed to stay until their current program end date, up to four years, plus 60 days, without filing anything. Those who had filed for OPT or STEM OPT on time would not have needed a separate extension. Existing students were never the hardest-hit group."] },
-      { heading: "If you start in spring or fall 2027", paragraphs: ["This is the group with the most at stake. If the injunction holds, you will be admitted for duration of status like everyone before you. If it is overturned before you enter, you would be admitted to the end date on your I-20, capped at four years, and a graduate student would lose the ability to transfer or switch programs freely.", "In practice that matters most for PhD students, whose programs often run past four years, and for anyone who might want to change course after arriving. If you already have an I-20 and a visa appointment, nothing about the appointment changes: the visa itself is the same F-1, and the rule governs how long you are admitted at the border, not whether you get the visa."], links: [{ label: "The proposed $70,000 OPT fee and what it means for 2027 starters", href: "/blog/us-opt-fee-70000-proposed-rule-2026" }] },
-      { heading: "What happens next", paragraphs: ["On 30 September 2026 the government filed a notice of appeal against the injunction with the US Court of Appeals for the First Circuit (case number 26-2112). Filing an appeal does not bring the rule back. The injunction stays in force while the appeal is heard, unless the government asks for a stay and a court grants one. As of 2 October 2026 the government had not asked for a stay.", "The case also continues in the district court in Massachusetts, which scheduled a status conference for 2 October 2026. Any of these steps can change the answer above, so check the date at the top of this post."] },
-      { heading: "What this does NOT change: your English requirement", paragraphs: ["The court case is about how long you can stay, not how you qualify. Nothing in the rule or the injunction touches English testing. The US has no single visa-level IELTS score. Your university sets its own minimum, usually 6.5 to 7.0 for graduate programs and around 6.0 to 6.5 for undergraduate, and your I-20 records whether you have met it. The consular officer can still ask you questions in English at the interview.", "One provision does have an English-learning angle. If the rule returns, English language programs would be capped at 24 months in total. If you plan to do an intensive English course before your degree, raising your IELTS band before you travel shortens the time you need in that program, and it may let you skip it altogether."], links: [
+      { heading: "If you are already in the US", paragraphs: ["Do nothing new. You do not need to file Form I-539 or request a fixed-date I-94. Keep your enrolment full-time, keep your I-20 current, and speak to your designated school official before changing program, school or level, as you always should."] },
+      { heading: "If you start in spring or fall 2027", paragraphs: ["This group had the most at stake, and the ruling is good news for it. Unless the decision is reversed before you arrive, you will be admitted for duration of status like everyone before you, and as a graduate student you keep the normal ability to transfer or change program with your school's approval. An appeal takes months, and an appeals court would also have to agree to pause or reverse the ruling before anything changed at the border.", "If you already have an I-20 and a visa appointment, nothing about the appointment changes. The visa is the same F-1. The rule was about how long you are admitted at the border, not whether you get the visa."], links: [{ label: "The proposed $70,000 OPT fee and what it means for 2027 starters", href: "/blog/us-opt-fee-70000-proposed-rule-2026" }] },
+      { heading: "What happens next", paragraphs: ["The government has 60 days from the 16 November judgment to appeal to the US Court of Appeals for the First Circuit, which runs to about mid-January 2027. As of 7 December 2026 no appeal of the judgment had been filed on the district court docket or reported. If the government does appeal, the ruling stays in place unless it also asks for a stay and a court grants one.", "The government had already appealed the September injunction (First Circuit case 26-2112). That appeal was about an order the final judgment has now replaced. Separately, DHS could propose a new version of the rule, which would need a fresh public comment period before it could take effect. We will update this post on any of these steps."] },
+      { heading: "What this does NOT change: your English requirement", paragraphs: ["The court case was about how long you can stay, not how you qualify. Nothing in the rule or the ruling touches English testing. The US has no single visa-level IELTS score. Your university sets its own minimum, usually 6.5 to 7.0 for graduate programs and around 6.0 to 6.5 for undergraduate, and your I-20 records whether you have met it. The consular officer can still ask you questions in English at the interview.", "The struck-down rule would have capped English language programs at 24 months. That cap does not apply, but the practical point stands: if you plan an intensive English course before your degree, raising your IELTS band before you travel shortens the time you need in it, and may let you skip it altogether."], links: [
         { label: "IELTS vs TOEFL: which one US universities prefer", href: "/blog/ielts-vs-toefl" },
-        { label: "Can you still do CPT on an F-1? The 2026 restrictions explained", href: "/blog/us-cpt-restrictions-lawsuit-2026" },
+        { label: "Court pauses the 2026 CPT restrictions: can F-1 students do CPT again?", href: "/blog/us-cpt-restrictions-lawsuit-2026" },
         { label: "IELTS exam fee in the USA", href: "/blog/ielts-exam-fee-usa" },
         { label: "IELTS band score calculator", href: "/ielts-band-score-calculator" },
       ] },
-      { heading: "What to do now", bullets: ["If you are in the US on F-1: carry on as normal and do not file anything because of this rule.", "If you start in 2027: keep your plans, but check with your university's international office before you travel, because the answer can change between your offer and your arrival.", "If you are a PhD applicant with a program longer than four years, ask your school now how it would handle an extension of stay if the rule came back.", "Do not pay anyone to file an I-539 \"to be safe\". There is nothing to file while the injunction stands.", "Get your English score settled early. It is the one part of the application that no court case will change, and a stronger band gives you more universities to choose from."] },
-      { heading: "Sources", paragraphs: ["Checked on 2 October 2026. Court cases move quickly, so check the date at the top of this post."], links: [
+      { heading: "What to do now", bullets: ["If you are in the US on F-1: carry on as normal and do not file anything because of this rule.", "If you start in 2027: plan on duration of status. An appeal ruling would be widely reported, so check with your international office before you travel only if you see one.", "If you are a PhD applicant with a program longer than four years, the struck-down rule no longer threatens your timeline. Keep your I-20 extended through your school as usual.", "Do not pay anyone to file an I-539 \"to be safe\". The rule that created that process has been struck down, so there is nothing to file.", "Get your English score settled early. It is the one part of the application that no court case will change, and a stronger band gives you more universities to choose from."] },
+      { heading: "Sources", paragraphs: ["Checked on 7 December 2026. Court cases move quickly, so check the date at the top of this post."], links: [
+        { label: "CourtListener: district court docket, Presidents' Alliance v. DHS (No. 1:26-cv-13799), memorandum and order and final judgment of 16 November 2026", href: "https://www.courtlistener.com/docket/74661796/presidents-alliance-on-higher-education-and-immigration-v-united-states/" },
+        { label: "NAFSA: district court ruling preserves duration of status (16 November 2026)", href: "https://www.nafsa.org/district-court-ruling-preserves-DS" },
         { label: "Federal Register: DHS final rule ending duration of status (17 July 2026)", href: "https://www.federalregister.gov/documents/2026/07/17/2026-14439/establishing-a-fixed-time-period-of-admission-and-an-extension-of-stay-procedure-for-nonimmigrant" },
         { label: "Study in the States (DHS): quick facts on the final rule", href: "https://studyinthestates.dhs.gov/final-rule-establishing-a-fixed-time-period-of-admission-and-an-extension-of-stay-procedure-quick" },
-        { label: "NAFSA: the legal challenge and the 14 September injunction", href: "https://www.nafsa.org/legal-defense-DS" },
-        { label: "CourtListener: district court docket, Presidents' Alliance v. DHS (No. 1:26-cv-13799)", href: "https://www.courtlistener.com/docket/74661796/presidents-alliance-on-higher-education-and-immigration-v-united-states/" },
-        { label: "AIP FYI: court temporarily blocks the duration of status rule", href: "https://www.aip.org/fyi/court-temporarily-blocks-rule-ending-duration-of-status-for-international-students" },
       ] },
     ],
     faqs: [
-      { q: "How long can you stay in the US on an F-1 visa?", a: "For as long as you are enrolled in your program and maintain your status, plus a 60-day grace period after you finish. This is called duration of status. A DHS rule that would have capped admission at four years was blocked by a federal court on 14 September 2026, so duration of status still applies." },
-      { q: "Is the F-1 4-year limit in effect?", a: "No. The rule was due to take effect on 15 September 2026 but was blocked nationwide by a preliminary injunction the day before. It stays blocked while the lawsuit continues. The government has appealed, but the injunction stays in place while the appeal is heard unless a court orders otherwise." },
-      { q: "Has the government appealed the duration of status ruling?", a: "Yes. The government filed a notice of appeal with the First Circuit Court of Appeals on 30 September 2026. The appeal does not lift the injunction by itself, so duration of status still applies unless a court grants a stay or overturns the ruling." },
-      { q: "Do I need to file Form I-539 for an extension of stay?", a: "No, not while the injunction stands. Form I-539 extensions were part of the blocked rule. Your school keeps extending your I-20 as it did before." },
-      { q: "Is the F-1 grace period 60 or 30 days?", a: "It is 60 days. The blocked rule would have cut it to 30 days for new admissions, but that provision is not in force." },
-      { q: "Can I transfer universities on an F-1 visa in 2026?", a: "Yes, under the normal transfer process with your current and new schools. The blocked rule would have stopped most graduate students from transferring, but it is not in force." },
+      { q: "How long can you stay in the US on an F-1 visa?", a: "For as long as you are enrolled in your program and maintain your status, plus a 60-day grace period after you finish. This is called duration of status. A DHS rule that would have capped admission at four years was struck down by a federal court on 16 November 2026, so duration of status still applies." },
+      { q: "Is the F-1 4-year limit in effect?", a: "No. It was due to start on 15 September 2026, was blocked by a federal court the day before, and on 16 November 2026 the same court vacated the whole rule. The government can appeal, but nothing changes unless an appeals court reverses or pauses the ruling." },
+      { q: "Has the government appealed the duration of status ruling?", a: "Not the final ruling, as of 7 December 2026. The government appealed the September injunction to the First Circuit on 30 September 2026. It has 60 days from the 16 November judgment, to about mid-January 2027, to appeal that too. An appeal alone does not bring the rule back." },
+      { q: "Can the 4-year F-1 rule come back?", a: "Only in two ways: an appeals court reverses the 16 November 2026 decision, or DHS writes a new rule and puts it through a fresh public comment period. Neither had happened as of 7 December 2026, and either would take months." },
+      { q: "Do I need to file Form I-539 for an extension of stay?", a: "No. Form I-539 extensions were part of the rule the court struck down. Your school keeps extending your I-20 as it did before." },
+      { q: "Is the F-1 grace period 60 or 30 days?", a: "It is 60 days. The rule would have cut it to 30 days for new admissions, but the court struck that rule down." },
+      { q: "Can I transfer universities on an F-1 visa?", a: "Yes, under the normal transfer process with your current and new schools. The rule would have stopped most graduate students from transferring, but the court struck it down." },
       { q: "Has the IELTS score for a US student visa changed?", a: "No. There is no visa-level IELTS minimum for the F-1. Each university sets its own score, and neither the rule nor the court ruling changed any English test requirement." },
     ],
   },
@@ -811,6 +1156,17 @@ export const TOPIC_POSTS_2026: BlogPost[] = [
    * NO exemptions (Home Affairs family-members page). Still announced only:
    * the 485 family change, the 12-month provider-transfer bar and the July
    * 2027 transfer visa.
+   *
+   * Updated 7 Dec 2026 (news/drafts/2026-12-06-australia-student-visa-
+   * dependants-ban-2026-onshore-charge.md): AUD 1,500 onshore application
+   * charge, Migration Amendment (Onshore Application Charge and Other
+   * Measures) Regulations 2026, F2026L01607, made 26 Nov, in force 28 Nov 2026
+   * for applications lodged on/after. Covers Student (500/590) and 485, plus
+   * family classes; not 482/186/189/190/491. Student exemptions: ASEAN,
+   * ELICOS, non-award. Pacific scope worded differently in the ES and SoC, so
+   * hedged. Per-person treatment of secondary applicants is not stated
+   * plainly in the regulation; agents report the estimator charges each
+   * person, so it is hedged too.
    */
   {
     slug: "australia-student-visa-dependants-ban-2026",
@@ -821,9 +1177,11 @@ export const TOPIC_POSTS_2026: BlogPost[] = [
     category: "Requirements",
     date: "September 2026",
     publishedAt: "2026-09-18",
-    updatedAt: "2026-10-03",
-    readMins: 12,
+    updatedAt: "2026-12-07",
+    readMins: 13,
     keywords: [
+      "australia onshore application charge",
+      "485 visa fee 2026",
       "australia student visa spouse",
       "australia student visa dependants",
       "australia student dependent visa new rules",
@@ -858,10 +1216,28 @@ export const TOPIC_POSTS_2026: BlogPost[] = [
       { heading: "Can you still add your partner later?", paragraphs: ["No, and this rule has no exemptions. Since 2 October 2026 family members cannot be added to a student visa after it has been granted. The Department of Home Affairs states that there are no exemptions to this rule, so it applies to PhD students and to Pacific and ASEAN nationals as well. If you are in an exempt group, your partner and children have to be included in the application itself, and you and every family member in it must be in the same location when it is lodged.", "In practice the decision has to be made before you apply. Arriving alone and bringing a partner once you are settled is no longer a route on a student visa."] },
       { heading: "Applying from inside Australia: what else changed on 2 October", paragraphs: ["The same regulation limits who can apply for a student visa while already in Australia. If you hold a student visa now, you generally have to lodge your next one from outside Australia, and be outside Australia when it is granted, unless one of these applies:"], bullets: ["You are applying for a PhD.", "You need up to 12 more months to finish your main course with the same provider.", "You have finished your main course and are moving to one further course at a higher qualification (AQF) level. If your last course was a degree, the next one must also be a degree from a higher education provider.", "You are a school student, or a Defence or DFAT-sponsored student.", "Your provider has defaulted and you apply within 12 months."] },
       { paragraphs: ["Holders of several other temporary visas, including Working Holiday and Work and Holiday, visitor and eVisitor, Temporary Graduate (485), Skills in Demand and Temporary Skill Shortage (482), Training (407) and Temporary Activity (408), must now lodge a student visa application from outside Australia and be outside Australia when it is granted. There are no exemptions for them. If you are in Australia as a family member on someone else's student visa and want your own, you also have to apply from outside Australia.", "Moving sideways between courses, or down a level, from inside Australia is the \"visa hopping\" these rules are aimed at. A 12-month bar on changing provider and a new transfer visa from July 2027 were also announced, but neither is in the rules published on 1 October."] },
+      { heading: "The AUD 1,500 onshore application charge (from 28 November 2026)", paragraphs: [
+        "If you apply for a student visa or a Temporary Graduate (subclass 485) visa while you are in Australia, you now pay an extra AUD 1,500 on top of the normal visa application charge. The charge comes from the Migration Amendment (Onshore Application Charge and Other Measures) Regulations 2026, made on 26 November and in force for applications lodged on or after 28 November 2026. It is paid with the first instalment, so it is part of what you pay when you lodge. An application lodged before 28 November is not charged it.",
+        "The 2 October rules already push most people to apply for a student visa from outside Australia, so for students the charge mostly falls on those still allowed to apply onshore: PhD applicants, students finishing their course within 12 months, and students moving up one qualification level. The 485 is different. You can only apply for it from inside Australia, so almost every graduate applying for one now pays the extra AUD 1,500. Skilled visas such as the 482, 186, 189, 190 and 491 are not covered by this charge.",
+        "Family members may each pay it too. The regulation attaches the charge to each applicant's part of the fee in an application lodged in Australia, and migration agents report that the Home Affairs pricing estimator adds it for every person, children included. Check your exact total in the estimator before you lodge.",
+      ], table: {
+        caption: "Onshore application charge under F2026L01607, in force 28 November 2026. Fees change often, so check the Home Affairs visa pricing estimator for your exact total before you lodge.",
+        headers: ["Applicant", "Pays the AUD 1,500?", "Basis"],
+        rows: [
+          ["Student visa (500) lodged from inside Australia", "Yes, unless exempt", "Student visas are in the charge table"],
+          ["Student visa lodged from outside Australia", "No", "The charge applies only when you are in Australia at lodgement"],
+          ["ASEAN passport holders applying for a 500", "No", "Exempt under the student visa rules"],
+          ["ELICOS and non-award students", "No", "Exempt under the student visa rules"],
+          ["Pacific passport holders", "Exempt for at least some visas", "The official documents word it differently, so confirm for your visa"],
+          ["PhD, Defence/DFAT or foreign-government-funded students applying onshore", "Yes", "No exemption named for these groups"],
+          ["Temporary Graduate (485)", "Yes, unless exempt", "Can only be lodged onshore"],
+          ["Skilled visas (482, 186, 189, 190, 491)", "No", "Not covered by this charge"],
+        ],
+      } },
       { heading: "If you are from India, Nepal, Bangladesh, Bhutan or Sri Lanka", paragraphs: ["This change falls hardest on South Asia. More than 70% of the student dependant visas granted offshore last financial year, about 10,448 visas, went to applicants from Nepal, Bangladesh, Bhutan, India and Sri Lanka. None of these countries is covered by the Pacific or ASEAN exemptions, so for most students from the region the PhD exemption is the only one available.", "Bhutan stands out. Many Bhutanese students travel with a spouse, and Bhutan sits outside both exempt groups. If you are from any of these countries and your plan depended on bringing family, compare your options before you pay a deposit or lodge."] },
       { heading: "Can your partner work in Australia?", paragraphs: ["For families who already have a partner attached to a student visa, work rights under the current rules depend on the main student's course. If the student is enrolled in a master's degree or a doctorate, the family member can work unlimited hours. For other courses, the family member is limited to 48 hours a fortnight. In both cases the partner cannot start work until the student's course has begun. None of this changes for families already onshore, but new applicants outside the exemptions will not have a partner on the visa to begin with."] },
-      { heading: "The scale of it", paragraphs: ["Australia granted 337,427 student visas in the last financial year. Of those, 45,991 went to secondary applicants — partners and children rather than students. That is the population this measure targets, and it is why the government describes student visa numbers themselves as unaffected: the students still come, the families do not. Applying has also become more expensive: the standard student visa application charge rose to AUD 2,500 on 1 July 2026."] },
-      { heading: "How Australia now compares", paragraphs: ["If bringing your partner is the deciding factor, here is where the main destinations stand. Australia is following the UK, which restricted student dependants in 2024."], links: [{ label: "US F-1 visa: how long you can stay now the 4-year rule is blocked", href: "/blog/us-f1-duration-of-status-rule-blocked-2026" }], table: {
+      { heading: "The scale of it", paragraphs: ["Australia granted 337,427 student visas in the last financial year. Of those, 45,991 went to secondary applicants — partners and children rather than students. That is the population this measure targets, and it is why the government describes student visa numbers themselves as unaffected: the students still come, the families do not. Applying has also become more expensive. The standard student visa application charge rose to AUD 2,500 on 1 July 2026, and since 28 November 2026 most applications lodged from inside Australia carry an extra AUD 1,500, covered below."] },
+      { heading: "How Australia now compares", paragraphs: ["If bringing your partner is the deciding factor, here is where the main destinations stand. Australia is following the UK, which restricted student dependants in 2024."], links: [{ label: "US F-1 visa: how long you can stay now the 4-year rule is struck down", href: "/blog/us-f1-duration-of-status-rule-blocked-2026" }], table: {
         caption: "Rules in force as of October 2026. Each country revises these regularly — check the official immigration site before you decide.",
         headers: ["Country", "Can most students bring a partner?", "Who still can", "Can the partner work?"],
         rows: [
@@ -889,9 +1265,10 @@ export const TOPIC_POSTS_2026: BlogPost[] = [
         { label: "IELTS score for Australia PR: points for each band", href: "/blog/ielts-score-for-australia-pr" },
         { label: "IELTS band score calculator", href: "/ielts-band-score-calculator" },
       ] },
-      { heading: "What to do now", bullets: ["Check whether an exemption applies to you before you plan around family. A PhD instead of a coursework master's is now a different visa outcome; a research master's is not.", "If you are exempt, include your partner and children in the application itself. They cannot be added after the visa is granted.", "If you are in Australia on a Working Holiday, visitor or 485 visa and planned to switch to a student visa, you now need to apply from outside Australia. Plan the trip and the timing before you accept an offer.", "If Australia was your choice because of family, compare Canada, New Zealand and the UK on their current rules using the table above, not on the version you read last year.", "Whatever you decide, the English requirement is the one part of this you fully control, and a higher band widens every option at once. Get the score first."] },
+      { heading: "What to do now", bullets: ["Check whether an exemption applies to you before you plan around family. A PhD instead of a coursework master's is now a different visa outcome; a research master's is not.", "If you are exempt, include your partner and children in the application itself. They cannot be added after the visa is granted.", "If you are in Australia on a Working Holiday, visitor or 485 visa and planned to switch to a student visa, you now need to apply from outside Australia. Plan the trip and the timing before you accept an offer.", "If you are about to lodge a 485, or a further student visa from inside Australia, budget AUD 1,500 more than the standard charge for each applicant. It has applied since 28 November 2026.", "If Australia was your choice because of family, compare Canada, New Zealand and the UK on their current rules using the table above, not on the version you read last year.", "Whatever you decide, the English requirement is the one part of this you fully control, and a higher band widens every option at once. Get the score first."] },
       { heading: "Get the band that keeps your options open", paragraphs: ["A 6.5 with nothing below 5.5 is now the floor for the Temporary Graduate route, and a 7.0 across the board opens skilled pathways in every destination country, not just Australia. On IELTSVega you can sit full timed mock tests, practise Writing and Speaking with instant AI band feedback against the official criteria, and see exactly which skill is holding your overall band down — which is the difference between retaking one skill and retaking the whole test."] },
-      { heading: "Sources", paragraphs: ["Checked on 3 October 2026. The dependants and onshore rules took effect on 2 October 2026; the 485 change and the July 2027 transfer visa are announced but not yet in force."], links: [
+      { heading: "Sources", paragraphs: ["Checked on 7 December 2026. The dependants and onshore rules took effect on 2 October 2026, and the AUD 1,500 onshore application charge on 28 November 2026. The 485 family change and the July 2027 transfer visa are announced but not yet in force."], links: [
+        { label: "Migration Amendment (Onshore Application Charge and Other Measures) Regulations 2026 (F2026L01607)", href: "https://www.legislation.gov.au/F2026L01607/latest/text" },
         { label: "Home Affairs: changes to Student visa application rules (subclasses 500 & 590)", href: "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/changes-to-student-visa-application-rules-500-590" },
         { label: "Home Affairs: including or adding family members", href: "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/changes-to-student-visa-application-rules-500-590/family-members" },
         { label: "Migration Amendment (Student Visa Reform) Regulations 2026 (F2026L01347)", href: "https://www.legislation.gov.au/F2026L01347/asmade/text" },
@@ -909,6 +1286,8 @@ export const TOPIC_POSTS_2026: BlogPost[] = [
       { q: "Does the dependants ban apply to the 485 Temporary Graduate visa?", a: "It was announced for graduate visas too, but the regulation that took effect on 2 October 2026 covers student visas only. As of 3 October 2026 no change to 485 family rules has been published. Families already on a 485 are not affected; check Home Affairs before lodging." },
       { q: "Can I still add my wife as a subsequent entrant?", a: "No. Since 2 October 2026 family members cannot be added to a student visa after it has been granted, and Home Affairs says there are no exemptions, so this applies to PhD students and Pacific and ASEAN nationals too. If you are exempt, include your family in the application itself." },
       { q: "Can I switch from a working holiday visa to a student visa in Australia?", a: "Not from inside Australia any more. Since 2 October 2026, Working Holiday and Work and Holiday visa holders, visitors and Temporary Graduate holders, among others, must lodge a student visa application from outside Australia and be outside Australia when it is granted." },
+      { q: "Does the AUD 1,500 onshore charge apply to the 485 visa?", a: "Yes. Since 28 November 2026 the Temporary Graduate (subclass 485) visa carries an extra AUD 1,500 on top of its normal application charge, because it can only be applied for from inside Australia. Pacific nationals may be exempt for some visas. The charge does not change the English requirement, which is still IELTS 6.5 overall with no band below 5.5." },
+      { q: "Do family members in my application pay the onshore charge too?", a: "Probably. The regulation attaches the charge to each applicant's part of the fee in an application lodged in Australia, and migration agents report the Home Affairs estimator adds AUD 1,500 for every person, children included. Check your exact total in the Home Affairs visa pricing estimator before you lodge." },
       { q: "Is a master's by research exempt from the dependants ban?", a: "No. The exemption covers doctoral degrees only. A master's by research is not named, so its students fall under the general rule." },
       { q: "What happens to my family who are already in Australia?", a: "They keep their current visa. If they held a student visa as your family member on 2 October 2026, or had applied before then and were granted afterwards, they can also be included in your next student visa application." },
       { q: "Can a spouse of a student visa holder work in Australia?", a: "Yes, under the current rules. If the student is doing a master's or a doctorate, the spouse can work unlimited hours; otherwise the spouse is limited to 48 hours a fortnight. The spouse cannot start work until the student's course has started." },
@@ -1005,7 +1384,7 @@ export const TOPIC_POSTS_2026: BlogPost[] = [
     category: "Booking",
     date: "August 2026",
     publishedAt: "2026-08-06",
-    updatedAt: "2026-10-15",
+    updatedAt: "2026-12-07",
     readMins: 9,
     keywords: [
       "ielts exam fee",
@@ -1028,7 +1407,7 @@ export const TOPIC_POSTS_2026: BlogPost[] = [
           headers: ["Where", "Standard test fee", "Notes"],
           rows: [
             ["Global range", "≈ USD 230 – 490 equivalent", "Set locally by the British Council and IDP"],
-            ["India", "≈ INR 19,000", "Rose from INR 18,000 on 1 April 2026"],
+            ["India", "≈ INR 19,000", "Rose from INR 18,000 on 1 April 2026. IDP lists INR 20,900 from 1 January 2027"],
             ["United States", "USD 325 at most centres", "Rose from USD 285 on 1 October 2026"],
             ["United Kingdom", "≈ USD 210 – 230 equivalent", "Varies with the GBP rate"],
             ["Canada", "≈ USD 230 equivalent", "—"],
@@ -1041,23 +1420,24 @@ export const TOPIC_POSTS_2026: BlogPost[] = [
       { heading: "Why is IELTS so expensive?", paragraphs: ["Because a person marks it. Your Writing is assessed by a trained examiner, and your Speaking is a live interview with one, so every candidate uses examiner time that fully automated tests do not pay for. That is the main reason IELTS costs more than PTE or the Duolingo English Test. The rest of the fee goes on:"], bullets: ["Human examiners. Two of the four sections are marked by trained, certified people, and the Speaking test needs an examiner present for every single candidate.", "Supervised, secure test days. ID checks on arrival, invigilated rooms and secure test materials cost money at every sitting.", "Local operating costs. Venue hire, staff, taxes and exchange rates differ by country, which is why the fee is set market by market rather than globally.", "Extra requirements for some versions. IELTS for UKVI adds the UK Home Office's reporting rules and is only run at approved centres, so it costs more again."] },
       { heading: "Why the same test costs different amounts", paragraphs: ["The fee is set per market by the British Council and IDP, and it absorbs local costs: venue hire, examiner pay, invigilation, and the Speaking examiner's time. It also reflects what the local market will bear. None of this changes the test you sit or the score you get: a USD 325 test in the United States and an INR 19,000 test in India are the same paper, marked to the same standard."] },
       { heading: "The fees nobody mentions", links: [{ label: "How long an IELTS remark takes and how the fee refund works", href: "/blog/ielts-results-trf-validity-remark" }, { label: "IELTS One Skill Retake: fee, booking and the 60-day rule", href: "/blog/ielts-one-skill-retake-guide" }], bullets: ["Rescheduling: free in India 15 or more days before the test, then an administration fee of up to 25% between 5 and 14 days before. Other countries set their own rules.", "Cancellation: in India, the fee minus up to 25% if you cancel 15 or more days out, and nothing inside 14 days. If the test centre cancels, you get a full refund or a free transfer instead.", "Enquiry on Results (a remark): a fee that is refunded in full if any band changes. You normally have six weeks from your test date to apply.", "One Skill Retake: a separate fee, though generally lower than a full test. That is the point of it.", "Extra Test Report Forms sent to institutions beyond the free allowance.", "A full re-sit: the entire fee again, which is why the cheapest thing you can buy in IELTS is preparation."] },
-      { heading: "How to spend it once", paragraphs: ["The real cost of IELTS is not the fee, it is the number of times you pay it. Two sittings plus a remark costs more than most people's entire preparation budget. Three things reduce the odds of a second payment: know your exact requirement including any per-skill minimum, practise in the format you will actually sit, and only book once your timed mock scores are consistently at or above target.", "If you fall short in exactly one skill, check One Skill Retake before booking a full test. It is computer-delivered only, must be taken within 60 days of your original test and in the same country, and is available across most of the 110+ IELTS countries, though not in the United States. Confirm your receiving organisation accepts a One Skill Retake result before relying on it."] },
+      { heading: "How to spend it once", paragraphs: ["The real cost of IELTS is not the fee, it is the number of times you pay it. Two sittings plus a remark costs more than most people's entire preparation budget. Three things reduce the odds of a second payment: know your exact requirement including any per-skill minimum, practise in the format you will actually sit, and only book once your timed mock scores are consistently at or above target.", "If you fall short in exactly one skill, check One Skill Retake before booking a full test. It is offered for IELTS on computer, including the Writing on Paper option (a Writing retake is taken in the same mode as the original), must be taken within 60 days of your original test and in the same country, and is available across most of the 110+ IELTS countries, though not in the United States. Confirm your receiving organisation accepts a One Skill Retake result before relying on it."] },
       { heading: "Is IELTS worth it against cheaper tests?", paragraphs: ["Duolingo English Test and PTE Academic are usually cheaper. Acceptance is what decides it. IELTS is accepted by essentially every university and immigration system that asks for English, while the cheaper tests are accepted broadly but not universally, and some visa routes still specify IELTS. Check your specific university, employer or visa route first: a cheaper test your institution does not accept costs you 100% of its fee."] },
       { heading: "Get your money's worth on the first attempt", paragraphs: ["The most expensive IELTS is the one you sit twice. On IELTSVega you can sit full timed mock tests, get instant AI band scores on Writing and Speaking against all four criteria, and work through 15,000+ Academic and General Training questions, so the fee buys a result rather than a diagnostic."] },
       {
         heading: "Fees by country",
         paragraphs: ["This page is the global picture. For a single market in detail, including local fee changes and what is and is not accepted there:"],
         links: [
+          { label: "IELTS fee increase 2027: INR 20,900 in India from 1 January", href: "/blog/ielts-fee-increase-2027" },
           { label: "IELTS exam fee in the USA: USD 325 since 1 October 2026", href: "/blog/ielts-exam-fee-usa" },
           { label: "Australia student visa new rules for spouses and dependents (in force from 2 October 2026)", href: "/blog/australia-student-visa-dependants-ban-2026" },
         ],
       },
     ],
     faqs: [
-      { q: "How much does the IELTS exam cost in 2026?", a: "Globally the fee typically falls between about USD 230 and USD 490 equivalent, set locally by the British Council and IDP. In India it rose to roughly INR 19,000 from 1 April 2026. Always confirm the current price on your test centre's booking page, as fees change without much notice." },
+      { q: "How much does the IELTS exam cost in 2026?", a: "Globally the fee typically falls between about USD 230 and USD 490 equivalent, set locally by the British Council and IDP. In India it rose to roughly INR 19,000 from 1 April 2026, and IDP lists INR 20,900 from 1 January 2027, though a booking paid by 31 December 2026 keeps the current fee. Always confirm the current price on your test centre's booking page, as fees change without much notice." },
       { q: "Why does IELTS for UKVI cost more?", a: "IELTS for UKVI is the same test under additional UK Home Office administrative and reporting requirements, and it is only offered at approved centres. That adds around 10% to the standard fee in some markets, but much less in others: in India, IDP charges INR 19,250 for UKVI against INR 19,000 for standard IELTS on computer." },
       { q: "Is the IELTS fee refundable if I cancel?", a: "Partly, if you cancel early enough. In India, IDP refunds the fee minus an administration fee of up to 25% when you cancel 15 or more days before the test, and nothing inside 14 days. Illness and similar emergencies go through special consideration. If the test centre cancels, you get a full refund or a free transfer. Other countries set their own terms, shown during booking." },
-      { q: "Is One Skill Retake cheaper than sitting IELTS again?", a: "Yes. It carries its own fee, but it is generally lower than a full test, which is the reason it exists. It applies only to computer-delivered tests, must be taken within 60 days and in the same country as your original test, and is not available in the United States." },
+      { q: "Is One Skill Retake cheaper than sitting IELTS again?", a: "Yes. It carries its own fee, but it is generally lower than a full test, which is the reason it exists. It applies to IELTS on computer, including the Writing on Paper option, must be taken within 60 days and in the same country as your original test, and is not available in the United States." },
       { q: "Did the IELTS fee increase in 2026?", a: "Yes, in several markets. In India the fee rose to around INR 19,000 from 1 April 2026, up from INR 18,000. In the United States it rose from USD 285 to USD 325 at most centres on 1 October 2026. Fees are set per market rather than globally, so an increase in one country does not mean every country changed. Check your own centre's booking page for the figure that applies to you." },
       { q: "Is an IELTS score valid for 5 years?", a: "No. An IELTS Test Report Form is normally valid for two years from your test date. Some institutions and immigration routes accept older results in specific circumstances, but two years is the standard validity and you should plan around it. If your result is close to expiring and you still need it, budget for a re-sit rather than assuming an extension." },
       { q: "Why is IELTS so expensive?", a: "Most of the cost is the Speaking test. IELTS is marked by trained human examiners, and the Speaking section is a live one-to-one interview that has to be scheduled, staffed and assessed individually. Add venue hire, invigilation and secure test materials, and you get a fee well above fully automated tests. It is also priced to what each local market will bear, which is why the same test costs very different amounts in different countries." },
@@ -1451,7 +1831,7 @@ export const TOPIC_POSTS_2026: BlogPost[] = [
     category: "Test format",
     date: "August 2026",
     publishedAt: "2026-08-08",
-    updatedAt: "2026-11-25",
+    updatedAt: "2026-12-07",
     readMins: 12,
     keywords: [
       "ielts one skill retake",
@@ -1471,8 +1851,8 @@ export const TOPIC_POSTS_2026: BlogPost[] = [
     sections: [
       { paragraphs: ["You needed 7.0 in every skill. You got 7.5, 7.5, 7.5 and 6.5 in Writing. Until recently that meant sitting the entire three-hour exam again and paying the whole fee to fix one number. IELTS One Skill Retake (often shortened to OSR) ends that: you re-sit the single skill that let you down and receive an additional Test Report Form with the new score.", "It is genuinely useful, and it comes with specific rules that people get caught by: a hard 60-day deadline, one retake per test, and an acceptance question you have to settle before you pay. Here is all of it, including the fee, how to book and what happens if the retake goes worse."] },
       { heading: "Can you retake IELTS? The two ways, side by side", paragraphs: ["Yes, in two ways. You can sit the full test again as often as you like, or, if only one skill fell short on a computer-delivered test, retake that one skill within 60 days. The rules for each differ on almost every point, so settle which one fits before you pay."], table: { caption: "IELTS retake policy: full re-sit vs One Skill Retake", headers: ["", "Full IELTS re-sit", "One Skill Retake"], rows: [["How often", "No limit on attempts", "Once per full test"], ["Waiting period", "None: book the next available date", "Must be sat within 60 days of the original test"], ["What you sit", "All four skills", "One skill: Listening, Reading, Writing or Speaking"], ["Which tests qualify", "Any", "IELTS on computer at a participating centre (not IELTS Online)"], ["Fee in India (IDP)", "INR 19,000", "INR 12,650"], ["Your result", "A new Test Report Form that replaces the old one", "An extra Test Report Form; the original stays valid"], ["Validity", "Two years from the new test date", "Two years from the original test date"]] } },
-      { heading: "IELTS One Skill Retake: the eligibility rules", bullets: ["Your original test must have been IELTS on computer, taken at a centre that offers One Skill Retake. Since full paper-based IELTS was withdrawn in most markets in 2026, computer is now the default rather than a restriction.", "The at-home IELTS Online test does not qualify. The British Council describes One Skill Retake only for a full IELTS on computer test sat at a participating centre, and the retake itself is also sat at a centre.", "You must sit the retake within 60 days of your original test date. The official terms say there are no exceptions to this rule.", "You get one One Skill Retake per full test. You cannot retake a second skill, or the same skill twice, against the same original test.", "You retake exactly one skill: Listening, Reading, Writing or Speaking.", "It is offered for both IELTS Academic and General Training. IELTS on computer for UKVI is eligible in selected locations only.", "There is no minimum band required. You do not need to have nearly passed.", "Book with the same passport you used for the original test. A different ID document can stop you sitting the retake."] },
-      { heading: "How much does IELTS One Skill Retake cost?", paragraphs: ["There is no single global price. Each test centre sets its own fee, and you see the exact amount in your test taker portal before you pay. It is always cheaper than a full test, but not dramatically: in India it costs about two-thirds of the full fee."], table: { caption: "IELTS One Skill Retake fee in India vs a full test (IDP India, October 2026)", headers: ["Booking", "Fee in India"], rows: [["IELTS One Skill Retake (Academic or General Training)", "INR 12,650"], ["IELTS One Skill Retake for UKVI", "INR 12,650"], ["Full IELTS on Computer test", "INR 19,000"], ["Full IELTS on Computer for UKVI", "INR 19,250"]] }, links: [{ label: "IELTS exam fee in 2026, country by country", href: "/blog/ielts-exam-fee-2026" }] },
+      { heading: "IELTS One Skill Retake: the eligibility rules", bullets: ["Your original test must have been IELTS on computer, taken at a centre that offers One Skill Retake. Since full paper-based IELTS was withdrawn in most markets in 2026, computer is now the default rather than a restriction.", "A test taken with the Writing on Paper option counts. IELTS confirmed in March 2026 that One Skill Retake is available for Writing on Paper, but the retake must use the same delivery mode as the original test: if you handwrote Writing, a Writing retake is handwritten too.", "The at-home IELTS Online test does not qualify. The British Council describes One Skill Retake only for a full IELTS on computer test sat at a participating centre, and the retake itself is also sat at a centre.", "You must sit the retake within 60 days of your original test date. The official terms say there are no exceptions to this rule.", "You get one One Skill Retake per full test. You cannot retake a second skill, or the same skill twice, against the same original test.", "You retake exactly one skill: Listening, Reading, Writing or Speaking.", "It is offered for both IELTS Academic and General Training. IELTS on computer for UKVI is eligible in selected locations only.", "There is no minimum band required. You do not need to have nearly passed.", "Book with the same passport you used for the original test. A different ID document can stop you sitting the retake."] },
+      { heading: "How much does IELTS One Skill Retake cost?", paragraphs: ["There is no single global price. Each test centre sets its own fee, and you see the exact amount in your test taker portal before you pay. It is always cheaper than a full test, but not dramatically: in India it costs about two-thirds of the full fee."], table: { caption: "IELTS One Skill Retake fee in India vs a full test (IDP India, checked 7 December 2026). IDP lists INR 13,900 for One Skill Retake and INR 20,900 for a full test from 1 January 2027", headers: ["Booking", "Fee in India"], rows: [["IELTS One Skill Retake (Academic or General Training)", "INR 12,650"], ["IELTS One Skill Retake for UKVI", "INR 12,650"], ["Full IELTS on Computer test", "INR 19,000"], ["Full IELTS on Computer for UKVI", "INR 19,250"]] }, links: [{ label: "IELTS exam fee in 2026, country by country", href: "/blog/ielts-exam-fee-2026" }, { label: "IELTS fee increase 2027: what One Skill Retake costs from 1 January", href: "/blog/ielts-fee-increase-2027" }] },
       { heading: "Where One Skill Retake is available", paragraphs: ["One Skill Retake is offered at participating IELTS on computer centres in most markets, including every city in India where IDP runs computer-delivered tests, and the list keeps growing. It is not offered at every centre, and several prep guides report that it is not available in the United States, so check before you book your full test, not after.", "The quickest check is your test taker portal: if your test is eligible, a Retake option appears next to each skill on your results page. If it is not there, ask your centre why before planning around it."], links: [{ label: "How to book the IELTS test and pick a centre", href: "/blog/how-to-book-ielts-test" }, { label: "If your IELTS test or retake is cancelled: refund, rebooking and the 60-day window", href: "/blog/ielts-test-cancelled-refund-rights" }] },
       { heading: "How to book IELTS One Skill Retake", bullets: ["Wait for your full test results. You cannot book a retake until the original result is issued.", "Log in to the test taker portal of the provider you booked with (IDP or British Council) and open your results.", "Click Retake next to the one skill you want to improve.", "Choose a date and session. The retake itself, not just the booking, must fall within 60 days of your original test date.", "Pay the fee shown and confirm. Bring the same passport on the day.", "If you also want a remark on the original test, submit that first: in India, an Enquiry on Results on the original must be made before you register for the retake."] },
       { heading: "One Skill Retake results: when they arrive and which TRF you use", paragraphs: ["One Skill Retake results normally arrive in 3 to 5 calendar days, the same turnaround as any computer-delivered test, though a centre can take longer if extra checks are needed.", "You receive an additional Test Report Form with its own unique TRF number. It shows the new score for the skill you retook, your other three scores from the original sitting, and a recalculated overall band. Your original Test Report Form stays valid. You decide which of the two to send to a university or visa authority.", "Watch the validity date. Both reports are valid for two years from your original test date, not from the retake, so a retake does not restart the clock. If your original test was 20 months ago when you apply, the new report has about four months left too."], links: [{ label: "How the overall IELTS band score is calculated", href: "/blog/how-ielts-band-score-is-calculated" }] },
@@ -1486,7 +1866,7 @@ export const TOPIC_POSTS_2026: BlogPost[] = [
     ],
     faqs: [
       { q: "What is IELTS One Skill Retake?", a: "It lets you re-sit a single section of IELTS, either Listening, Reading, Writing or Speaking, instead of the full test, and receive an updated Test Report Form combining your new score with the other three from your original sitting." },
-      { q: "How long do I have to book a One Skill Retake?", a: "You must sit it within 60 days of your original test date, and there are no exceptions to that rule. Your original test must have been IELTS on computer at a centre that offers One Skill Retake, and you can use it once per full test." },
+      { q: "How long do I have to book a One Skill Retake?", a: "You must sit it within 60 days of your original test date, and there are no exceptions to that rule. Your original test must have been IELTS on computer, including one with the Writing on Paper option, at a centre that offers One Skill Retake, and you can use it once per full test." },
       { q: "How long do IELTS One Skill Retake results take?", a: "Results normally arrive within 3 to 5 calendar days of the retake, the same as a full computer-delivered test. You get an additional Test Report Form with its own TRF number, and your original Test Report Form stays valid." },
       { q: "Can my score go down after a One Skill Retake?", a: "The retaken skill can go up, down or stay the same, and the overall band on the new report is recalculated. Your original Test Report Form remains valid, though, so you can keep using it and send whichever report is better." },
       { q: "Is IELTS One Skill Retake free?", a: "No. It is a paid booking with its own fee set by each test centre. In India it costs INR 12,650 through IDP, against INR 19,000 for a full IELTS on computer test." },
@@ -1564,7 +1944,7 @@ export const TOPIC_POSTS_2026: BlogPost[] = [
     ],
     sections: [
       { paragraphs: ["This is the single most expensive mistake in IELTS, and it happens before you sit a single question. IELTS for UKVI and IELTS Academic contain the same test, the same questions and the same marking, but they are different bookings, taken at different approved centres, producing different report forms. If your visa route requires UKVI and you booked standard IELTS, your result cannot be used and you pay again.", "Here is how to work out which one you need."] },
-      { heading: "The four things you can book", bullets: ["IELTS Academic: university and college admission, and professional registration. Accepted worldwide.", "IELTS General Training: work, migration and secondary education in countries such as the UK, Australia, Canada and New Zealand.", "IELTS for UKVI (Academic or General Training): the same two tests, delivered under UK Home Office conditions at approved centres, as a Secure English Language Test.", "IELTS Life Skills (A1, B1, B2): a short Speaking and Listening only test for specific UK visa routes such as family visas and settlement. It gives a pass or fail, not a band score."], links: [{ label: "IELTS Academic vs General Training: which module you need", href: "/blog/ielts-academic-vs-general-training" }] },
+      { heading: "The four things you can book", bullets: ["IELTS Academic: university and college admission, and professional registration. Accepted worldwide.", "IELTS General Training: work, migration and secondary education in countries such as the UK, Australia, Canada and New Zealand.", "IELTS for UKVI (Academic or General Training): the same two tests, delivered under UK Home Office conditions at approved centres, as a Secure English Language Test.", "IELTS Life Skills (A1, A2, B1): a short Speaking and Listening only test for specific UK visa routes such as family visas and settlement. It gives a pass or fail, not a band score."], links: [{ label: "IELTS Academic vs General Training: which module you need", href: "/blog/ielts-academic-vs-general-training" }] },
       {
         heading: "IELTS Academic vs IELTS for UKVI at a glance",
         table: {
@@ -1587,7 +1967,7 @@ export const TOPIC_POSTS_2026: BlogPost[] = [
       { heading: "What happens differently on test day", paragraphs: ["The questions are the same, but the room is not. Expect a longer check-in. Your passport is checked against your booking, your photo is taken, and biometric data is collected for identity checks on behalf of the Home Office. CCTV records the test room before and during the test. The British Council's privacy notice says the footage is kept by the centre for 60 days, for security and malpractice checks.", "None of this changes how you are marked, but it does change the morning. Arrive early, bring the exact passport you booked with, and do not carry anything into the room that you would not want to explain on camera. Approved UKVI centres are also fewer than standard centres, so you may have to travel to another city for a date."], links: [{ label: "How to book the IELTS test, step by step", href: "/blog/how-to-book-ielts-test" }] },
       { heading: "Do you actually need UKVI?", paragraphs: ["Two questions decide it. First: are you applying to the UK Home Office for a visa, as opposed to applying to a university? Second: has your university told you it can assess your English itself?", "Many UK universities are permitted to assess English proficiency for degree-level students and will accept standard IELTS Academic. Many still require UKVI. The university's own admissions page is the authority here, not a general article, and it is worth asking admissions directly in writing. For Skilled Worker, family and settlement routes you are dealing with the Home Office directly, and UKVI or Life Skills is required.", "IELTS is not the only test the Home Office accepts. Its approved list also includes PTE Academic UKVI, LanguageCert SELT, Skills for English UKVI and Trinity's SELT. They are all valid for a UK visa, but your university may accept only some of them."], links: [{ label: "IELTS vs PTE vs Duolingo: which test fits your plan", href: "/blog/ielts-vs-pte-vs-duolingo" }] },
       { heading: "IELTS Online is not accepted for a UK visa", paragraphs: ["IELTS Online is the at-home version of IELTS Academic, and it is a common and expensive mistake for UK applicants. It is not on the Home Office list of approved Secure English Language Tests. The only IELTS tests on that list are IELTS for UKVI and IELTS Life Skills, sat at an approved centre.", "Some universities accept IELTS Online for admission, but that does not carry over to the visa. If you need a UK visa, book IELTS for UKVI at a centre, even if your university would have accepted the at-home test."], links: [{ label: "IELTS on computer or paper, and how IELTS Online differs", href: "/blog/ielts-online-vs-paper-based" }] },
-      { heading: "The scores the UK asks for", bullets: ["Degree-level Student visa: CEFR B2, which on IELTS for UKVI means at least 5.5 in each of the four skills. That is a per-skill minimum, not an overall average.", "From 8 January 2026, first-time Skilled Worker, Scale-up and High Potential Individual applicants must meet B2 rather than the previous B1, again meaning 5.5 in every skill.", "Below degree level, the requirement is usually B1, meaning 4.0 in each skill on IELTS for UKVI.", "Universities set their own, higher, requirements on top of the visa minimum, commonly 6.5 to 7.0 overall with 6.0 or 6.5 in Writing.", "Always check the current Home Office guidance and your institution's page. Thresholds change, and 2026 already moved one of them."], links: [{ label: "What IELTS band 5.5 means", href: "/ielts-band-scores" }, { label: "Every IELTS change in 2026", href: "/ielts-2026-changes" }, { label: "How long the UK Graduate visa lasts after the 2026 Budget", href: "/blog/uk-graduate-visa-2-years-or-18-months-2026" }] },
+      { heading: "The scores the UK asks for", bullets: ["Degree-level Student visa: CEFR B2, which on IELTS for UKVI means at least 5.5 in each of the four skills. That is a per-skill minimum, not an overall average.", "From 8 January 2026, first-time Skilled Worker, Scale-up and High Potential Individual applicants must meet B2 rather than the previous B1, again meaning 5.5 in every skill.", "Below degree level, the requirement is usually B1, meaning 4.0 in each skill on IELTS for UKVI.", "Settlement (ILR) applications made on or after 26 March 2027 need B2 rather than B1, which in practice means IELTS for UKVI with 5.5 in each skill.", "Universities set their own, higher, requirements on top of the visa minimum, commonly 6.5 to 7.0 overall with 6.0 or 6.5 in Writing.", "Always check the current Home Office guidance and your institution's page. Thresholds change, and 2026 already moved one of them."], links: [{ label: "What IELTS band 5.5 means", href: "/ielts-band-scores" }, { label: "Every IELTS change in 2026", href: "/ielts-2026-changes" }, { label: "How long the UK Graduate visa lasts after the 2026 Budget", href: "/blog/uk-graduate-visa-2-years-or-18-months-2026" }, { label: "UK ILR English rises to B2 in March 2027", href: "/blog/uk-ilr-b2-english-requirement-2027" }] },
       { heading: "The per-skill trap", paragraphs: ["An overall 6.5 with 5.0 in Writing does not meet a B2 requirement, because B2 is defined per skill. Candidates fail visa applications on this constantly, having comfortably exceeded the overall figure. Read your requirement carefully and find the lowest number you are allowed to score in any single skill, then treat that as your real target."], links: [{ label: "IELTS band score calculator", href: "/ielts-band-score-calculator" }] },
       { heading: "How to book IELTS for UKVI", paragraphs: ["In India, all IELTS tests are booked through IDP. The British Council stopped selling IELTS in India in 2021. On the booking page, choose IELTS for UKVI rather than IELTS on computer, then choose Academic or General Training. Those are two separate choices, and the first one is where people go wrong. Pick an approved centre, upload the passport you will bring on the day, and pay INR 19,250.", "Changing a UKVI booking is stricter than changing a standard one. You get one transfer per booking, only if you ask more than 14 days before the test, to a new date within three months, and there is an administration fee. Inside 14 days, a transfer counts as a cancellation. Check the details in your own booking before you commit to a date."], links: [{ label: "IELTS exam dates and slot booking in 2026", href: "/blog/ielts-exam-dates-slot-booking-2026" }] },
       { heading: "How long a UKVI result is valid", paragraphs: ["For a UK visa, your result must have been awarded in the two years before the date you apply. That counts from the date you apply, not the date you travel. If your test is 22 months old, you have about two months to submit, not two years.", "If one skill lands below your threshold, IELTS for UKVI on computer accepts One Skill Retake in selected locations, so you can re-sit only that skill rather than the whole test. If you think a band was marked wrongly, an Enquiry on Results is the other route, and it cannot lower your score."], links: [{ label: "IELTS One Skill Retake: fee, rules and when it is worth it", href: "/blog/ielts-one-skill-retake-guide" }, { label: "IELTS results, TRF validity and remarks", href: "/blog/ielts-results-trf-validity-remark" }] },
@@ -1635,7 +2015,7 @@ export const TOPIC_POSTS_2026: BlogPost[] = [
       { paragraphs: ["For Canadian permanent residence, IELTS is not a pass or fail. It is a points machine. Your bands convert to Canadian Language Benchmark levels, and CLB levels convert to CRS points, which decide whether you are invited to apply. Understanding the conversion is worth more than any amount of general study, because it tells you exactly which half-band to chase.", "Note that for Express Entry you need IELTS General Training, not Academic. Academic is for study and professional registration."] },
       { heading: "The IELTS to CLB conversion", bullets: ["CLB 10: Listening 8.5, Reading 8.0, Writing 7.5, Speaking 7.5", "CLB 9: Listening 8.0, Reading 7.0, Writing 7.0, Speaking 7.0", "CLB 8: Listening 7.5, Reading 6.5, Writing 6.5, Speaking 6.5", "CLB 7: Listening 6.0, Reading 6.0, Writing 6.0, Speaking 6.0", "CLB 6: Listening 5.5, Reading 5.0, Writing 5.5, Speaking 5.5", "Your CLB is set per skill, and your overall level is your lowest skill. Confirm the current table on the official Government of Canada site before you plan around it."] },
       { heading: "Why Listening is the odd one out", paragraphs: ["Look at the CLB 9 row again: you need 8.0 in Listening but only 7.0 in Reading, Writing and Speaking. Listening carries the highest bar at almost every level, and it is the skill candidates most often neglect because it feels passive.", "The good news is that Listening is also the fastest skill to improve, because most losses are mechanical: spelling, plurals, word limits, and losing the thread during a transition. Fixing those is a matter of drilling, not of learning English."] },
-      { heading: "The minimum versus the real target", paragraphs: ["The Federal Skilled Worker Program requires CLB 7, which is a flat 6.0 in every skill. That makes you eligible. It does not make you competitive: recent all-programme draws have generally required CRS scores in roughly the 470 to 540+ range, and CLB 7 leaves a large number of points on the table.", "CLB 9 is the target that matters. It unlocks the maximum core language points and, critically, the skill transferability bonuses that pair language with education and work experience. The step from CLB 7 to CLB 9 is frequently worth more CRS points than any other single thing an applicant can change."] },
+      { heading: "The minimum versus the real target", paragraphs: ["The Federal Skilled Worker Program requires CLB 7, which is a flat 6.0 in every skill. That makes you eligible. It does not make you competitive: recent all-programme draws have generally required CRS scores in roughly the 470 to 540+ range, and CLB 7 leaves a large number of points on the table.", "CLB 9 is the target that matters. It unlocks the maximum core language points and, critically, the skill transferability bonuses that pair language with education and work experience. The step from CLB 7 to CLB 9 is frequently worth more CRS points than any other single thing an applicant can change."], links: [{ label: "Canada study permit cap 2027 and the PGWP IELTS rule", href: "/blog/canada-study-permit-cap-2027" }] },
       { heading: "Where the points actually are", bullets: ["Core language points rise steeply from CLB 7 to CLB 9, then flatten. CLB 10 is worth chasing only if you are already comfortably at 9.", "Skill transferability adds points when CLB 9 combines with post-secondary education or Canadian or foreign work experience. This is the multiplier most people miss.", "A spouse's language score earns points too, so if you have an accompanying partner, their IELTS is not optional admin, it is CRS points.", "French as a second language adds a further block of points, which is why some candidates near the cut-off add a TEF or TCF rather than pushing IELTS higher.", "Points tables are revised periodically. Check the current CRS criteria on the official site before making a plan around a specific number."] },
       { heading: "The practical plan", paragraphs: ["Work out which single half-band moves you a CLB level, and go get that one. In practice this is almost always Listening 7.5 to 8.0, or Reading 6.5 to 7.0. Both are raw-mark skills where a handful of careless errors separate the two bands, which makes them the cheapest points in the entire system.", "Then sit the test with One Skill Retake in mind. If exactly one skill lands short, you can re-sit it alone within 60 days, in the same country, provided your test was computer-delivered. Confirm that Immigration, Refugees and Citizenship Canada will accept a combined report for your specific programme before you rely on that route."] },
       { heading: "Practise the skills that carry the points", paragraphs: ["Chasing CLB 9 means chasing specific numbers in specific skills, not general improvement. On IELTSVega you can practise General Training Reading and Writing, drill Listening by question type until careless losses stop, and get instant AI band scores on Writing and Speaking, so you can see which skill is one half-band away from moving your whole CLB level."] , links: [{ label: "IELTS score for Australia PR: Competent, Proficient and Superior English", href: "/blog/ielts-score-for-australia-pr" }, { label: "On H-1B and weighing Canada after the US green card freeze?", href: "/blog/us-green-card-freeze-perm-infosys-tcs-2026" }] },

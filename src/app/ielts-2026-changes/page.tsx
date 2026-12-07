@@ -61,7 +61,7 @@ const CHANGES: {
   {
     Icon: RefreshCw,
     title: "One Skill Retake is a standard feature",
-    body: "If one skill lets you down, you can re-sit that single skill instead of the whole exam and receive an updated Test Report Form. The rules are specific: computer-delivered tests only, within 60 days of the original test, in the same country you sat it, and once per full test. There is no minimum band to qualify. It is offered across most of the 110+ countries where IELTS runs, but not in the United States. Confirm the organisation you are applying to accepts a One Skill Retake result before you rely on it.",
+    body: "If one skill lets you down, you can re-sit that single skill instead of the whole exam and receive an updated Test Report Form. The rules are specific: IELTS on computer only, including the Writing on Paper option (a Writing retake must be taken in the same delivery mode as your original test), within 60 days of the original test, in the same country you sat it, and once per full test. There is no minimum band to qualify. It is offered across most of the 110+ countries where IELTS runs, but not in the United States. Confirm the organisation you are applying to accepts a One Skill Retake result before you rely on it.",
   },
   {
     Icon: ShieldCheck,
@@ -126,7 +126,7 @@ const FAQS = [
   },
   {
     q: "What is IELTS One Skill Retake?",
-    a: "One Skill Retake lets you re-sit a single skill, Listening, Reading, Writing or Speaking, within 60 days of your original computer-delivered test, and receive an updated Test Report Form. Check that the institution or visa authority you are applying to accepts it.",
+    a: "One Skill Retake lets you re-sit a single skill, Listening, Reading, Writing or Speaking, within 60 days of your original IELTS on computer test, including one taken with Writing on Paper, and receive an updated Test Report Form. Check that the institution or visa authority you are applying to accepts it.",
   },
   {
     q: "Is computer-delivered IELTS harder than paper?",
@@ -142,7 +142,7 @@ const FAQS = [
   },
   {
     q: "Can I take One Skill Retake in a different country from my original test?",
-    a: "No. You must sit the One Skill Retake in the same country where you took the original test, within 60 days of it, and it is available for computer-delivered IELTS only. You may use it once per full test, and there is no minimum band score needed to qualify. It is not currently offered in the United States.",
+    a: "No. You must sit the One Skill Retake in the same country where you took the original test, within 60 days of it, and it is available for IELTS on computer, including the Writing on Paper option, where a Writing retake must be in the same delivery mode as the original. You may use it once per full test, and there is no minimum band score needed to qualify. It is not currently offered in the United States.",
   },
   {
     q: "What IELTS score do I need for a UK Skilled Worker visa in 2026?",
@@ -177,7 +177,7 @@ export default function Ielts2026ChangesPage() {
       />
 
       <PageHead
-        eyebrow="Updated 25 November 2026"
+        eyebrow="Updated 7 December 2026"
         title="What changed in IELTS in 2026, and what is not changing in 2027."
         lead="2026 was a delivery year, not a content year. The exam still asks the same things and marks them the same way, but how you sit it, and what happens if one skill lets you down, both changed. For 2027, IELTS has announced no format change at all."
       />
