@@ -60,6 +60,16 @@ const EnvSchema = z.object({
   SMTP_USER: z.string().transform(unquote).optional(),
   SMTP_PASS: z.string().optional(),
   EMAIL_FROM: z.string().transform(unquote).optional(), // e.g. IELTSVega <no-reply@ieltsvega.com>
+  /**
+   * Signs the unsubscribe link in every marketing email (src/lib/email/unsubscribe.ts).
+   * Optional, and the admin Emails screen refuses to send while it is unset:
+   * a promotional email with no working way out is not one we send. Changing
+   * it invalidates the links in mail already delivered.
+   */
+  EMAIL_UNSUBSCRIBE_SECRET: z
+    .string()
+    .min(32, "EMAIL_UNSUBSCRIBE_SECRET must be at least 32 characters")
+    .optional(),
 
   // --- Google sign-in (OAuth 2.0). Optional: the button degrades gracefully
   //     when unset. Redirect URI = `${APP_URL}/api/auth/google/callback`. ---
@@ -223,6 +233,7 @@ export const env = EnvSchema.parse({
   SMTP_USER: process.env.SMTP_USER,
   SMTP_PASS: process.env.SMTP_PASS,
   EMAIL_FROM: process.env.EMAIL_FROM,
+  EMAIL_UNSUBSCRIBE_SECRET: process.env.EMAIL_UNSUBSCRIBE_SECRET,
   GOOGLE_CLIENT_ID: process.env.GOOGLE_CLIENT_ID,
   GOOGLE_CLIENT_SECRET: process.env.GOOGLE_CLIENT_SECRET,
   RATE_LIMIT_GENERAL_PER_MINUTE: process.env.RATE_LIMIT_GENERAL_PER_MINUTE,

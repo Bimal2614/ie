@@ -8,6 +8,7 @@ import {
   Building2,
   LayoutDashboard,
   LogOut,
+  Mail,
   Menu,
   Receipt,
   Ticket,
@@ -33,6 +34,7 @@ const LINKS = [
   { href: "/admin/partners", label: "Partners", icon: Building2 },
   { href: "/admin/coupons", label: "Coupons", icon: Ticket },
   { href: "/admin/students", label: "Students", icon: BadgeCheck },
+  { href: "/admin/emails", label: "Emails", icon: Mail },
   { href: "/admin/payments", label: "Payments", icon: Receipt },
   { href: "/admin/transactions", label: "Transactions", icon: Wallet },
 ] as const;

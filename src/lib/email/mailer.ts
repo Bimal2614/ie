@@ -34,6 +34,12 @@ export async function sendEmail(opts: {
    * From: address. Left unset everywhere else, which keeps the default.
    */
   replyTo?: string;
+  /**
+   * Extra message headers. Marketing campaigns set `List-Unsubscribe` here so
+   * mail clients can show their own unsubscribe button; transactional mail
+   * leaves it unset.
+   */
+  headers?: Record<string, string>;
 }): Promise<{ ok: boolean; skipped?: boolean; error?: string }> {
   if (!isEmailConfigured()) {
     console.warn(`[email] SMTP not configured: skipped "${opts.subject}" to ${opts.to}`);
@@ -48,6 +54,7 @@ export async function sendEmail(opts: {
       from: env.EMAIL_FROM!,
       to: opts.to,
       replyTo: opts.replyTo,
+      headers: opts.headers,
       subject: opts.subject,
       html: opts.html,
       text: opts.text,
