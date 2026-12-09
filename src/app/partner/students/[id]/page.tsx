@@ -7,10 +7,9 @@ import { cardClass, StatTile } from "@/components/dashboard/ui";
 import { ProgressOverview } from "@/components/student-record/progress-overview";
 import { RecordStats } from "@/components/student-record/record-stats";
 import { formatDuration } from "@/lib/format-duration";
-import { quotesFor } from "@/lib/partner-pricing";
 import { isUuid } from "@/lib/uuid";
 import { partnerContext, partnerStudentDetail } from "@/lib/partners";
-import { DEFAULT_CURRENCY, formatPrice, PLANS } from "@/lib/plans";
+import { formatPrice, PLANS } from "@/lib/plans";
 import { cn } from "@/lib/utils";
 import { formatDate, formatDateTime } from "@/lib/format-date";
 
@@ -45,7 +44,7 @@ export default async function PartnerStudentPage({
 }) {
   const { id } = await params;
   if (!isUuid(id)) notFound(); // see src/lib/uuid.ts
-  const { partner, rate } = await partnerContext();
+  const { partner, coupons } = await partnerContext();
   const detail = await partnerStudentDetail(partner.id, id);
   if (!detail) notFound();
 
@@ -90,7 +89,7 @@ export default async function PartnerStudentPage({
       <section className={cn(cardClass, "p-5")}>
         <StudentActions
           studentId={student.id}
-          quotes={quotesFor(DEFAULT_CURRENCY, rate)}
+          coupons={coupons}
           onPaidPlan={paid}
           canAct={partner.status === "active"}
         />

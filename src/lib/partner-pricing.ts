@@ -19,13 +19,22 @@ import {
  */
 
 /**
- * A partner's rate, resolved from its coupon. NULL means list price.
+ * A live coupon a partner may apply: assigned to the class, active, and not
+ * past its end date (see `rateOf` in src/lib/partners.ts).
  *
  * A fixed amount off per currency, in minor units. NULL for a currency means
  * the coupon gives nothing off in it — a class paying in USD on a rupees-only
  * deal pays list.
  */
-export type PartnerRate = { code: string; amountCents: Record<BillingCurrency, number | null> } | null;
+export type CouponRate = {
+  id: string;
+  code: string;
+  amountCents: Record<BillingCurrency, number | null>;
+  endsAt: Date | null;
+};
+
+/** The coupon applied to one order. NULL means list price. */
+export type PartnerRate = CouponRate | null;
 
 export type Quote = {
   plan: PartnerPlan;
@@ -76,7 +85,9 @@ export function quoteFor(plan: PartnerPlan, currency: BillingCurrency, rate: Par
     listCents,
     payableCents,
     discountCents: listCents - payableCents,
-    code: rate?.code ?? null,
+    // Only a coupon that actually took something off is named on the order —
+    // a Premium coupon applied to Pro changed nothing and is not "used".
+    code: payableCents < listCents ? (rate?.code ?? null) : null,
     term: termInWords(PLANS[plan].billingTerm!),
   };
 }
@@ -84,6 +95,20 @@ export function quoteFor(plan: PartnerPlan, currency: BillingCurrency, rate: Par
 /** Every plan a partner can buy, priced for this partner. What the pickers render from. */
 export function quotesFor(currency: BillingCurrency, rate: PartnerRate): Quote[] {
   return PARTNER_PLANS.map((plan) => quoteFor(plan, currency, rate));
+}
+
+/**
+ * The coupon that saves the most in this currency, or null when none saves
+ * anything. What the checkout preselects, so a class holding a deal is never
+ * charged list price just because it did not open a dropdown.
+ */
+export function bestCoupon(coupons: readonly CouponRate[], currency: BillingCurrency): CouponRate | null {
+  let best: CouponRate | null = null;
+  for (const c of coupons) {
+    const off = c.amountCents[currency] ?? 0;
+    if (off > 0 && off > (best?.amountCents[currency] ?? 0)) best = c;
+  }
+  return best;
 }
 
 /** What the class saves on one seat — for the "you save ₹400" line. */

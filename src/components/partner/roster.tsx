@@ -1,18 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import { AlertCircle, CheckCircle2, Loader2, UserPlus } from "lucide-react";
+import { AlertCircle, CheckCircle2, UserPlus } from "lucide-react";
 
 import { ReceiptLink } from "@/components/partner/receipt-link";
 import { useStudentCheckout } from "@/components/partner/use-student-checkout";
 import { cardClass } from "@/components/dashboard/ui";
 import { ListControls, Pager } from "@/components/ui/list-controls";
 import type { Page } from "@/lib/pagination";
-import { PlanPicker } from "@/components/partner/plan-picker";
-import type { Quote } from "@/lib/partner-pricing";
+import { PayControls } from "@/components/partner/pay-controls";
+import type { CouponRate } from "@/lib/partner-pricing";
 import type { StudentFilter, StudentPageRequest, StudentSort } from "@/lib/partners";
-import { DEFAULT_CURRENCY, PARTNER_DEFAULT_PLAN, PLANS, type PlanKey } from "@/lib/plans";
+import { PLANS, type PlanKey } from "@/lib/plans";
 import { cn } from "@/lib/utils";
 
 /**
@@ -26,7 +25,8 @@ import { cn } from "@/lib/utils";
  *
  * The currency is INR: the panel exists for Indian classes, and a price should
  * not change with the network someone is browsing from. The server re-reads it
- * regardless — the tier is all the browser is trusted to name.
+ * regardless — the tier and which of its own coupons are all the browser is
+ * trusted to name.
  */
 
 export type RosterStudent = {
@@ -84,14 +84,14 @@ function Chip({ tone, children }: { tone: "green" | "warn" | "muted"; children: 
 export function Roster({
   page,
   req,
-  quotes,
+  coupons,
   canPay,
   basePath = "/partner",
 }: {
   page: Page<RosterStudent>;
   req: StudentPageRequest;
-  /** Priced for this class on the server — see `PlanPicker`. */
-  quotes: Quote[];
+  /** The class's live coupons — see `PayControls`. */
+  coupons: CouponRate[];
   canPay: boolean;
   basePath?: string;
 }) {
@@ -142,7 +142,7 @@ export function Roster({
       ) : (
         <ul className="divide-y divide-line">
           {page.rows.map((s) => (
-            <StudentRow key={s.id} student={s} quotes={quotes} canPay={canPay} checkout={checkout} />
+            <StudentRow key={s.id} student={s} coupons={coupons} canPay={canPay} checkout={checkout} />
           ))}
         </ul>
       )}
@@ -154,19 +154,15 @@ export function Roster({
 
 function StudentRow({
   student,
-  quotes,
+  coupons,
   canPay,
   checkout,
 }: {
   student: RosterStudent;
-  quotes: Quote[];
+  coupons: CouponRate[];
   canPay: boolean;
   checkout: ReturnType<typeof useStudentCheckout>;
 }) {
-  const [plan, setPlan] = useState<Exclude<PlanKey, "free">>(PARTNER_DEFAULT_PLAN);
-  const busy =
-    checkout.activeStudentId === student.id &&
-    (checkout.phase === "opening" || checkout.phase === "confirming");
   const paid = student.plan !== "free";
 
   return (
@@ -213,7 +209,7 @@ function StudentRow({
         </span>
       </div>
 
-      <div className="flex shrink-0 items-center gap-2">
+      <div className="flex shrink-0 flex-wrap items-center gap-2">
         {/*
           * Outside the `canPay` branch on purpose: a suspended class keeps its
           * receipts. See `ReceiptLink`.
@@ -222,24 +218,14 @@ function StudentRow({
           <ReceiptLink paymentId={student.receiptPaymentId} studentName={student.name} />
         )}
         {canPay ? (
-          <>
-            <PlanPicker
-              quotes={quotes}
-              value={plan}
-              onChange={(p) => setPlan(p as Exclude<PlanKey, "free">)}
-              disabled={busy}
-              ariaLabel={`Plan for ${student.name}`}
-            />
-            <button
-              type="button"
-              disabled={busy}
-              onClick={() => checkout.open(student.id, plan, DEFAULT_CURRENCY)}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-primary px-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-brand-hover disabled:opacity-50"
-            >
-              {busy && <Loader2 className="size-3.5 animate-spin" />}
-              {paid ? "Extend" : "Pay"}
-            </button>
-          </>
+          <PayControls
+            studentId={student.id}
+            studentName={student.name}
+            coupons={coupons}
+            checkout={checkout}
+            label={paid ? "Extend" : "Pay"}
+            compact
+          />
         ) : (
           <span className="text-xs text-ink-muted">Payments paused</span>
         )}

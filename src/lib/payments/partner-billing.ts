@@ -73,9 +73,9 @@ export async function openStudentOrder(input: {
   plan: PartnerPlan;
   currency: BillingCurrency;
   /**
-   * The partner's rate, resolved from the SESSION by `partnerContext` — never
-   * from anything the browser sent. A discount named by the caller would be a
-   * discount anyone could name.
+   * The coupon to apply, already checked by the caller against the coupons
+   * `partnerContext` says this class holds and are live. The browser only names
+   * WHICH of its own coupons; the amount comes from the database row.
    */
   rate: PartnerRate;
 }): Promise<StudentCheckoutSession> {
@@ -102,7 +102,7 @@ export async function openStudentOrder(input: {
       currency: input.currency,
       createdByUserId: input.payer.id,
       // Razorpay notes are strings; these are for a human reading the dashboard.
-      ...(quote.discountCents > 0 ? { discountCents: String(quote.discountCents), coupon: quote.code ?? "" } : {}),
+      ...(quote.code ? { discountCents: String(quote.discountCents), coupon: quote.code } : {}),
     },
   });
 
@@ -116,6 +116,7 @@ export async function openStudentOrder(input: {
     // partner later, so re-rating the class next quarter cannot rewrite this
     // invoice. The discount is this minus `amountCents`.
     listPriceCents: quote.listCents,
+    couponCode: quote.code,
     currency: input.currency,
     status: "created",
     razorpayOrderId: order.id,

@@ -202,9 +202,9 @@ export const enrolStudentSchema = z.object({
 export type EnrolStudentInput = z.input<typeof enrolStudentSchema>;
 
 /**
- * A coupon: a wholesale rate with a name. Nobody types the code into the app —
- * it is generated here and shown to the partner — so this validates what an
- * admin creates, not what a visitor submits.
+ * A coupon: a wholesale rate with a name, as an admin creates or edits it.
+ * Partners never submit one — they pick from the coupons assigned to them —
+ * so this validates admin input, not a visitor's.
  */
 /** The cheapest plan a coupon applies to, in whole rupees / dollars — its ceiling. */
 const CHEAPEST = Object.fromEntries(

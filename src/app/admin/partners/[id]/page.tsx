@@ -9,14 +9,14 @@ import { cardClass, StatTile } from "@/components/dashboard/ui";
 import { InviteLink } from "@/components/partner/invite-link";
 import { ListControls, Pager } from "@/components/ui/list-controls";
 import { isUuid } from "@/lib/uuid";
-import { couponOptions } from "@/lib/admin";
+import { assignedCouponIds, couponOptions } from "@/lib/admin";
 import { requireAdmin } from "@/lib/dal";
 import { parsePageRequest } from "@/lib/pagination";
 import { referralLink } from "@/lib/partner-referral";
 import { brandFrom, partnerRootDomain } from "@/lib/partner-brand";
 import { partnerOrigin } from "@/lib/partner-tenant";
 import { describeRate } from "@/lib/partner-pricing";
-import { partnerForAdmin, STUDENT_LIST_DEFAULTS } from "@/lib/partners";
+import { partnerForAdmin, rateOf, STUDENT_LIST_DEFAULTS } from "@/lib/partners";
 import { formatPrice, PLANS } from "@/lib/plans";
 import { cn } from "@/lib/utils";
 import { formatDate } from "@/lib/format-date";
@@ -34,7 +34,11 @@ export default async function AdminPartnerPage({
   const { id } = await params;
   if (!isUuid(id)) notFound(); // see src/lib/uuid.ts
   const req = parsePageRequest(await searchParams, STUDENT_LIST_DEFAULTS);
-  const [data, allCoupons] = await Promise.all([partnerForAdmin(id, req), couponOptions()]);
+  const [data, allCoupons, heldCouponIds] = await Promise.all([
+    partnerForAdmin(id, req),
+    couponOptions(),
+    assignedCouponIds(id),
+  ]);
   if (!data) notFound();
 
   const { partner, logins, students, overview, revenue, payments } = data;
@@ -122,12 +126,12 @@ export default async function AdminPartnerPage({
           status={partner.status}
           details={{ name: partner.name, location: partner.location, website: partner.website }}
           logins={logins.map((l) => ({ id: l.id, name: l.name, email: l.email }))}
-          couponId={partner.couponId}
+          couponIds={heldCouponIds}
           coupons={allCoupons.map((c) => ({
             id: c.id,
             code: c.code,
             label: describeRate(c),
-            status: c.status,
+            live: rateOf(c) !== null,
           }))}
         />
       </section>

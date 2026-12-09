@@ -4,16 +4,14 @@ import { ArrowLeft } from "lucide-react";
 import { EnrolForm } from "@/components/partner/enrol-form";
 import { InviteByEmail } from "@/components/partner/invite-by-email";
 import { InviteLink } from "@/components/partner/invite-link";
-import { RateCard } from "@/components/partner/plan-picker";
-import { quotesFor } from "@/lib/partner-pricing";
+import { CouponsCard } from "@/components/partner/plan-picker";
 import { partnerOrigin } from "@/lib/partner-tenant";
 import { referralLink } from "@/lib/partner-referral";
 import { partnerContext } from "@/lib/partners";
 import { DEFAULT_CURRENCY } from "@/lib/plans";
 
 export default async function EnrolStudentPage() {
-  const { partner, rate } = await partnerContext();
-  const quotes = quotesFor(DEFAULT_CURRENCY, rate);
+  const { partner, coupons } = await partnerContext();
   const invite = referralLink(partnerOrigin(partner.subdomain), {
     id: partner.id,
     name: partner.name,
@@ -35,13 +33,13 @@ export default async function EnrolStudentPage() {
         </p>
       </div>
 
-      <RateCard quotes={quotes} />
+      <CouponsCard coupons={coupons} currency={DEFAULT_CURRENCY} />
 
       <InviteByEmail canInvite={partner.status === "active"} />
 
       <InviteLink url={invite} />
 
-      <EnrolForm quotes={quotes} canEnrol={partner.status === "active"} />
+      <EnrolForm coupons={coupons} canEnrol={partner.status === "active"} />
     </div>
   );
 }

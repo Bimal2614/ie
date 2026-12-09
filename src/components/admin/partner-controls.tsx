@@ -1,11 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import { useState, useTransition } from "react";
 import { KeyRound, Loader2, Pause, Play, Save, Ticket } from "lucide-react";
 
 import {
-  assignCouponAction,
   resetPartnerLoginPassword,
+  setPartnerCouponsAction,
   setPartnerStatusAction,
   updatePartnerAction,
 } from "@/app/actions/admin-partners";
@@ -31,16 +32,17 @@ export function PartnerControls({
   status,
   details,
   logins,
-  couponId,
+  couponIds,
   coupons,
 }: {
   partnerId: string;
   status: "active" | "suspended";
   details: { name: string; location: string | null; website: string | null };
   logins: Array<{ id: string; name: string; email: string }>;
-  /** The rate this class is on now, or null for list price. */
-  couponId: string | null;
-  coupons: Array<{ id: string; code: string; label: string; status: string }>;
+  /** The coupons this class holds now. Empty means list price. */
+  couponIds: string[];
+  /** Every coupon. `live` is false when inactive or past its end date. */
+  coupons: Array<{ id: string; code: string; label: string; live: boolean }>;
 }) {
   const [pending, startTransition] = useTransition();
   const [feedback, setFeedback] = useState<Feedback>(null);
@@ -136,51 +138,73 @@ export function PartnerControls({
       </div>
 
       <div className="rounded-xl border border-line bg-paper-sunken p-4">
-        <p className="text-sm font-semibold text-ink">Rate</p>
+        <p className="text-sm font-semibold text-ink">Coupons</p>
         <p className="mt-0.5 text-xs text-ink-muted">
-          The discount this class buys at. Changing it applies to their NEXT order —
+          The coupons this class can choose from when it pays. Changes apply to their NEXT payment —
           seats already paid for keep the price they were bought at.
         </p>
-        {/*
-         * A form with an UNCONTROLLED select, not React state.
-         *
-         * The value is read from the DOM at submit, so there is no second copy
-         * of it to fall out of step with what the admin can see — and no
-         * "nothing to apply" disabled state that can be wrong.
-         */}
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            const chosen = String(new FormData(e.currentTarget).get("couponId") ?? "");
-            run(
-              () => assignCouponAction(partnerId, chosen || null),
-              chosen ? "Rate applied to their next order." : "Back on list price.",
-            );
-          }}
-          className="mt-3 flex flex-wrap items-center gap-2"
-        >
-          <select
-            name="couponId"
-            defaultValue={couponId ?? ""}
-            aria-label="Coupon"
-            className={cn(field, "w-auto")}
+        {coupons.length === 0 ? (
+          <p className="mt-3 text-sm text-ink-muted">
+            No coupons exist yet.{" "}
+            <Link href="/admin/coupons" className="font-semibold text-brand hover:underline">
+              Create one
+            </Link>
+            .
+          </p>
+        ) : (
+          /*
+           * A form of UNCONTROLLED checkboxes, not React state: the ticks are
+           * read from the DOM at submit, so there is no second copy of the
+           * selection to fall out of step with what the admin can see.
+           */
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              const chosen = new FormData(e.currentTarget).getAll("couponId").map(String);
+              run(
+                () => setPartnerCouponsAction(partnerId, chosen),
+                chosen.length
+                  ? `${chosen.length} coupon${chosen.length === 1 ? "" : "s"} available on their next payment.`
+                  : "No coupons — back on list price.",
+              );
+            }}
+            className="mt-3 space-y-3"
           >
-            <option value="">List price — no discount</option>
-            {coupons.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.code} · {c.label} {c.status === "inactive" ? "(inactive)" : ""}
-              </option>
-            ))}
-          </select>
-          <button
-            type="submit"
-            disabled={pending}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-line bg-paper-elev px-4 text-sm font-semibold text-ink transition-colors hover:bg-paper-sunken disabled:opacity-50"
-          >
-            {pending ? <Loader2 className="size-3.5 animate-spin" /> : <Ticket className="size-3.5" />}
-            Apply
-          </button>
-        </form>
+            <div className="grid gap-2 sm:grid-cols-2">
+              {coupons.map((c) => (
+                <label
+                  key={c.id}
+                  className="flex items-start gap-2 rounded-lg border border-line bg-paper-elev px-3 py-2 text-sm text-ink"
+                >
+                  <input
+                    type="checkbox"
+                    name="couponId"
+                    value={c.id}
+                    defaultChecked={couponIds.includes(c.id)}
+                    className="mt-0.5 size-4 accent-brand"
+                  />
+                  <span className="min-w-0">
+                    <span className="font-semibold">{c.code}</span>
+                    {!c.live && (
+                      <span className="ml-1.5 rounded-full bg-paper-sunken px-1.5 py-0.5 text-[10px] font-semibold text-ink-soft">
+                        not live
+                      </span>
+                    )}
+                    <span className="block text-xs text-ink-muted">{c.label}</span>
+                  </span>
+                </label>
+              ))}
+            </div>
+            <button
+              type="submit"
+              disabled={pending}
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-line bg-paper-elev px-4 text-sm font-semibold text-ink transition-colors hover:bg-paper-sunken disabled:opacity-50"
+            >
+              {pending ? <Loader2 className="size-3.5 animate-spin" /> : <Ticket className="size-3.5" />}
+              Save coupons
+            </button>
+          </form>
+        )}
       </div>
 
       {logins.length > 0 && (

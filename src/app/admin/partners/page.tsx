@@ -81,11 +81,14 @@ export default async function AdminPartnersPage({
                         Suspended
                       </span>
                     )}
-                    {p.rate && (
-                      <span className="rounded-full bg-brand-soft px-2 py-0.5 text-[11px] font-semibold text-brand">
-                        {formatPrice(p.rate.amountCents.INR ?? 0, "INR")} off · {p.rate.code}
+                    {p.coupons.map((c) => (
+                      <span
+                        key={c.id}
+                        className="rounded-full bg-brand-soft px-2 py-0.5 text-[11px] font-semibold text-brand"
+                      >
+                        {formatPrice(c.amountCents.INR ?? 0, "INR")} off · {c.code}
                       </span>
-                    )}
+                    ))}
                     {p.website && (
                       <a
                         href={p.website}

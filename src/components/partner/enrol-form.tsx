@@ -7,10 +7,9 @@ import { AlertCircle, CheckCircle2, Loader2 } from "lucide-react";
 import { enrolStudentAction } from "@/app/actions/partner";
 import { PhoneField } from "@/components/auth/phone-field";
 import { cardClass } from "@/components/dashboard/ui";
-import { PlanPicker } from "@/components/partner/plan-picker";
+import { PayControls } from "@/components/partner/pay-controls";
 import { useStudentCheckout } from "@/components/partner/use-student-checkout";
-import type { Quote } from "@/lib/partner-pricing";
-import { DEFAULT_CURRENCY, PARTNER_DEFAULT_PLAN, type PlanKey } from "@/lib/plans";
+import type { CouponRate } from "@/lib/partner-pricing";
 import { TARGET_BANDS } from "@/lib/validation";
 import { cn } from "@/lib/utils";
 
@@ -36,12 +35,11 @@ function FieldError({ messages }: { messages?: string[] }) {
   return <p className="mt-1 text-xs text-danger">{messages[0]}</p>;
 }
 
-export function EnrolForm({ quotes, canEnrol }: { quotes: Quote[]; canEnrol: boolean }) {
+export function EnrolForm({ coupons, canEnrol }: { coupons: CouponRate[]; canEnrol: boolean }) {
   const [pending, startTransition] = useTransition();
   const [errors, setErrors] = useState<Record<string, string[]>>({});
   const [error, setError] = useState<string | null>(null);
   const [created, setCreated] = useState<{ id: string; name: string } | null>(null);
-  const [plan, setPlan] = useState<Exclude<PlanKey, "free">>(PARTNER_DEFAULT_PLAN);
   const checkout = useStudentCheckout();
 
   function onSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -75,9 +73,7 @@ export function EnrolForm({ quotes, canEnrol }: { quotes: Quote[]; canEnrol: boo
     return (
       <EnrolledPanel
         created={created}
-        quotes={quotes}
-        plan={plan}
-        setPlan={setPlan}
+        coupons={coupons}
         canEnrol={canEnrol}
         checkout={checkout}
         onAnother={() => {
@@ -188,23 +184,18 @@ export function EnrolForm({ quotes, canEnrol }: { quotes: Quote[]; canEnrol: boo
  */
 function EnrolledPanel({
   created,
-  quotes,
-  plan,
-  setPlan,
+  coupons,
   canEnrol,
   checkout,
   onAnother,
 }: {
   created: { id: string; name: string };
-  quotes: Quote[];
-  plan: Exclude<PlanKey, "free">;
-  setPlan: (p: Exclude<PlanKey, "free">) => void;
+  coupons: CouponRate[];
   canEnrol: boolean;
   checkout: ReturnType<typeof useStudentCheckout>;
   onAnother: () => void;
 }) {
   const granted = checkout.granted?.studentId === created.id;
-  const busy = checkout.phase === "opening" || checkout.phase === "confirming";
 
   return (
     <div className={cn(cardClass, "space-y-4 p-6")}>
@@ -231,24 +222,13 @@ function EnrolledPanel({
               <AlertCircle className="mt-0.5 size-4 shrink-0" /> {checkout.error}
             </p>
           )}
-          <div className="flex flex-wrap items-center gap-2">
-            <PlanPicker
-              quotes={quotes}
-              value={plan}
-              onChange={(p) => setPlan(p as Exclude<PlanKey, "free">)}
-              disabled={!canEnrol || busy}
-              className="w-auto"
-            />
-            <button
-              type="button"
-              disabled={!canEnrol || busy}
-              onClick={() => checkout.open(created.id, plan, DEFAULT_CURRENCY)}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground transition-colors hover:bg-brand-hover disabled:opacity-50"
-            >
-              {busy && <Loader2 className="size-3.5 animate-spin" />}
-              Pay now
-            </button>
-          </div>
+          <PayControls
+            studentId={created.id}
+            coupons={coupons}
+            checkout={checkout}
+            label="Pay now"
+            disabled={!canEnrol}
+          />
         </div>
       )}
 

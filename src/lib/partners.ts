@@ -9,6 +9,7 @@ import {
   auditLog,
   coupons,
   mockTestResults,
+  partnerCoupons,
   partnerPayments,
   partners,
   userResponses,
@@ -27,7 +28,7 @@ import {
 } from "@/lib/pagination";
 import { requirePartner, type PartnerUser } from "@/lib/dal";
 import { isReferralId } from "@/lib/partner-referral";
-import type { PartnerRate } from "@/lib/partner-pricing";
+import type { CouponRate, PartnerRate } from "@/lib/partner-pricing";
 import { revenueByPartner } from "@/lib/payments/transactions";
 import { effectivePlan, toPlanKey, type PlanKey } from "@/lib/plans";
 import {
@@ -66,7 +67,12 @@ import { env } from "@/lib/env";
  * The signed-in partner
  * ------------------------------------------------------------------ */
 
-export type PartnerContext = { user: PartnerUser; partner: Partner; rate: PartnerRate };
+export type PartnerContext = {
+  user: PartnerUser;
+  partner: Partner;
+  /** The coupons this class can apply right now, biggest rupee saving first. */
+  coupons: CouponRate[];
+};
 
 /**
  * A coupon as a usable rate, or nothing.
@@ -79,11 +85,44 @@ export type PartnerContext = { user: PartnerUser; partner: Partner; rate: Partne
 export function rateOf(coupon: Coupon | null | undefined, now: Date = new Date()): PartnerRate {
   if (!coupon || coupon.status !== "active") return null;
   if (coupon.endsAt && coupon.endsAt <= now) return null;
-  return { code: coupon.code, amountCents: { INR: coupon.amountInrCents, USD: coupon.amountUsdCents } };
+  return {
+    id: coupon.id,
+    code: coupon.code,
+    amountCents: { INR: coupon.amountInrCents, USD: coupon.amountUsdCents },
+    endsAt: coupon.endsAt,
+  };
 }
 
 /**
- * The institution behind the current session, and the rate it buys at.
+ * The live coupons each of these classes holds, keyed by partner id. A class
+ * with none is simply absent from the map.
+ */
+export async function liveCouponsFor(
+  partnerIds: string[],
+  now: Date = new Date(),
+): Promise<Map<string, CouponRate[]>> {
+  const out = new Map<string, CouponRate[]>();
+  if (partnerIds.length === 0) return out;
+
+  const rows = await db
+    .select({ partnerId: partnerCoupons.partnerId, coupon: coupons })
+    .from(partnerCoupons)
+    .innerJoin(coupons, eq(coupons.id, partnerCoupons.couponId))
+    .where(inArray(partnerCoupons.partnerId, partnerIds))
+    .orderBy(desc(coupons.amountInrCents), coupons.code);
+
+  for (const { partnerId, coupon } of rows) {
+    const rate = rateOf(coupon, now);
+    if (!rate) continue;
+    const list = out.get(partnerId);
+    if (list) list.push(rate);
+    else out.set(partnerId, [rate]);
+  }
+  return out;
+}
+
+/**
+ * The institution behind the current session, and the coupons it can apply.
  *
  * A SUSPENDED PARTNER IS NOT LOCKED OUT, it is made read-only — see
  * `assertActive` below. Signing them out entirely would take away the roster
@@ -92,22 +131,20 @@ export function rateOf(coupon: Coupon | null | undefined, now: Date = new Date()
  *
  * `cache()`d for the render pass, exactly as `getCurrentUser` is, so a layout,
  * a page and a component asking for it cost one query between them — and all
- * three see the same price.
+ * three see the same prices.
  */
 export const partnerContext = cache(async (): Promise<PartnerContext> => {
   const user = await requirePartner();
-  const [row] = await db
-    .select({ partner: partners, coupon: coupons })
-    .from(partners)
-    .leftJoin(coupons, eq(coupons.id, partners.couponId))
-    .where(eq(partners.id, user.partnerId))
-    .limit(1);
+  const [[partner], couponsBy] = await Promise.all([
+    db.select().from(partners).where(eq(partners.id, user.partnerId)).limit(1),
+    liveCouponsFor([user.partnerId]),
+  ]);
 
   // `users.partner_id` is SET NULL on delete, so a login can in principle
   // outlive its institution. There is nothing to show it: sign it out.
-  if (!row) redirect("/logout");
+  if (!partner) redirect("/logout");
 
-  return { user, partner: row.partner, rate: rateOf(row.coupon) };
+  return { user, partner, coupons: couponsBy.get(partner.id) ?? [] };
 });
 
 export class PartnerSuspendedError extends Error {
@@ -786,9 +823,9 @@ export type PartnerLogin = {
 export type AdminPartnerRow = Partner & {
   /** The credentials handed over at onboarding. NULL only if one was deleted. */
   login: PartnerLogin | null;
-  /** The rate this class buys at, already resolved against the coupon's status
-   *  and end date — so the list shows what would actually be charged today. */
-  rate: PartnerRate;
+  /** The coupons this class can apply today, already resolved against each
+   *  coupon's status and end date. */
+  coupons: CouponRate[];
   students: number;
   paidStudents: number;
   /**
@@ -841,9 +878,8 @@ export async function listPartnersForAdmin(
 
   const [rows, totals] = await Promise.all([
     db
-      .select({ partner: partners, coupon: coupons })
+      .select()
       .from(partners)
-      .leftJoin(coupons, eq(coupons.id, partners.couponId))
       .where(where)
       .orderBy(order)
       .limit(limit)
@@ -854,10 +890,10 @@ export async function listPartnersForAdmin(
   const total = totals[0]?.total ?? 0;
   if (rows.length === 0) return toPage<AdminPartnerRow>([], total, req);
 
-  const ids = rows.map((r) => r.partner.id);
+  const ids = rows.map((r) => r.id);
   const nowIso = now.toISOString();
 
-  const [logins, counts, revenue] = await Promise.all([
+  const [logins, counts, revenue, couponsBy] = await Promise.all([
     db
       .select({
         partnerId: users.partnerId,
@@ -893,6 +929,7 @@ export async function listPartnersForAdmin(
      * reconciled by hand, which is real income from this same class.
      */
     revenueByPartner(ids),
+    liveCouponsFor(ids, now),
   ]);
 
   const loginBy = new Map<string, PartnerLogin>();
@@ -904,10 +941,10 @@ export async function listPartnersForAdmin(
   const countBy = new Map(counts.filter((c) => c.partnerId).map((c) => [c.partnerId!, c]));
   const revenueBy = revenue;
 
-  const mapped = rows.map(({ partner, coupon }) => ({
+  const mapped = rows.map((partner) => ({
     ...partner,
     login: loginBy.get(partner.id) ?? null,
-    rate: rateOf(coupon, now),
+    coupons: couponsBy.get(partner.id) ?? [],
     students: countBy.get(partner.id)?.students ?? 0,
     paidStudents: countBy.get(partner.id)?.paid ?? 0,
     revenue: revenueBy.get(partner.id) ?? {},

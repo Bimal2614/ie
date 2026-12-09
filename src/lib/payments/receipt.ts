@@ -77,6 +77,7 @@ export async function partnerReceipt(
       amountCents: partnerPayments.amountCents,
       listPriceCents: partnerPayments.listPriceCents,
       discountPercent: partnerPayments.discountPercent,
+      couponCode: partnerPayments.couponCode,
       currency: partnerPayments.currency,
       razorpayOrderId: partnerPayments.razorpayOrderId,
       razorpayPaymentId: partnerPayments.razorpayPaymentId,
@@ -130,7 +131,11 @@ export async function partnerReceipt(
     lines.push({
       // Seats sold under the old percentage rates keep saying so; every newer
       // one is a fixed amount, which the line's own figure already states.
-      label: row.discountPercent ? `Institute rate (${row.discountPercent}% off)` : "Institute rate",
+      label: row.discountPercent
+        ? `Institute rate (${row.discountPercent}% off)`
+        : row.couponCode
+          ? `Coupon ${row.couponCode}`
+          : "Institute rate",
       amountCents: row.amountCents - listCents,
     });
   } else {

@@ -4,10 +4,9 @@ import { useState, useTransition } from "react";
 import { AlertCircle, CheckCircle2, KeyRound, Loader2 } from "lucide-react";
 
 import { resetStudentPassword } from "@/app/actions/partner";
-import { PlanPicker } from "@/components/partner/plan-picker";
+import { PayControls } from "@/components/partner/pay-controls";
 import { useStudentCheckout } from "@/components/partner/use-student-checkout";
-import type { Quote } from "@/lib/partner-pricing";
-import { DEFAULT_CURRENCY, PARTNER_DEFAULT_PLAN, type PlanKey } from "@/lib/plans";
+import type { CouponRate } from "@/lib/partner-pricing";
 import { cn } from "@/lib/utils";
 
 /**
@@ -23,19 +22,18 @@ const field =
 
 export function StudentActions({
   studentId,
-  quotes,
+  coupons,
   onPaidPlan,
   canAct,
 }: {
   studentId: string;
-  quotes: Quote[];
+  /** The class's live coupons — see `PayControls`. */
+  coupons: CouponRate[];
   /** Their current tier, so the button reads "Extend" rather than "Pay". */
   onPaidPlan: boolean;
   canAct: boolean;
 }) {
   const checkout = useStudentCheckout();
-  const [plan, setPlan] = useState<Exclude<PlanKey, "free">>(PARTNER_DEFAULT_PLAN);
-  const busy = checkout.phase === "opening" || checkout.phase === "confirming";
 
   const [password, setPassword] = useState("");
   const [resetting, startReset] = useTransition();
@@ -63,23 +61,13 @@ export function StudentActions({
         <p className="text-xs text-ink-muted">
           One payment, one term. Nothing recurs — you buy the next term when you want it.
         </p>
-        <div className="flex flex-wrap items-center gap-2">
-          <PlanPicker
-            quotes={quotes}
-            value={plan}
-            onChange={(p) => setPlan(p as Exclude<PlanKey, "free">)}
-            disabled={!canAct || busy}
-          />
-          <button
-            type="button"
-            disabled={!canAct || busy}
-            onClick={() => checkout.open(studentId, plan, DEFAULT_CURRENCY)}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground transition-colors hover:bg-brand-hover disabled:opacity-50"
-          >
-            {busy && <Loader2 className="size-3.5 animate-spin" />}
-            {onPaidPlan ? "Extend" : "Pay"}
-          </button>
-        </div>
+        <PayControls
+          studentId={studentId}
+          coupons={coupons}
+          checkout={checkout}
+          label={onPaidPlan ? "Extend" : "Pay"}
+          disabled={!canAct}
+        />
         {checkout.error && (
           <p className="flex items-start gap-2 text-sm text-danger">
             <AlertCircle className="mt-0.5 size-4 shrink-0" /> {checkout.error}

@@ -14,8 +14,8 @@ import type { BillingCurrency } from "@/lib/plans";
  * the class is charged once for the term it chose and nothing recurs. See
  * src/lib/payments/partner-billing.ts for why that is the shape.
  *
- * The order is created SERVER-SIDE first. The browser names a student and a
- * tier; it never names a price.
+ * The order is created SERVER-SIDE first. The browser names a student, a tier
+ * and which of the class's own coupons to apply; it never names a price.
  */
 
 export type StudentCheckoutPhase = "idle" | "opening" | "confirming" | "done";
@@ -43,7 +43,7 @@ export function useStudentCheckout() {
   const busy = useRef(false);
 
   const open = useCallback(
-    async (studentId: string, plan: string, currency?: BillingCurrency) => {
+    async (studentId: string, plan: string, currency?: BillingCurrency, couponId?: string | null) => {
       if (busy.current) return;
       busy.current = true;
       setState({ ...IDLE, phase: "opening", activeStudentId: studentId });
@@ -53,7 +53,9 @@ export function useStudentCheckout() {
         setState({ ...IDLE, error });
       };
 
-      const created = await startStudentCheckout(studentId, plan, currency).catch(() => null);
+      const created = await startStudentCheckout(studentId, plan, currency, couponId ?? null).catch(
+        () => null,
+      );
       if (!created) return fail("Something went wrong. Please try again.");
       if (!created.ok) return fail(created.error);
 

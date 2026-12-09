@@ -12,6 +12,7 @@ import {
   index,
   uniqueIndex,
   check,
+  primaryKey,
 } from "drizzle-orm/pg-core";
 import type { AnyPgColumn } from "drizzle-orm/pg-core";
 
@@ -63,15 +64,15 @@ export const partnerStatus = pgEnum("partner_status", ["active", "suspended"]);
 /**
  * A wholesale rate, with a name.
  *
- * NOBODY EVER TYPES THIS CODE. It is not a consumer coupon: there is no input
- * field for it anywhere in the app, and no endpoint that accepts one. The
- * discount applies because a student belongs to a partner that holds this row —
- * `users.partner_id` is the gate, and always was. The code exists so the
- * arrangement has a name we can put in an email, an invoice and a report.
+ * NOT A PUBLIC CODE. A coupon only works for the classes an admin has assigned
+ * it to (`partner_coupons`); the partner picks one of THOSE at checkout, from a
+ * list, and the server re-checks the pick against the assignment before
+ * pricing the order. A code typed or replayed by anyone else buys nothing.
  *
  * A row is a DEAL, not a partner's private column, so several classes can be
  * put on the same terms and taken off them together — which is what
- * deactivating one has to mean.
+ * deactivating one has to mean. Editing or deleting one never rewrites a sale:
+ * `partner_payments` froze the price and the code.
  */
 export const couponStatus = pgEnum("coupon_status", ["active", "inactive"]);
 
@@ -121,13 +122,10 @@ export const partners = pgTable("partners", {
   website: text(),
   status: partnerStatus().notNull().default("active"),
 
-  /**
-   * The rate this class buys at. NULL — the common case — is list price.
-   *
-   * SET NULL on delete rather than cascade, for the obvious reason: removing a
-   * deal must put the class back on retail, not delete the class.
+  /*
+   * The coupons this class may use are in `partner_coupons`, below — a class
+   * can hold several, and one with none (the common case) pays list price.
    */
-  couponId: uuid().references(() => coupons.id, { onDelete: "set null" }),
 
   /*
    * WHITE LABEL. Every column below is optional and independent: whatever is
@@ -155,6 +153,31 @@ export const partners = pgTable("partners", {
   createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
 }, (t) => [uniqueIndex("partners_subdomain_uq").on(t.subdomain)]);
+
+/**
+ * Which coupons a class may apply at checkout. Many to many: a class can hold
+ * several deals, and one deal can be handed to several classes.
+ *
+ * CASCADE on both sides. Deleting a coupon or a class removes only the
+ * permission to use it — nothing already sold refers to this table.
+ */
+export const partnerCoupons = pgTable(
+  "partner_coupons",
+  {
+    partnerId: uuid()
+      .notNull()
+      .references(() => partners.id, { onDelete: "cascade" }),
+    couponId: uuid()
+      .notNull()
+      .references(() => coupons.id, { onDelete: "cascade" }),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.partnerId, t.couponId] }),
+    /** "How many classes hold this coupon?" on the admin list. */
+    index("partner_coupons_coupon_idx").on(t.couponId),
+  ],
+);
 
 /* ------------------------------------------------------------------ *
  * Users
@@ -708,6 +731,12 @@ export const partnerPayments = pgTable(
      */
     listPriceCents: integer(),
     discountPercent: integer(),
+    /**
+     * The coupon the class applied, copied as text for the same reason — the
+     * coupon can be renamed or deleted later. NULL when none was applied, or
+     * the one applied took nothing off this plan.
+     */
+    couponCode: text(),
     currency: text().notNull().default("INR"),
     status: partnerPaymentStatus().notNull().default("created"),
 
@@ -983,6 +1012,7 @@ export type Partner = typeof partners.$inferSelect;
 export type Coupon = typeof coupons.$inferSelect;
 export type NewCoupon = typeof coupons.$inferInsert;
 export type NewPartner = typeof partners.$inferInsert;
+export type PartnerCouponLink = typeof partnerCoupons.$inferSelect;
 export type PartnerPayment = typeof partnerPayments.$inferSelect;
 export type NewPartnerPayment = typeof partnerPayments.$inferInsert;
 

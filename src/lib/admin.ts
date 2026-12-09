@@ -5,6 +5,7 @@ import { and, count, desc, eq, inArray, isNotNull, not, or, sql } from "drizzle-
 import { db } from "@/db";
 import {
   coupons,
+  partnerCoupons,
   partnerPayments,
   partners,
   users,
@@ -585,9 +586,10 @@ export async function adminDashboard(now: Date = new Date()): Promise<AdminDashb
 /* ------------------------------------------------------------------ *
  * Coupons
  *
- * A coupon is a DEAL, not a partner's column: several classes can be put on
- * the same terms and taken off them together. Nobody types one — see the note
- * on the table in src/db/schema.ts.
+ * A coupon is a DEAL, not a partner's column: several classes can hold the
+ * same one, and one class can hold several (`partner_coupons`). The class
+ * picks which to apply at checkout — see the note on the table in
+ * src/db/schema.ts.
  * ------------------------------------------------------------------ */
 
 export const COUPON_FILTERS = ["all", "active", "inactive"] as const;
@@ -632,11 +634,11 @@ export async function listCoupons(
 
   // Scoped to the page, like every other count in this file.
   const holders = await db
-    .select({ couponId: partners.couponId, holders: count() })
-    .from(partners)
-    .where(inArray(partners.couponId, rows.map((c) => c.id)))
-    .groupBy(partners.couponId);
-  const holdersBy = new Map(holders.filter((h) => h.couponId).map((h) => [h.couponId!, h.holders]));
+    .select({ couponId: partnerCoupons.couponId, holders: count() })
+    .from(partnerCoupons)
+    .where(inArray(partnerCoupons.couponId, rows.map((c) => c.id)))
+    .groupBy(partnerCoupons.couponId);
+  const holdersBy = new Map(holders.map((h) => [h.couponId, h.holders]));
 
   return toPage(
     rows.map((c) => ({
@@ -649,7 +651,16 @@ export async function listCoupons(
   );
 }
 
-/** Every coupon, for the assign dropdown on a partner. Few rows; no paging. */
+/** Every coupon, for the assign checklist on a partner. Few rows; no paging. */
 export async function couponOptions(): Promise<Coupon[]> {
   return db.select().from(coupons).orderBy(coupons.code);
+}
+
+/** The ids of every coupon assigned to one class, live or not. */
+export async function assignedCouponIds(partnerId: string): Promise<string[]> {
+  const rows = await db
+    .select({ couponId: partnerCoupons.couponId })
+    .from(partnerCoupons)
+    .where(eq(partnerCoupons.partnerId, partnerId));
+  return rows.map((r) => r.couponId);
 }

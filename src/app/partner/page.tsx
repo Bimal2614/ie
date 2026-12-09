@@ -5,11 +5,10 @@ import { Roster, type RosterStudent } from "@/components/partner/roster";
 import { StatTile } from "@/components/dashboard/ui";
 import { InviteByEmail } from "@/components/partner/invite-by-email";
 import { InviteLink } from "@/components/partner/invite-link";
-import { RateCard } from "@/components/partner/plan-picker";
+import { CouponsCard } from "@/components/partner/plan-picker";
 import { partnerOrigin } from "@/lib/partner-tenant";
 import { parsePageRequest, toPage } from "@/lib/pagination";
 import { referralLink } from "@/lib/partner-referral";
-import { quotesFor } from "@/lib/partner-pricing";
 import { DEFAULT_CURRENCY } from "@/lib/plans";
 import { formatDate } from "@/lib/format-date";
 import {
@@ -58,10 +57,8 @@ export default async function PartnerHome({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const { partner, rate } = await partnerContext();
+  const { partner, coupons } = await partnerContext();
   const req = parsePageRequest(await searchParams, STUDENT_LIST_DEFAULTS);
-  // Priced once, on the server, and handed to every picker on the page.
-  const quotes = quotesFor(DEFAULT_CURRENCY, rate);
   // Built here, not in the browser: `location.origin` would read localhost in
   // development and a preview domain on a preview deploy, and a class that
   // copied either would hand its students a link to nowhere.
@@ -97,7 +94,7 @@ export default async function PartnerHome({
         </Link>
       </div>
 
-      <RateCard quotes={quotes} />
+      <CouponsCard coupons={coupons} currency={DEFAULT_CURRENCY} />
 
       <InviteByEmail canInvite={partner.status === "active"} />
 
@@ -137,7 +134,7 @@ export default async function PartnerHome({
       <Roster
         page={toPage(students.rows.map(toRow), students.total, req)}
         req={req}
-        quotes={quotes}
+        coupons={coupons}
         canPay={partner.status === "active"}
       />
     </div>

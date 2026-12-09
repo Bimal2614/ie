@@ -2,11 +2,11 @@
 
 import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
-import { and, eq } from "drizzle-orm";
+import { and, eq, inArray } from "drizzle-orm";
 import { z } from "zod";
 
 import { db } from "@/db";
-import { auditLog, coupons, partners, users } from "@/db/schema";
+import { auditLog, coupons, partnerCoupons, partners, users } from "@/db/schema";
 import { isUniqueViolation } from "@/lib/db-errors";
 import { env } from "@/lib/env";
 import { RESERVED_SUBDOMAINS, isAllowedSubdomain, isHexColor } from "@/lib/partner-brand";
@@ -158,35 +158,45 @@ export async function resetPartnerLoginPassword(input: unknown): Promise<AdminPa
  * Coupons
  * ------------------------------------------------------------------ */
 
-/** Create a rate. The code is ours to invent; nobody ever types it in. */
+/** The columns a parsed coupon form writes, in minor units. */
+function couponValues(data: ReturnType<typeof couponSchema.parse>) {
+  return {
+    code: data.code,
+    amountInrCents: data.amountInr * 100,
+    amountUsdCents: data.amountUsd === null ? null : data.amountUsd * 100,
+    endsAt: data.endsAt ? new Date(`${data.endsAt}T23:59:59Z`) : null,
+    note: data.note,
+  };
+}
+
+const CODE_TAKEN = { ok: false as const, fieldErrors: { code: ["That code already exists."] } };
+
+/** Every screen that shows a coupon or what it costs a class. */
+function revalidateCouponScreens() {
+  revalidatePath("/admin/coupons");
+  revalidatePath("/admin/partners", "layout");
+  revalidatePath("/partner", "layout");
+}
+
+/** Create a coupon. It does nothing until it is assigned to a class. */
 export async function createCouponAction(input: unknown): Promise<AdminPartnerResult> {
   const admin = await requireAdmin();
 
   const parsed = couponSchema.safeParse(input);
   if (!parsed.success) return { ok: false, fieldErrors: parsed.error.flatten().fieldErrors };
-  const { code, amountInr, amountUsd, endsAt, note } = parsed.data;
-  const amountInrCents = amountInr * 100;
-  const amountUsdCents = amountUsd === null ? null : amountUsd * 100;
+  const values = couponValues(parsed.data);
 
   try {
-    await db.insert(coupons).values({
-      code,
-      amountInrCents,
-      amountUsdCents,
-      endsAt: endsAt ? new Date(`${endsAt}T23:59:59Z`) : null,
-      note,
-    });
+    await db.insert(coupons).values(values);
   } catch (err) {
-    if (isUniqueViolation(err)) {
-      return { ok: false, fieldErrors: { code: ["That code already exists."] } };
-    }
+    if (isUniqueViolation(err)) return CODE_TAKEN;
     throw err;
   }
 
   await db.insert(auditLog).values({
     userId: admin.id,
     event: "coupon.created",
-    metadata: { code, amountInrCents, amountUsdCents },
+    metadata: { code: values.code, amountInrCents: values.amountInrCents, amountUsdCents: values.amountUsdCents },
   });
 
   revalidatePath("/admin/coupons");
@@ -194,12 +204,50 @@ export async function createCouponAction(input: unknown): Promise<AdminPartnerRe
 }
 
 /**
+ * Change a coupon's code, amounts, end date or note.
+ *
+ * APPLIES TO THE NEXT ORDER ONLY, for every class holding it. Seats already sold
+ * keep what they were sold at — `partner_payments` froze the price and the
+ * code — so this never rewrites a receipt.
+ */
+export async function updateCouponAction(couponId: string, input: unknown): Promise<AdminPartnerResult> {
+  const admin = await requireAdmin();
+  if (!z.uuid().safeParse(couponId).success) return { ok: false, error: "That request wasn't valid." };
+
+  const parsed = couponSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, fieldErrors: parsed.error.flatten().fieldErrors };
+  const values = couponValues(parsed.data);
+
+  let updated: { id: string } | undefined;
+  try {
+    [updated] = await db
+      .update(coupons)
+      .set({ ...values, updatedAt: new Date() })
+      .where(eq(coupons.id, couponId))
+      .returning({ id: coupons.id });
+  } catch (err) {
+    if (isUniqueViolation(err)) return CODE_TAKEN;
+    throw err;
+  }
+  if (!updated) return { ok: false, error: "That coupon no longer exists." };
+
+  await db.insert(auditLog).values({
+    userId: admin.id,
+    event: "coupon.updated",
+    metadata: { couponId, ...values, endsAt: values.endsAt?.toISOString() ?? null },
+  });
+
+  revalidateCouponScreens();
+  return { ok: true };
+}
+
+/**
  * Turn a coupon on or off.
  *
  * DEACTIVATING CHANGES NOTHING ALREADY SOLD. Every seat bought under it keeps
- * the price it was bought at — `partner_payments` froze both the list price and
- * the rate at the sale — and every class holding the coupon simply goes back to
- * list price on its next order.
+ * the price it was bought at, and every class holding the coupon simply stops
+ * seeing it at checkout. Unlike a delete, the assignments are kept, so turning
+ * it back on restores it to the same classes.
  */
 export async function setCouponStatusAction(
   couponId: string,
@@ -222,34 +270,86 @@ export async function setCouponStatusAction(
     metadata: { couponId },
   });
 
-  revalidatePath("/admin/coupons");
+  revalidateCouponScreens();
   return { ok: true };
 }
 
-/** Put a class on a rate, or take it off one (`couponId: null`). */
-export async function assignCouponAction(
-  partnerId: string,
-  couponId: string | null,
-): Promise<AdminPartnerResult> {
+/**
+ * Delete a coupon for good, and take it away from every class holding it.
+ *
+ * Safe for history: payments keep their own copy of the code and the price
+ * (`partner_payments.coupon_code`, `list_price_cents`), and the assignments go
+ * with the coupon by cascade.
+ */
+export async function deleteCouponAction(couponId: string): Promise<AdminPartnerResult> {
   const admin = await requireAdmin();
-  if (!z.uuid().safeParse(partnerId).success) return { ok: false, error: "That request wasn't valid." };
-  if (couponId !== null && !z.uuid().safeParse(couponId).success) {
-    return { ok: false, error: "That request wasn't valid." };
-  }
+  if (!z.uuid().safeParse(couponId).success) return { ok: false, error: "That request wasn't valid." };
 
-  await db
-    .update(partners)
-    .set({ couponId, updatedAt: new Date() })
-    .where(eq(partners.id, partnerId));
+  const [deleted] = await db
+    .delete(coupons)
+    .where(eq(coupons.id, couponId))
+    .returning({ code: coupons.code });
+  if (!deleted) return { ok: false, error: "That coupon no longer exists." };
 
   await db.insert(auditLog).values({
     userId: admin.id,
-    event: couponId ? "partner.coupon_assigned" : "partner.coupon_removed",
-    metadata: { partnerId, couponId },
+    event: "coupon.deleted",
+    metadata: { couponId, code: deleted.code },
   });
 
+  revalidateCouponScreens();
+  return { ok: true };
+}
+
+const couponIdsSchema = z.array(z.uuid()).max(100);
+
+/**
+ * Set exactly which coupons a class may apply — the whole list, replacing
+ * whatever it held before. An empty list puts the class back on list price.
+ *
+ * Applies to their NEXT order; seats already paid for keep their price.
+ */
+export async function setPartnerCouponsAction(
+  partnerId: string,
+  couponIds: unknown,
+): Promise<AdminPartnerResult> {
+  const admin = await requireAdmin();
+  if (!z.uuid().safeParse(partnerId).success) return { ok: false, error: "That request wasn't valid." };
+  const parsed = couponIdsSchema.safeParse(couponIds);
+  if (!parsed.success) return { ok: false, error: "That request wasn't valid." };
+  const ids = [...new Set(parsed.data)];
+
+  const [partner] = await db
+    .select({ id: partners.id })
+    .from(partners)
+    .where(eq(partners.id, partnerId))
+    .limit(1);
+  if (!partner) return { ok: false, error: "That partner no longer exists." };
+
+  if (ids.length > 0) {
+    const found = await db.select({ id: coupons.id }).from(coupons).where(inArray(coupons.id, ids));
+    if (found.length !== ids.length) {
+      return { ok: false, error: "One of those coupons was just deleted. Refresh and try again." };
+    }
+  }
+
+  await db.transaction(async (tx) => {
+    await tx.delete(partnerCoupons).where(eq(partnerCoupons.partnerId, partnerId));
+    if (ids.length > 0) {
+      await tx.insert(partnerCoupons).values(ids.map((couponId) => ({ partnerId, couponId })));
+    }
+  });
+
+  await db.insert(auditLog).values({
+    userId: admin.id,
+    event: "partner.coupons_set",
+    metadata: { partnerId, couponIds: ids },
+  });
+
+  revalidatePath("/admin/coupons");
   revalidatePath("/admin/partners");
   revalidatePath(`/admin/partners/${partnerId}`);
+  revalidatePath("/partner", "layout");
   return { ok: true };
 }
 

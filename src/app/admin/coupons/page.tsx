@@ -1,6 +1,6 @@
 import { Ticket } from "lucide-react";
 
-import { CouponToggle, CreateCouponForm } from "@/components/admin/coupon-controls";
+import { CouponActions, CreateCouponForm } from "@/components/admin/coupon-controls";
 import { cardClass } from "@/components/dashboard/ui";
 import { ListControls, Pager } from "@/components/ui/list-controls";
 import { COUPON_DEFAULTS, listCoupons } from "@/lib/admin";
@@ -13,9 +13,9 @@ import { formatDate } from "@/lib/format-date";
 const date = (d: unknown) => formatDate(d) ?? "—";
 
 /**
- * Coupons are wholesale rates we hand to classes. Nobody types one: there is no
- * input for a code anywhere in the app, and the discount applies because a
- * student belongs to a partner holding the deal.
+ * Coupons are wholesale rates we hand to classes. A coupon is assigned to
+ * classes from each class's page, and a class picks one of its own at checkout
+ * — nobody else can use it.
  */
 export default async function AdminCouponsPage({
   searchParams,
@@ -32,8 +32,8 @@ export default async function AdminCouponsPage({
         <div>
           <h1 className="display text-2xl text-ink">Coupons</h1>
           <p className="mt-1 text-sm text-ink-muted">
-            Partner rates. A class on one is quoted the discounted price in its own panel; nobody
-            enters a code anywhere.
+            Partner discounts. Assign them to classes from each class&apos;s page; the class picks one
+            when it pays for a student.
           </p>
         </div>
         <CreateCouponForm />
@@ -63,7 +63,7 @@ export default async function AdminCouponsPage({
             <p className="text-sm text-ink-muted">
               {req.q || req.filter !== "all"
                 ? "No coupons match that."
-                : "No coupons yet. Create one, then apply it to a class from its page."}
+                : "No coupons yet. Create one, then assign it to classes from their pages."}
             </p>
           </div>
         ) : (
@@ -88,7 +88,19 @@ export default async function AdminCouponsPage({
                     {c.endsAt ? `ends ${date(c.endsAt)}` : "no end date"} · created {date(c.createdAt)}
                   </span>
                 </span>
-                <CouponToggle couponId={c.id} status={c.status} />
+                <CouponActions
+                  status={c.status}
+                  partners={c.partners}
+                  coupon={{
+                    id: c.id,
+                    code: c.code,
+                    amountInr: c.amountInrCents / 100,
+                    amountUsd: c.amountUsdCents === null ? null : c.amountUsdCents / 100,
+                    // Stored as 23:59:59Z on the day, so the UTC date IS the day typed.
+                    endsAt: c.endsAt ? c.endsAt.toISOString().slice(0, 10) : "",
+                    note: c.note ?? "",
+                  }}
+                />
               </li>
             ))}
           </ul>

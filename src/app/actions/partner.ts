@@ -104,17 +104,20 @@ export type StudentCheckoutResult =
 /**
  * Open a one-time Razorpay order for a student's term, paid on the class's card.
  *
- * THE BROWSER NAMES A TIER AND A CURRENCY, NEVER A PRICE. The tier is re-checked
- * against what is actually on sale, the currency is narrowed to one we have
- * prices for, and the amount is read from src/lib/plans.ts — so the worst a
- * tampered argument achieves is being quoted the other real price.
+ * THE BROWSER NAMES A TIER, A CURRENCY AND (OPTIONALLY) A COUPON — NEVER A
+ * PRICE. The tier is re-checked against what is actually on sale, the currency
+ * is narrowed to one we have prices for, the coupon must be one THIS class holds
+ * and is still live, and the amount is read from src/lib/plans.ts and the coupon
+ * row — so the worst a tampered argument achieves is a price the class was
+ * already entitled to.
  */
 export async function startStudentCheckout(
   studentId: string,
   plan: string,
   currency?: string,
+  couponId?: string | null,
 ): Promise<StudentCheckoutResult> {
-  const { user, partner, rate } = await partnerContext();
+  const { user, partner, coupons } = await partnerContext();
   try {
     assertActive(partner);
   } catch (error) {
@@ -124,6 +127,24 @@ export async function startStudentCheckout(
 
   if (!z.uuid().safeParse(studentId).success) return { ok: false, error: "That request wasn't valid." };
   if (!isPartnerPlan(plan)) return { ok: false, error: "That plan isn't available." };
+  if (couponId != null && couponId !== "" && !z.uuid().safeParse(couponId).success) {
+    return { ok: false, error: "That request wasn't valid." };
+  }
+
+  /*
+   * A coupon the class picked but no longer holds — deactivated, expired or
+   * unassigned since the page loaded — is REFUSED, not silently dropped.
+   * Dropping it would open the order at list price while the screen still
+   * shows the discount, which is exactly the mismatch the quote exists to stop.
+   */
+  const rate = couponId ? (coupons.find((c) => c.id === couponId) ?? null) : null;
+  if (couponId && !rate) {
+    return {
+      ok: false,
+      error: "That coupon isn't available any more. Refresh the page to see your current prices.",
+    };
+  }
+
   if (!(await ownsStudent(partner.id, studentId))) {
     // Not this class's student. Same message either way — a partner must not be
     // able to tell "no such account" from "someone else's".
@@ -148,7 +169,7 @@ export async function startStudentCheckout(
       student,
       plan,
       currency: toBillingCurrency(currency),
-      // From the session, never the request: see `openStudentOrder`.
+      // Resolved above from the class's own live coupons, never from the request.
       rate,
     });
     return { ok: true, session };
