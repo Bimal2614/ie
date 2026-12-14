@@ -7,7 +7,7 @@ import { ListControls, Pager } from "@/components/ui/list-controls";
 import { requireAdmin } from "@/lib/dal";
 import { parsePageRequest } from "@/lib/pagination";
 import { listPartnersForAdmin, PARTNER_LIST_DEFAULTS } from "@/lib/partners";
-import { formatPrice } from "@/lib/plans";
+import { formatPrice, PLANS } from "@/lib/plans";
 import { cn } from "@/lib/utils";
 import { formatDate } from "@/lib/format-date";
 
@@ -86,7 +86,7 @@ export default async function AdminPartnersPage({
                         key={c.id}
                         className="rounded-full bg-brand-soft px-2 py-0.5 text-[11px] font-semibold text-brand"
                       >
-                        {formatPrice(c.amountCents.INR ?? 0, "INR")} off · {c.code}
+                        {formatPrice(c.amountCents.INR ?? 0, "INR")} off {PLANS[c.plan].label} · {c.code}
                       </span>
                     ))}
                     {p.website && (

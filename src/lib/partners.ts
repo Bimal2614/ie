@@ -88,6 +88,7 @@ export function rateOf(coupon: Coupon | null | undefined, now: Date = new Date()
   return {
     id: coupon.id,
     code: coupon.code,
+    plan: coupon.plan,
     amountCents: { INR: coupon.amountInrCents, USD: coupon.amountUsdCents },
     endsAt: coupon.endsAt,
   };

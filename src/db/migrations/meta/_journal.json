@@ -218,6 +218,13 @@
       "when": 1796809195980,
       "tag": "0030_partner_coupons",
       "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "7",
+      "when": 1797231094178,
+      "tag": "0031_coupon_plan",
+      "breakpoints": true
     }
   ]
 }

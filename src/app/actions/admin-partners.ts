@@ -162,6 +162,7 @@ export async function resetPartnerLoginPassword(input: unknown): Promise<AdminPa
 function couponValues(data: ReturnType<typeof couponSchema.parse>) {
   return {
     code: data.code,
+    plan: data.plan,
     amountInrCents: data.amountInr * 100,
     amountUsdCents: data.amountUsd === null ? null : data.amountUsd * 100,
     endsAt: data.endsAt ? new Date(`${data.endsAt}T23:59:59Z`) : null,

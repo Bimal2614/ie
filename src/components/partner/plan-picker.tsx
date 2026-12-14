@@ -3,7 +3,6 @@
 import { Ticket } from "lucide-react";
 
 import {
-  DISCOUNTED_PLANS,
   quoteFor,
   savingOf,
   type CouponRate,
@@ -68,12 +67,12 @@ export function PlanPicker({
   );
 }
 
-const DISCOUNTED_LABEL = DISCOUNTED_PLANS.map((p) => PLANS[p].label).join(" & ");
-
 /** "ILDS25 · ₹400 off Premium". */
 function couponLabel(c: CouponRate, currency: BillingCurrency): string {
   const off = c.amountCents[currency];
-  return off ? `${c.code} · ${formatPrice(off, currency)} off ${DISCOUNTED_LABEL}` : `${c.code} · not valid in ${currency}`;
+  return off
+    ? `${c.code} · ${formatPrice(off, currency)} off ${PLANS[c.plan].label}`
+    : `${c.code} · not valid in ${currency}`;
 }
 
 /**
@@ -133,7 +132,7 @@ export function CouponsCard({ coupons, currency }: { coupons: CouponRate[]; curr
       </p>
       <ul className="mt-3 space-y-2">
         {coupons.map((c) => {
-          const quotes = DISCOUNTED_PLANS.map((p) => quoteFor(p, currency, c)).filter((q) => q.discountCents > 0);
+          const quotes = [quoteFor(c.plan, currency, c)].filter((q) => q.discountCents > 0);
           const ends = c.endsAt ? formatDate(c.endsAt) : null;
           return (
             <li key={c.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink">
@@ -146,6 +145,7 @@ export function CouponsCard({ coupons, currency }: { coupons: CouponRate[]; curr
                 quotes.map((q) => (
                   <span key={q.plan}>
                     <span className="font-medium">{PLANS[q.plan].label}</span>{" "}
+                    <span className="text-xs text-ink-muted">({q.term})</span>{" "}
                     <span className="font-semibold tabular-nums">{formatPrice(q.payableCents, q.currency)}</span>{" "}
                     <span className="text-ink-muted line-through tabular-nums">
                       {formatPrice(q.listCents, q.currency)}

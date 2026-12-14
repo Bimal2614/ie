@@ -144,6 +144,11 @@ export async function startStudentCheckout(
       error: "That coupon isn't available any more. Refresh the page to see your current prices.",
     };
   }
+  // Each coupon discounts one plan. Paired with another, it would open the order
+  // at list while the class believes it applied a deal — refuse instead.
+  if (rate && rate.plan !== plan) {
+    return { ok: false, error: `${rate.code} is for a different plan. Choose that plan, or no coupon.` };
+  }
 
   if (!(await ownsStudent(partner.id, studentId))) {
     // Not this class's student. Same message either way — a partner must not be

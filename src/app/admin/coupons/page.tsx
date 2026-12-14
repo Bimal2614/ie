@@ -94,6 +94,7 @@ export default async function AdminCouponsPage({
                   coupon={{
                     id: c.id,
                     code: c.code,
+                    plan: c.plan,
                     amountInr: c.amountInrCents / 100,
                     amountUsd: c.amountUsdCents === null ? null : c.amountUsdCents / 100,
                     // Stored as 23:59:59Z on the day, so the UTC date IS the day typed.

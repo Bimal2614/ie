@@ -1,8 +1,7 @@
 import { z } from "zod";
 
 import { isValidStoredPhone } from "@/lib/phone";
-import { DISCOUNTED_PLANS } from "@/lib/partner-pricing";
-import { priceFor, type BillingCurrency } from "@/lib/plans";
+import { PARTNER_PLANS, PLANS, priceFor, type BillingCurrency } from "@/lib/plans";
 
 /**
  * Server-side input validation. Every Server Action re-validates with these —
@@ -206,12 +205,10 @@ export type EnrolStudentInput = z.input<typeof enrolStudentSchema>;
  * Partners never submit one — they pick from the coupons assigned to them —
  * so this validates admin input, not a visitor's.
  */
-/** The cheapest plan a coupon applies to, in whole rupees / dollars — its ceiling. */
-const CHEAPEST = Object.fromEntries(
-  (["INR", "USD"] as const).map((c) => [c, Math.min(...DISCOUNTED_PLANS.map((p) => priceFor(p, c))) / 100]),
-) as Record<BillingCurrency, number>;
-
-export const couponSchema = z.object({
+export const couponSchema = z
+  .object({
+  /** The one plan the coupon discounts. */
+  plan: z.enum(PARTNER_PLANS, "Choose a plan"),
   code: z
     .string()
     .trim()
@@ -222,17 +219,13 @@ export const couponSchema = z.object({
   /**
    * Whole rupees / dollars off, as typed. Converted to minor units by the action.
    *
-   * Must stay below the Premium price in that currency — Premium is the only
-   * plan a coupon applies to (`DISCOUNTED_PLANS`). A free account is an
-   * admin grant, which the students screen already does properly, and Razorpay
-   * refuses an order of zero — so an amount that wipes out a plan would fail at
-   * the checkout rather than here, which is far too late to explain it.
+   * Must stay below the chosen plan's price in that currency (checked below,
+   * once the plan is known). A free account is an admin grant, which the
+   * students screen already does properly, and Razorpay refuses an order of
+   * zero — so an amount that wipes out a plan would fail at the checkout rather
+   * than here, which is far too late to explain it.
    */
-  amountInr: z.coerce
-    .number()
-    .int("Whole rupees only")
-    .min(1, "At least ₹1")
-    .max(CHEAPEST.INR - 1, `Must be less than ₹${CHEAPEST.INR}, the Premium price`),
+  amountInr: z.coerce.number().int("Whole rupees only").min(1, "At least ₹1"),
   /** Blank means classes paying in dollars get no discount. */
   amountUsd: z.preprocess(
     (v) => (v === "" || v == null ? null : Number(v)),
@@ -240,7 +233,6 @@ export const couponSchema = z.object({
       .number("Enter a number")
       .int("Whole dollars only")
       .min(1, "At least $1")
-      .max(CHEAPEST.USD - 1, `Must be less than $${CHEAPEST.USD}, the Premium price`)
       .nullable(),
   ),
   /** yyyy-mm-dd from a date input; empty means "until we turn it off". */
@@ -256,7 +248,21 @@ export const couponSchema = z.object({
     .max(200)
     .optional()
     .transform((v) => (v ? v : null)),
-});
+  })
+  .superRefine((data, ctx) => {
+    // The ceiling is the price of the plan this coupon is for — ₹1,499 for a
+    // Pro deal, ₹2,999 for a Premium one.
+    const label = PLANS[data.plan].label;
+    const ceiling = (currency: BillingCurrency) => priceFor(data.plan, currency) / 100;
+    const inr = ceiling("INR");
+    if (data.amountInr >= inr) {
+      ctx.addIssue({ code: "custom", path: ["amountInr"], message: `Must be less than ₹${inr}, the ${label} price` });
+    }
+    const usd = ceiling("USD");
+    if (data.amountUsd !== null && data.amountUsd >= usd) {
+      ctx.addIssue({ code: "custom", path: ["amountUsd"], message: `Must be less than ${usd}, the ${label} price` });
+    }
+  });
 export type CouponInput = z.input<typeof couponSchema>;
 
 /** A class inviting a student by email. The address is all the class gives. */

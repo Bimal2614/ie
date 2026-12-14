@@ -76,6 +76,14 @@ export const partnerStatus = pgEnum("partner_status", ["active", "suspended"]);
  */
 export const couponStatus = pgEnum("coupon_status", ["active", "inactive"]);
 
+/**
+ * The one plan a coupon takes money off. A deal on the 1-month Pro seat and a
+ * deal on the 3-month Premium seat are different deals with different ceilings,
+ * so each coupon names its plan; a class that should get both holds two.
+ * Must list exactly PARTNER_PLANS (src/lib/plans.ts).
+ */
+export const couponPlan = pgEnum("coupon_plan", ["pro", "premium"]);
+
 export const coupons = pgTable(
   "coupons",
   {
@@ -83,13 +91,18 @@ export const coupons = pgTable(
     /** Uppercase, e.g. "ILDS25". Unique so it is never ambiguous in writing. */
     code: text().notNull(),
     /**
-     * A fixed amount off the PREMIUM list price, in minor units — ₹400 is 40000.
-     * Pro is never discounted (see DISCOUNTED_PLANS in src/lib/partner-pricing.ts).
+     * The plan this coupon discounts. Every other plan is sold at list to the
+     * class holding it. Defaults to premium because every coupon created before
+     * this column existed was a Premium deal.
+     */
+    plan: couponPlan().notNull().default("premium"),
+    /**
+     * A fixed amount off `plan`'s list price, in minor units — ₹400 is 40000.
      *
      * ONE AMOUNT PER CURRENCY, because ₹400 off says nothing about a dollar
      * price. Rupees are required; dollars are optional, and NULL means a class
      * paying in USD pays list. Both are whole rupees/dollars and always less than
-     * the Premium price: a free account is an admin grant, which /admin/students
+     * the plan's price: a free account is an admin grant, which /admin/students
      * already does properly, and Razorpay refuses an order of zero.
      */
     amountInrCents: integer().notNull(),

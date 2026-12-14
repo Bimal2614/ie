@@ -10,6 +10,8 @@ import {
   updateCouponAction,
 } from "@/app/actions/admin-partners";
 import { cardClass } from "@/components/dashboard/ui";
+import { planLabel } from "@/lib/partner-pricing";
+import { formatPrice, PARTNER_PLANS, priceFor, type PartnerPlan } from "@/lib/plans";
 import { cn } from "@/lib/utils";
 
 /**
@@ -30,6 +32,7 @@ const outline =
 export type CouponFormValues = {
   id: string;
   code: string;
+  plan: PartnerPlan;
   amountInr: number;
   amountUsd: number | null;
   endsAt: string;
@@ -42,6 +45,11 @@ function CouponForm({ coupon, onDone }: { coupon?: CouponFormValues; onDone: () 
   const [error, setError] = useState<string | null>(null);
   const editing = Boolean(coupon);
   const idp = coupon ? `c-${coupon.id}-` : "new-";
+  // Drives the amount labels and the browser's own max, so the ceiling the
+  // admin sees moves with the plan they pick. The server re-checks it.
+  const [plan, setPlan] = useState<PartnerPlan>(coupon?.plan ?? "premium");
+  const maxInr = priceFor(plan, "INR") / 100 - 1;
+  const maxUsd = priceFor(plan, "USD") / 100 - 1;
 
   function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -51,6 +59,7 @@ function CouponForm({ coupon, onDone }: { coupon?: CouponFormValues; onDone: () 
 
     const input = {
       code: data.get("code"),
+      plan: data.get("plan"),
       amountInr: data.get("amountInr"),
       amountUsd: data.get("amountUsd"),
       endsAt: data.get("endsAt") ?? undefined,
@@ -85,7 +94,7 @@ function CouponForm({ coupon, onDone }: { coupon?: CouponFormValues; onDone: () 
         </p>
       )}
 
-      <div className="grid gap-4 sm:grid-cols-5">
+      <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-6">
         <div>
           <label htmlFor={`${idp}code`} className="text-sm font-medium text-ink">
             Code
@@ -101,14 +110,34 @@ function CouponForm({ coupon, onDone }: { coupon?: CouponFormValues; onDone: () 
           {errors.code?.[0] && <p className="mt-1 text-xs text-danger">{errors.code[0]}</p>}
         </div>
         <div>
+          <label htmlFor={`${idp}plan`} className="text-sm font-medium text-ink">
+            Plan
+          </label>
+          <select
+            id={`${idp}plan`}
+            name="plan"
+            value={plan}
+            onChange={(e) => setPlan(e.target.value as PartnerPlan)}
+            className={cn(field, "mt-1.5")}
+          >
+            {PARTNER_PLANS.map((p) => (
+              <option key={p} value={p}>
+                {planLabel(p)} · {formatPrice(priceFor(p, "INR"), "INR")}
+              </option>
+            ))}
+          </select>
+          {errors.plan?.[0] && <p className="mt-1 text-xs text-danger">{errors.plan[0]}</p>}
+        </div>
+        <div>
           <label htmlFor={`${idp}amountInr`} className="text-sm font-medium text-ink">
-            ₹ off Premium, per student
+            ₹ off, per student
           </label>
           <input
             id={`${idp}amountInr`}
             name="amountInr"
             type="number"
             min={1}
+            max={maxInr}
             step={1}
             required
             defaultValue={coupon?.amountInr}
@@ -126,6 +155,7 @@ function CouponForm({ coupon, onDone }: { coupon?: CouponFormValues; onDone: () 
             name="amountUsd"
             type="number"
             min={1}
+            max={maxUsd}
             step={1}
             defaultValue={coupon?.amountUsd ?? undefined}
             placeholder="5"
