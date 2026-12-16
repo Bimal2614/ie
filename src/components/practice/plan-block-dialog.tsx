@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { Lock, X, ArrowRight } from "lucide-react";
 import type { PlanBlock } from "@/lib/plans";
+import { subdomainFromHost } from "@/lib/partner-brand";
 
 /**
  * What a candidate is told when their plan will not evaluate the work they just
@@ -40,6 +41,9 @@ export function PlanBlockDialog({
   }, [block, onClose]);
 
   if (!block) return null;
+
+  // Only ever drawn after a submit, never on the server, so the host is there.
+  const onClassSubdomain = subdomainFromHost(window.location.host) !== null;
 
   const title =
     block.code === "quota_exhausted"
@@ -103,12 +107,18 @@ export function PlanBlockDialog({
           >
             Keep practising
           </button>
-          <Link
-            href={block.upgradeHref}
-            className="inline-flex items-center gap-1.5 rounded-md bg-green px-3.5 py-1.5 text-xs font-semibold text-green-ink transition-[filter] hover:brightness-105"
-          >
-            Purchase a plan <ArrowRight className="size-3.5" />
-          </Link>
+          {/* A class's subdomain does not serve /pricing: its students get
+              their plan from the class, so there is nothing to link to. */}
+          {onClassSubdomain ? (
+            <span className="self-center px-1 text-xs text-ink-muted">Ask your class about a plan.</span>
+          ) : (
+            <Link
+              href={block.upgradeHref}
+              className="inline-flex items-center gap-1.5 rounded-md bg-green px-3.5 py-1.5 text-xs font-semibold text-green-ink transition-[filter] hover:brightness-105"
+            >
+              Purchase a plan <ArrowRight className="size-3.5" />
+            </Link>
+          )}
         </div>
       </div>
     </div>

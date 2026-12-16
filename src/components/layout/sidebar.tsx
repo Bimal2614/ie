@@ -270,18 +270,24 @@ export function Sidebar({ onNavigate, showCloseButton, onClose, plan, brand }: S
       </div>
 
       <div className="space-y-0.5 border-t border-(--chrome-fg)/5 px-3 py-3">
-        <Link href="/pricing" className="sidebar-item" data-active={isActive("/pricing")} onClick={onNavigate}>
-          <CreditCard className="h-4 w-4 opacity-80" />
-          <span>Pricing</span>
-        </Link>
+        {/* Pricing and Contact are IELTSVega's marketing pages; a class
+            subdomain does not serve them (see PARTNER_HOST_PREFIXES). */}
+        {!brand && (
+          <Link href="/pricing" className="sidebar-item" data-active={isActive("/pricing")} onClick={onNavigate}>
+            <CreditCard className="h-4 w-4 opacity-80" />
+            <span>Pricing</span>
+          </Link>
+        )}
         <Link href="/settings" className="sidebar-item" data-active={isActive("/settings")} onClick={onNavigate}>
           <HelpCircle className="h-4 w-4 opacity-80" />
           <span>Settings &amp; help</span>
         </Link>
-        <Link href="/contact" className="sidebar-item" data-active={isActive("/contact")} onClick={onNavigate}>
-          <Mail className="h-4 w-4 opacity-80" />
-          <span>Contact Us</span>
-        </Link>
+        {!brand && (
+          <Link href="/contact" className="sidebar-item" data-active={isActive("/contact")} onClick={onNavigate}>
+            <Mail className="h-4 w-4 opacity-80" />
+            <span>Contact Us</span>
+          </Link>
+        )}
         {brand && (
           <p className="px-3 pt-2 text-[10px] uppercase tracking-[0.16em] text-(--chrome-fg)/35">
             Powered by IELTSVega

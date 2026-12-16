@@ -20,7 +20,7 @@ import { cn } from "@/lib/utils";
  * The list is fetched on first open, not with the page: the top bar renders on
  * every signed-in route and almost nobody opens this.
  */
-export function CreditsPopover({ credits }: { credits: number }) {
+export function CreditsPopover({ credits, showUpgrade = true }: { credits: number; showUpgrade?: boolean }) {
   const [open, setOpen] = useState(false);
   const [usage, setUsage] = useState<CreditUsage | null>(null);
   const [failed, setFailed] = useState(false);
@@ -142,18 +142,21 @@ export function CreditsPopover({ credits }: { credits: number }) {
               )}
             </div>
 
-            <div className="border-t border-line bg-paper-sunken px-4 py-3">
-              <p className="text-xs text-ink-soft">
-                {unlimitedPlan} and above score every Writing and Speaking answer, with no limit.
-              </p>
-              <Link
-                href="/pricing"
-                onClick={() => setOpen(false)}
-                className="mt-2.5 inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-full bg-accent text-sm font-semibold text-accent-foreground hover:bg-accent-hover"
-              >
-                Upgrade for unlimited scores <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
+            {/* IELTSVega's upsell; inside a class's white label the class sells the plans. */}
+            {showUpgrade && (
+              <div className="border-t border-line bg-paper-sunken px-4 py-3">
+                <p className="text-xs text-ink-soft">
+                  {unlimitedPlan} and above score every Writing and Speaking answer, with no limit.
+                </p>
+                <Link
+                  href="/pricing"
+                  onClick={() => setOpen(false)}
+                  className="mt-2.5 inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-full bg-accent text-sm font-semibold text-accent-foreground hover:bg-accent-hover"
+                >
+                  Upgrade for unlimited scores <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+            )}
           </div>
         </>
       )}

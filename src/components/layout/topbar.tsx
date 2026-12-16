@@ -54,7 +54,9 @@ export function Topbar({ user, plan, aiCredits, brand, onOpenSidebar, logoutActi
   const pageLabel = pageLabelFor(pathname);
   // Nothing left to sell someone who already bought. Free (and an unknown plan,
   // which only happens if a caller forgets the prop) still sees the pill.
-  const canUpgrade = !plan || plan === "free";
+  // Never inside a class's white label: the class sells the plans, and its
+  // subdomain does not serve /pricing.
+  const canUpgrade = (!plan || plan === "free") && !brand;
   const initial = (user.name?.[0] || user.email?.[0] || "U").toUpperCase();
 
   return (
@@ -92,7 +94,7 @@ export function Topbar({ user, plan, aiCredits, brand, onOpenSidebar, logoutActi
 
         {/* Free AI scores left. Hidden at 0; the paywall dialog says that at
             the moment it matters. Opens what they were spent on. */}
-        {plan === "free" && aiCredits !== undefined && aiCredits > 0 && <CreditsPopover credits={aiCredits} />}
+        {plan === "free" && aiCredits !== undefined && aiCredits > 0 && <CreditsPopover credits={aiCredits} showUpgrade={!brand} />}
 
         {canUpgrade && (
           <Link

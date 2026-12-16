@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { NextResponse, type NextRequest } from "next/server";
 import { INLINE_ANALYTICS_SCRIPTS } from "@/lib/analytics-snippets";
 import { SIGNED_OUT_PARAM, safeNext } from "@/lib/auth-routes";
-import { subdomainFromHost } from "@/lib/partner-brand";
+import { sameHostUrl, subdomainFromHost } from "@/lib/partner-brand";
 
 /**
  * Proxy (formerly "middleware") — runs before every matched route.
@@ -76,13 +76,17 @@ const matchesPrefix = (pathname: string, prefixes: readonly string[]) =>
 
 /**
  * What a partner subdomain (classx.ieltsvega.com) serves: the app a class's
- * students and staff use, and the pages that app links to. Everything else —
- * the blog, the tools, the landing pages — is IELTSVega's marketing site and is
- * sent to www, so search engines never find a second copy of it under every
- * class's name and a class's students never land on our sales pitch.
+ * students and staff use, and nothing else. Every page drawn in IELTSVega's
+ * marketing chrome (MarketingShell, LandingNav, LandingFooter: pricing,
+ * contact, the legal pages, resources, the blog, the tools) puts IELTSVega's
+ * logo in front of a class's students, so none of them is served here. A
+ * request for one stays on the class's address and goes to its dashboard
+ * (signed in) or its sign-in form (signed out): the class sells the plans, so
+ * its students never see IELTSVega's pricing and are never sent to www.
  *
- * AN ALLOW-LIST, NOT A DENY-LIST: a page added to the site later stays on www
- * until somebody decides a class should serve it too.
+ * AN ALLOW-LIST, NOT A DENY-LIST: a page added to the site later is blocked on
+ * a class subdomain until somebody decides a class should serve it too. Check
+ * it does not render the marketing chrome before adding it here.
  *
  * /admin and /verify-students are deliberately absent. IELTSVega's own admin
  * lives on www only.
@@ -104,16 +108,8 @@ const PARTNER_HOST_PREFIXES = [
   "/results",
   "/settings",
   "/partner",
-  "/pricing",
-  "/contact",
-  "/privacy",
-  "/terms",
-  "/refunds",
   "/manifest.webmanifest",
 ];
-
-/** Where a partner host sends the pages it does not serve. */
-const MAIN_SITE = process.env.NODE_ENV === "production" ? "https://www.ieltsvega.com" : null;
 
 /**
  * The analytics bootstraps the root layout renders inline, trusted on strict
@@ -270,12 +266,13 @@ export function proxy(request: NextRequest): NextResponse {
     });
   }
   if (partnerHost && pathname !== "/" && !matchesPrefix(pathname, PARTNER_HOST_PREFIXES)) {
-    // Locally there is no www to send to; the page simply renders.
-    if (MAIN_SITE) {
-      const res = NextResponse.redirect(new URL(`${pathname}${request.nextUrl.search}`, MAIN_SITE));
-      res.headers.set("X-Robots-Tag", "noindex");
-      return res;
-    }
+    // Same host, so the class's brand stays on screen. Only the cookie's
+    // presence is checked: a stale one costs a hop through /dashboard's own
+    // session check, which sends it to /logout and then /login.
+    const signedIn = Boolean(request.cookies.get(SESSION_COOKIE)?.value);
+    const res = NextResponse.redirect(sameHostUrl(signedIn ? "/dashboard" : "/login", request));
+    res.headers.set("X-Robots-Tag", "noindex, nofollow");
+    return res;
   }
   const strict = matchesPrefix(pathname, STRICT_CSP_PREFIXES);
   const nonce = strict ? Buffer.from(crypto.randomUUID()).toString("base64") : null;
@@ -346,11 +343,9 @@ export const config = {
     },
     /*
      * Prefetches too, but only on a host with a subdomain in front. Without
-     * this a class's /pricing page prefetched the marketing nav's /resources
-     * and /blog straight from the server, skipping the redirect to www, and a
-     * click rendered IELTSVega's marketing pages on the class's address.
-     * Through here the prefetch gets the cross-origin redirect, fails, and the
-     * click becomes a full navigation that lands on www.
+     * this a prefetched link to a marketing page (/pricing, /resources, /blog)
+     * skipped the redirect, and a click rendered IELTSVega's marketing pages on
+     * the class's address. Through here the prefetch gets the redirect too.
      *
      * Kept to such hosts so the thousands of prefetches on www still cost
      * nothing.
