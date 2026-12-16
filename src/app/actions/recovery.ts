@@ -10,7 +10,7 @@ import { rateLimit } from "@/lib/security/rate-limit";
 import { getRequestContext } from "@/lib/session";
 import { sendEmail } from "@/lib/email/mailer";
 import { resetPasswordTemplate, passwordChangedTemplate } from "@/lib/email/templates";
-import { partnerOrigin } from "@/lib/partner-tenant";
+import { partnerEmailBrand, partnerOrigin } from "@/lib/partner-tenant";
 
 /**
  * Start a password reset. Always returns ok (never reveals whether an account
@@ -28,7 +28,7 @@ export async function requestPasswordReset(_prev: AuthFormState, formData: FormD
   // The class's subdomain, when the account belongs to a white-labelled class:
   // the reset lands where the student signs in, under the class's name.
   const [user] = await db
-    .select({ id: users.id, name: users.name, subdomain: partners.subdomain })
+    .select({ id: users.id, name: users.name, partnerId: users.partnerId, subdomain: partners.subdomain })
     .from(users)
     .leftJoin(partners, eq(partners.id, users.partnerId))
     .where(eq(users.emailNormalized, email))
@@ -37,8 +37,9 @@ export async function requestPasswordReset(_prev: AuthFormState, formData: FormD
   if (user) {
     const raw = await createAuthToken(user.id, "password_reset");
     const link = `${partnerOrigin(user.subdomain)}/reset-password?token=${raw}`;
-    const t = resetPasswordTemplate(link);
-    await sendEmail({ to: email, subject: t.subject, html: t.html, text: t.text });
+    const brand = await partnerEmailBrand(user.partnerId);
+    const t = resetPasswordTemplate(link, brand);
+    await sendEmail({ to: email, subject: t.subject, html: t.html, text: t.text, fromName: brand?.name });
   }
 
   // Uniform response regardless of whether the account exists.
@@ -77,8 +78,9 @@ export async function resetPassword(_prev: AuthFormState, formData: FormData): P
       const [home] = updated.partnerId
         ? await db.select({ subdomain: partners.subdomain }).from(partners).where(eq(partners.id, updated.partnerId)).limit(1)
         : [];
-      const t = passwordChangedTemplate(`${partnerOrigin(home?.subdomain)}/forgot-password`, { signedOutEverywhere: true });
-      await sendEmail({ to: updated.email, subject: t.subject, html: t.html, text: t.text });
+      const brand = await partnerEmailBrand(updated.partnerId);
+      const t = passwordChangedTemplate(`${partnerOrigin(home?.subdomain)}/forgot-password`, { signedOutEverywhere: true, brand });
+      await sendEmail({ to: updated.email, subject: t.subject, html: t.html, text: t.text, fromName: brand?.name });
     } catch {
       // Nothing to do; the password is already changed.
     }

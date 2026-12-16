@@ -7,6 +7,8 @@ import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { partners } from "@/db/schema";
 import { env } from "@/lib/env";
+import type { EmailBrand } from "@/lib/email/templates";
+import { SITE_URL } from "@/lib/site";
 import { brandFrom, partnerRootDomain, subdomainFromHost, type PartnerBrand } from "@/lib/partner-brand";
 
 /**
@@ -73,4 +75,38 @@ export function partnerOrigin(subdomain: string | null | undefined): string {
   const url = new URL(base);
   url.hostname = `${subdomain}.${partnerRootDomain()}`;
   return url.origin;
+}
+
+/**
+ * How an email to this class's people is branded: its name, logo and colour,
+ * or null for a class with no white label (and for no class), which keeps the
+ * IELTSVega look. The logo URL is made absolute: a mail client has no origin.
+ */
+export function emailBrandFrom(brand: PartnerBrand | null | undefined): EmailBrand | null {
+  if (!brand) return null;
+  return {
+    name: brand.name,
+    logoUrl: brand.logoUrl ? `${SITE_URL}${brand.logoUrl}` : null,
+    color: brand.color,
+    textColor: brand.textColor,
+  };
+}
+
+/** `emailBrandFrom` for a partner known only by id. */
+export async function partnerEmailBrand(partnerId: string | null | undefined): Promise<EmailBrand | null> {
+  if (!partnerId) return null;
+  const [row] = await db
+    .select({
+      id: partners.id,
+      name: partners.name,
+      subdomain: partners.subdomain,
+      logoKey: partners.logoKey,
+      tagline: partners.tagline,
+      brandColor: partners.brandColor,
+      brandTextColor: partners.brandTextColor,
+    })
+    .from(partners)
+    .where(eq(partners.id, partnerId))
+    .limit(1);
+  return row ? emailBrandFrom(brandFrom(row)) : null;
 }

@@ -9,7 +9,7 @@ import { profileSchema, passwordChangeSchema, phoneSchema, type AuthFormState } 
 import { hashPassword, verifyPassword } from "@/lib/security/password";
 import { sendEmail } from "@/lib/email/mailer";
 import { passwordChangedTemplate } from "@/lib/email/templates";
-import { env } from "@/lib/env";
+import { emailBrandFrom, partnerOrigin } from "@/lib/partner-tenant";
 
 const emptyToNull = (v: string | undefined) => (v && v.length ? v : null);
 
@@ -105,8 +105,10 @@ export async function changePassword(_prev: AuthFormState, formData: FormData): 
   // Security notice, same as the reset flow. Best-effort: the password has
   // already changed and a mail outage must not report that as a failure.
   try {
-    const t = passwordChangedTemplate(`${env.APP_URL ?? "https://ieltsvega.com"}/forgot-password`);
-    await sendEmail({ to: user.email, subject: t.subject, html: t.html, text: t.text });
+    // The class's own address and look for a white-labelled class's student.
+    const brand = emailBrandFrom(user.brand);
+    const t = passwordChangedTemplate(`${partnerOrigin(user.brand?.subdomain)}/forgot-password`, { brand });
+    await sendEmail({ to: user.email, subject: t.subject, html: t.html, text: t.text, fromName: brand?.name });
   } catch {
     // Nothing to do; the password is already changed.
   }

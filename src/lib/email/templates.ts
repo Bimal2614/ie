@@ -5,6 +5,20 @@
  */
 
 import { SITE_URL } from "@/lib/site";
+import { contrastRatio } from "@/lib/partner-brand";
+
+/**
+ * A white-labelled class, as an email draws it. `logoUrl` is ABSOLUTE: an
+ * email client has no origin to resolve the app's same-origin logo path
+ * against. Null brand everywhere else means the IELTSVega look, unchanged.
+ */
+export type EmailBrand = {
+  name: string;
+  logoUrl: string | null;
+  /** `#rrggbb`, or null for the IELTSVega green button. */
+  color: string | null;
+  textColor: string | null;
+};
 
 const BRAND = "#104094"; // = the app's --brand token, hsl(218 81% 32%)
 const GREEN = "#16a34a";
@@ -73,7 +87,10 @@ function layout(raw: {
   ctaUrl?: string;
   footer: string;
   rows?: Row[];
+  /** A white-labelled class: its name, logo and colour replace IELTSVega's. */
+  brand?: EmailBrand | null;
 }): string {
+  const brand = raw.brand ?? null;
   const opts = {
     heading: esc(raw.heading),
     body: esc(raw.body),
@@ -81,18 +98,32 @@ function layout(raw: {
     ctaUrl: esc(raw.ctaUrl ?? ""),
     footer: esc(raw.footer),
   };
+  // The class colour names the class in the header and links only where it can
+  // be read on the white card; a pale brand colour falls back to ink.
+  const accent = brand ? (brand.color && contrastRatio(brand.color, "#ffffff") >= 3 ? brand.color : "#1a202c") : BRAND;
+  const ctaBg = brand?.color ?? GREEN;
+  const ctaFg = brand?.color ? (brand.textColor ?? "#ffffff") : "#ffffff";
+  // A class with no logo shows its name alone, never IELTSVega's mark. The
+  // logo keeps its own proportions: 32px tall, up to 160px wide.
+  const mark = brand
+    ? brand.logoUrl
+      ? `<td style="padding-right:10px"><img src="${esc(brand.logoUrl)}" height="32" alt="" style="display:block;border:0;height:32px;width:auto;max-width:160px"></td>`
+      : ""
+    : `<td style="padding-right:10px"><img src="${LOGO}" width="32" height="32" alt="" style="display:block;border:0"></td>`;
+  const name = brand ? esc(brand.name) : "IELTSVega";
+  const signature = brand ? `© ${esc(brand.name)}` : "© IELTSVega · Practise IELTS online";
   const cta =
     raw.ctaUrl && raw.ctaLabel
-      ? `<a href="${opts.ctaUrl}" style="display:inline-block;background:${GREEN};color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:12px 22px;border-radius:10px">${opts.ctaLabel}</a>
-        <p style="font-size:12px;line-height:1.6;color:#718096;margin:20px 0 0">If the button doesn't work, paste this link into your browser:<br><a href="${opts.ctaUrl}" style="color:${BRAND};word-break:break-all">${opts.ctaUrl}</a></p>`
+      ? `<a href="${opts.ctaUrl}" style="display:inline-block;background:${ctaBg};color:${ctaFg};text-decoration:none;font-weight:600;font-size:14px;padding:12px 22px;border-radius:10px">${opts.ctaLabel}</a>
+        <p style="font-size:12px;line-height:1.6;color:#718096;margin:20px 0 0">If the button doesn't work, paste this link into your browser:<br><a href="${opts.ctaUrl}" style="color:${accent};word-break:break-all">${opts.ctaUrl}</a></p>`
       : "";
   return `<!doctype html><html><body style="margin:0;background:#f5f5f4;padding:24px;font-family:Segoe UI,Helvetica,Arial,sans-serif;color:#1a202c">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center">
     <table role="presentation" width="480" cellpadding="0" cellspacing="0" style="background:#fff;border:1px solid #e7e5e4;border-radius:16px;overflow:hidden">
       <tr><td style="padding:28px 32px 8px">
         <table role="presentation" cellpadding="0" cellspacing="0"><tr>
-          <td style="padding-right:10px"><img src="${LOGO}" width="32" height="32" alt="" style="display:block;border:0"></td>
-          <td style="font-size:18px;font-weight:700;color:${BRAND}">IELTSVega</td>
+          ${mark}
+          <td style="font-size:18px;font-weight:700;color:${accent}">${name}</td>
         </tr></table>
       </td></tr>
       <tr><td style="padding:8px 32px 0">
@@ -105,7 +136,7 @@ function layout(raw: {
         <p style="font-size:12px;color:#a0aec0;margin:0">${opts.footer}</p>
       </td></tr>
     </table>
-    <p style="font-size:11px;color:#a0aec0;margin:16px 0 0">© IELTSVega · Practise IELTS online</p>
+    <p style="font-size:11px;color:#a0aec0;margin:16px 0 0">${signature}</p>
   </td></tr></table>
 </body></html>`;
 }
@@ -115,17 +146,19 @@ function layout(raw: {
  * the only thing a new account receives: no "confirm your address" step, no
  * dead link to click.
  */
-export function welcomeTemplate(name: string, link: string) {
+export function welcomeTemplate(name: string, link: string, brand?: EmailBrand | null) {
+  const site = brand?.name ?? "IELTSVega";
   return {
-    subject: "Welcome to IELTSVega",
+    subject: `Welcome to ${site}`,
     html: layout({
       heading: `Welcome, ${name} 👋`,
       body: "Your account is ready. Start with a full mock test to get a baseline band, or practise a single section if you already know what you want to work on. Writing and Speaking answers come back with examiner-style feedback and a band for each criterion.",
       ctaLabel: "Go to my dashboard",
       ctaUrl: link,
       footer: "You received this because an account was created with this email address.",
+      brand,
     }),
-    text: `Welcome to IELTSVega, ${name}!\n\nYour account is ready. Start with a full mock test to get a baseline band, or practise a single section.\n\n${link}\n\nYou received this because an account was created with this email address.`,
+    text: `Welcome to ${site}, ${name}!\n\nYour account is ready. Start with a full mock test to get a baseline band, or practise a single section.\n\n${link}\n\nYou received this because an account was created with this email address.`,
   };
 }
 
@@ -134,21 +167,24 @@ export function welcomeTemplate(name: string, link: string) {
  * points at recovery so someone who did NOT make the change can take the
  * account back straight away.
  */
-export function passwordChangedTemplate(link: string, opts?: { signedOutEverywhere?: boolean }) {
+export function passwordChangedTemplate(link: string, opts?: { signedOutEverywhere?: boolean; brand?: EmailBrand | null }) {
+  const brand = opts?.brand ?? null;
+  const site = brand?.name ?? "IELTSVega";
   // Only the reset flow revokes every session, so only it may say so.
   const signedOut = opts?.signedOutEverywhere
     ? " You have also been signed out on every device."
     : "";
   return {
-    subject: "Your IELTSVega password was changed",
+    subject: `Your ${site} password was changed`,
     html: layout({
       heading: "Your password was changed",
-      body: `The password on your IELTSVega account was just changed.${signedOut} If this was you, there is nothing to do. If it was not, reset your password immediately using the button below.`,
+      body: `The password on your ${site} account was just changed.${signedOut} If this was you, there is nothing to do. If it was not, reset your password immediately using the button below.`,
       ctaLabel: "This wasn't me, reset it",
       ctaUrl: link,
       footer: "This is an automatic security notice. We send it every time an account password changes.",
+      brand,
     }),
-    text: `Your IELTSVega password was just changed.${signedOut}\n\nIf this was you, no action is needed.\n\nIf it was not you, reset your password immediately:\n${link}`,
+    text: `Your ${site} password was just changed.${signedOut}\n\nIf this was you, no action is needed.\n\nIf it was not you, reset your password immediately:\n${link}`,
   };
 }
 
@@ -158,31 +194,35 @@ export function passwordChangedTemplate(link: string, opts?: { signedOutEverywhe
  * /verify-email route, so turning verification back on is a one-line change in
  * `signup`.
  */
-export function verifyEmailTemplate(name: string, link: string) {
+export function verifyEmailTemplate(name: string, link: string, brand?: EmailBrand | null) {
+  const site = brand?.name ?? "IELTSVega";
   return {
-    subject: "Verify your IELTSVega email",
+    subject: `Verify your ${site} email`,
     html: layout({
       heading: `Welcome, ${name} 👋`,
-      body: "Confirm your email address to secure your account and unlock everything on IELTSVega. This link expires in 24 hours.",
+      body: `Confirm your email address to secure your account and unlock everything on ${site}. This link expires in 24 hours.`,
       ctaLabel: "Verify my email",
       ctaUrl: link,
       footer: "You received this because an account was created with this email. If it wasn't you, you can ignore this message.",
+      brand,
     }),
-    text: `Welcome to IELTSVega, ${name}!\n\nVerify your email (link expires in 24 hours):\n${link}\n\nIf this wasn't you, ignore this email.`,
+    text: `Welcome to ${site}, ${name}!\n\nVerify your email (link expires in 24 hours):\n${link}\n\nIf this wasn't you, ignore this email.`,
   };
 }
 
-export function resetPasswordTemplate(link: string) {
+export function resetPasswordTemplate(link: string, brand?: EmailBrand | null) {
+  const site = brand?.name ?? "IELTSVega";
   return {
-    subject: "Reset your IELTSVega password",
+    subject: `Reset your ${site} password`,
     html: layout({
       heading: "Reset your password",
       body: "We received a request to reset your password. Click below to choose a new one. This link expires in 1 hour. If you didn't request this, no action is needed.",
       ctaLabel: "Reset password",
       ctaUrl: link,
       footer: "For your security, this link can be used once and expires in 1 hour.",
+      brand,
     }),
-    text: `Reset your IELTSVega password (link expires in 1 hour):\n${link}\n\nIf you didn't request this, ignore this email.`,
+    text: `Reset your ${site} password (link expires in 1 hour):\n${link}\n\nIf you didn't request this, ignore this email.`,
   };
 }
 
@@ -198,33 +238,43 @@ export function resetPasswordTemplate(link: string) {
 const INVITE_FOOTER =
   "This link works once and expires in 7 days. If you don't know this institute, ignore this email — nothing changes until you accept.";
 
+/*
+ * A white-labelled class's invites never name IELTSVega: the class's logo,
+ * name and colour head the card, and the copy says "your account" and "their
+ * class" instead of "on IELTSVega". Without a brand, the wording is unchanged.
+ */
+
 /** Someone who already practises with us: sign in, then confirm. */
-export function partnerInviteExistingTemplate(name: string, partner: string, link: string) {
+export function partnerInviteExistingTemplate(name: string, partner: string, link: string, brand?: EmailBrand | null) {
+  const account = brand ? "your account" : "your IELTSVega account";
   return {
-    subject: `${partner} invited you to join their class on IELTSVega`,
+    subject: brand ? `${partner} invited you to join their class` : `${partner} invited you to join their class on IELTSVega`,
     html: layout({
       heading: `${partner} invited you`,
-      body: `Hi ${name}, ${partner} would like to add your IELTSVega account to their class. If you accept, they will be able to see your progress and scores and can buy a plan for you. Your account, practice and feedback stay yours.`,
+      body: `Hi ${name}, ${partner} would like to add ${account} to their class. If you accept, they will be able to see your progress and scores and can buy a plan for you. Your account, practice and feedback stay yours.`,
       ctaLabel: "Review the invitation",
       ctaUrl: link,
       footer: INVITE_FOOTER,
+      brand,
     }),
-    text: `Hi ${name},\n\n${partner} would like to add your IELTSVega account to their class. If you accept, they will be able to see your progress and scores and can buy a plan for you.\n\nReview the invitation:\n${link}\n\n${INVITE_FOOTER}`,
+    text: `Hi ${name},\n\n${partner} would like to add ${account} to their class. If you accept, they will be able to see your progress and scores and can buy a plan for you.\n\nReview the invitation:\n${link}\n\n${INVITE_FOOTER}`,
   };
 }
 
 /** No account yet: create one with this address and you are in the class. */
-export function partnerInviteSignupTemplate(partner: string, link: string) {
+export function partnerInviteSignupTemplate(partner: string, link: string, brand?: EmailBrand | null) {
+  const where = brand ? "their class" : "their class on IELTSVega";
   return {
-    subject: `${partner} invited you to practise IELTS on IELTSVega`,
+    subject: brand ? `${partner} invited you to practise IELTS` : `${partner} invited you to practise IELTS on IELTSVega`,
     html: layout({
       heading: `${partner} invited you`,
-      body: `${partner} has invited you to join their class on IELTSVega: full IELTS mock tests and section practice, with examiner-style feedback on Writing and Speaking. Create your account with this email address and you'll join their class straight away. They will be able to see your progress and scores.`,
+      body: `${partner} has invited you to join ${where}: full IELTS mock tests and section practice, with examiner-style feedback on Writing and Speaking. Create your account with this email address and you'll join their class straight away. They will be able to see your progress and scores.`,
       ctaLabel: "Create my account",
       ctaUrl: link,
       footer: INVITE_FOOTER,
+      brand,
     }),
-    text: `${partner} has invited you to join their class on IELTSVega.\n\nCreate your account with this email address and you'll join their class straight away. They will be able to see your progress and scores.\n\n${link}\n\n${INVITE_FOOTER}`,
+    text: `${partner} has invited you to join ${where}.\n\nCreate your account with this email address and you'll join their class straight away. They will be able to see your progress and scores.\n\n${link}\n\n${INVITE_FOOTER}`,
   };
 }
 

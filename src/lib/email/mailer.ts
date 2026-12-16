@@ -21,6 +21,19 @@ function transport(): Transporter {
   return cached;
 }
 
+/**
+ * EMAIL_FROM with its display name swapped. EMAIL_FROM is either a bare address
+ * or `Name <address>`; the address is kept either way. The name goes to
+ * nodemailer as an object field, which quotes and encodes it, and line breaks
+ * are stripped so a class name can never inject a header.
+ */
+function fromHeader(configured: string, name: string | undefined): string | { name: string; address: string } {
+  const clean = name?.replace(/[\r\n"<>]/g, " ").replace(/\s+/g, " ").trim();
+  if (!clean) return configured;
+  const address = configured.match(/<([^>]+)>/)?.[1]?.trim() ?? configured.trim();
+  return { name: clean, address };
+}
+
 export async function sendEmail(opts: {
   to: string;
   subject: string;
@@ -40,6 +53,12 @@ export async function sendEmail(opts: {
    * leaves it unset.
    */
   headers?: Record<string, string>;
+  /**
+   * The display name in From:, in place of EMAIL_FROM's. The ADDRESS never
+   * changes — it is the one the SMTP provider authorises — so a white-labelled
+   * class's invite reads "Class Name <hello@…>" and still passes SPF/DKIM.
+   */
+  fromName?: string;
 }): Promise<{ ok: boolean; skipped?: boolean; error?: string }> {
   if (!isEmailConfigured()) {
     console.warn(`[email] SMTP not configured: skipped "${opts.subject}" to ${opts.to}`);
@@ -51,7 +70,7 @@ export async function sendEmail(opts: {
   }
   try {
     await transport().sendMail({
-      from: env.EMAIL_FROM!,
+      from: fromHeader(env.EMAIL_FROM!, opts.fromName),
       to: opts.to,
       replyTo: opts.replyTo,
       headers: opts.headers,

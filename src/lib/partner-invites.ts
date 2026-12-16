@@ -6,8 +6,9 @@ import { db } from "@/db";
 import { auditLog, partnerInvites, partners, users } from "@/db/schema";
 import { sendEmail } from "@/lib/email/mailer";
 import { partnerInviteExistingTemplate, partnerInviteSignupTemplate } from "@/lib/email/templates";
+import { brandFrom } from "@/lib/partner-brand";
 import { env } from "@/lib/env";
-import { partnerOrigin } from "@/lib/partner-tenant";
+import { emailBrandFrom, partnerOrigin } from "@/lib/partner-tenant";
 import { alert } from "@/lib/monitoring/alert";
 import { rateLimit } from "@/lib/security/rate-limit";
 import { generateToken, hashToken } from "@/lib/security/tokens";
@@ -164,16 +165,26 @@ export async function issuePartnerInvite(input: {
       });
     });
 
-    const [{ subdomain } = { subdomain: null }] = await db
-      .select({ subdomain: partners.subdomain })
+    const [row] = await db
+      .select({
+        id: partners.id,
+        name: partners.name,
+        subdomain: partners.subdomain,
+        logoKey: partners.logoKey,
+        tagline: partners.tagline,
+        brandColor: partners.brandColor,
+        brandTextColor: partners.brandTextColor,
+      })
       .from(partners)
       .where(eq(partners.id, input.partnerId))
       .limit(1);
-    const link = inviteUrl(raw, account ? undefined : partnerOrigin(subdomain));
+    const link = inviteUrl(raw, account ? undefined : partnerOrigin(row?.subdomain ?? null));
+    // A white-labelled class sends under its own name, logo and colour.
+    const brand = row ? emailBrandFrom(brandFrom(row)) : null;
     const t = account
-      ? partnerInviteExistingTemplate(account.name, input.partnerName, link)
-      : partnerInviteSignupTemplate(input.partnerName, link);
-    await sendEmail({ to: email, subject: t.subject, html: t.html, text: t.text });
+      ? partnerInviteExistingTemplate(account.name, input.partnerName, link, brand)
+      : partnerInviteSignupTemplate(input.partnerName, link, brand);
+    await sendEmail({ to: email, subject: t.subject, html: t.html, text: t.text, fromName: brand?.name });
 
     await audit(account?.id ?? null, "partner.invite.sent", {
       partnerId: input.partnerId,

@@ -19,7 +19,7 @@ import { deactivatedMessage } from "@/lib/account-status";
 import { liftExpiredPause } from "@/lib/security/rate-guard";
 import { isUniqueViolation } from "@/lib/db-errors";
 import { referringPartner } from "@/lib/partners";
-import { partnerOrigin, requestTenant } from "@/lib/partner-tenant";
+import { emailBrandFrom, partnerOrigin, requestTenant } from "@/lib/partner-tenant";
 import {
   clearedInviteCookie,
   INVITE_COOKIE,
@@ -197,8 +197,9 @@ export async function signup(
   // `email_verify` token here and send `verifyEmailTemplate` instead; the token
   // type and the /verify-email route are both still in place.
   try {
-    const t = welcomeTemplate(name, `${tenant ? partnerOrigin(tenant.subdomain) : (env.APP_URL ?? "https://ieltsvega.com")}/dashboard`);
-    await sendEmail({ to: email, subject: t.subject, html: t.html, text: t.text });
+    const brand = emailBrandFrom(tenant);
+    const t = welcomeTemplate(name, `${tenant ? partnerOrigin(tenant.subdomain) : (env.APP_URL ?? "https://ieltsvega.com")}/dashboard`, brand);
+    await sendEmail({ to: email, subject: t.subject, html: t.html, text: t.text, fromName: brand?.name });
   } catch {
     // A mail outage must not fail account creation.
   }
