@@ -9,7 +9,8 @@ import { db } from "@/db";
 import { auditLog, coupons, partnerCoupons, partners, users } from "@/db/schema";
 import { isUniqueViolation } from "@/lib/db-errors";
 import { env } from "@/lib/env";
-import { RESERVED_SUBDOMAINS, isAllowedSubdomain, isHexColor } from "@/lib/partner-brand";
+import { prepareLogo } from "@/lib/logo-image";
+import { RESERVED_SUBDOMAINS, brandFrom, isAllowedSubdomain, isHexColor } from "@/lib/partner-brand";
 import {
   attachSubdomain,
   detachSubdomain,
@@ -366,7 +367,7 @@ const MAX_LOGO_BYTES = 512 * 1024;
  * from the filename or the browser's claim. SVG is deliberately absent: it is a
  * document that can carry script, and this file is served from our own origin.
  */
-function sniffImage(bytes: Uint8Array): { ext: string; contentType: string } | null {
+function sniffImage(bytes: Uint8Array): { ext: "png" | "jpg" | "webp"; contentType: string } | null {
   const at = (i: number, ...b: number[]) => b.every((v, k) => bytes[i + k] === v);
   if (at(0, 0x89, 0x50, 0x4e, 0x47)) return { ext: "png", contentType: "image/png" };
   if (at(0, 0xff, 0xd8, 0xff)) return { ext: "jpg", contentType: "image/jpeg" };
@@ -377,7 +378,8 @@ function sniffImage(bytes: Uint8Array): { ext: string; contentType: string } | n
 }
 
 export type BrandingResult =
-  | { ok: true; domain: DomainResult | null }
+  /** `logoUrl` is the stored logo as it will be drawn: trimmed, so the form can preview that. */
+  | { ok: true; domain: DomainResult | null; logoUrl?: string | null }
   | { ok: false; error: string };
 
 /**
@@ -433,8 +435,13 @@ export async function savePartnerBrandingAction(
     const bytes = new Uint8Array(await logo.arrayBuffer());
     const kind = sniffImage(bytes);
     if (!kind) return { ok: false, error: "Upload the logo as a PNG, JPG or WebP." };
-    const key = `${env.S3_FOLDER_PREFIX ?? ""}partner-logos/${partnerId}/${randomUUID()}.${kind.ext}`;
-    if (!(await putObject(key, bytes, kind.contentType))) {
+    const prepared = await prepareLogo(bytes, kind.ext);
+    if (!prepared) return { ok: false, error: "That image couldn't be read. Try exporting it again as a PNG." };
+    // The size rides in the name so the shells can reserve the logo's shape
+    // before it loads (see logoSize in partner-brand.ts).
+    const name = `${randomUUID()}-${prepared.width}x${prepared.height}.${kind.ext}`;
+    const key = `${env.S3_FOLDER_PREFIX ?? ""}partner-logos/${partnerId}/${name}`;
+    if (!(await putObject(key, prepared.bytes, kind.contentType))) {
       return { ok: false, error: "The logo couldn't be stored. Check the S3 settings and try again." };
     }
     logoKey = key;
@@ -461,7 +468,11 @@ export async function savePartnerBrandingAction(
   const domain = subdomain ? await attachSubdomain(subdomain) : null;
 
   revalidatePath(`/admin/partners/${partnerId}`);
-  return { ok: true, domain };
+  return {
+    ok: true,
+    domain,
+    logoUrl: logoKey ? brandFrom({ id: partnerId, name: "", subdomain, logoKey, tagline, brandColor, brandTextColor })?.logoUrl : null,
+  };
 }
 
 /** Re-check a subdomain, or retry wiring it up when it is missing. */

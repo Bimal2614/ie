@@ -50,7 +50,7 @@ export default async function AuthLayout({ children }: { children: React.ReactNo
       <div className="flex h-full flex-col overflow-y-auto px-6 py-3 sm:px-12">
         {tenant ? (
           <div className="flex items-center gap-2.5 py-1">
-            <BrandLogo brand={tenant} className="size-9" priority />
+            <BrandLogo brand={tenant} size={36} maxWidth={160} priority />
             <span className="truncate text-lg font-semibold tracking-tight">{tenant.name}</span>
           </div>
         ) : (
@@ -172,10 +172,10 @@ function PartnerShowcase({ brand }: { brand: PartnerBrand }) {
       <PanelTexture />
       <div className="flex w-full max-w-[30rem] items-center gap-4">
         <span
-          className="size-14 shrink-0 overflow-hidden rounded-2xl"
+          className="flex h-14 shrink-0 overflow-hidden rounded-2xl"
           style={{ boxShadow: "0 0 0 1px color-mix(in srgb, var(--fg) 25%, transparent), 0 14px 30px -12px rgb(0 0 0 / 0.4)" }}
         >
-          <BrandLogo brand={brand} className="size-full object-cover" priority />
+          <BrandLogo brand={brand} size={56} maxWidth={224} priority />
         </span>
         <div className="min-w-0">
           <h2 className="truncate text-[1.75rem] font-semibold leading-tight tracking-tight">{brand.name}</h2>

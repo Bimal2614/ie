@@ -52,7 +52,7 @@ export function PartnerShell({
       >
         <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3 sm:px-6">
           <Link href="/partner" className={cn("flex min-w-0 items-center gap-2", !brand?.color && "text-ink")}>
-            <BrandLogo brand={brand} className="size-7" />
+            <BrandLogo brand={brand} size={28} maxWidth={112} />
             <span className="min-w-0">
               <span className="block truncate font-semibold">{brandName(brand)}</span>
               {brand?.tagline && (

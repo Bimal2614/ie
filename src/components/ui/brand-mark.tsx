@@ -12,30 +12,89 @@ import { cn } from "@/lib/utils";
  * IELTSVega mark otherwise. Every white-labelled surface draws it through here
  * so "which logo?" is answered in one place, the way LogoMark answers "which
  * file?".
+ *
+ * `size` is a HEIGHT. The IELTSVega mark is square, but a class's logo is
+ * often a wordmark three times as wide as it is tall, and squeezing that into
+ * a square box shrank it to a sliver. So a partner logo keeps its own shape,
+ * up to `maxWidth`.
  */
 export function BrandLogo({
   brand,
+  size,
+  maxWidth = size * 4,
   className,
   priority = false,
 }: {
   brand: PartnerBrand | null | undefined;
-  /** Sizes the mark — pass a Tailwind size utility. Defaults to `size-8`. */
+  /** Height in px; also the IELTSVega mark's width. */
+  size: number;
+  /** The widest a partner's logo may grow, in px. */
+  maxWidth?: number;
   className?: string;
   priority?: boolean;
 }) {
-  if (!brand?.logoUrl) return <LogoMark className={className} priority={priority} />;
+  if (!brand?.logoUrl) {
+    return <LogoMark className={className} style={{ width: size, height: size }} priority={priority} />;
+  }
   return (
-    // A plain <img>: the logo is already a small, cached, same-origin file, and
-    // next/image would need every query-string version allow-listed.
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
+    <LogoTile
       src={brand.logoUrl}
-      // Decorative, as with LogoMark: the name is always typed beside it.
-      alt=""
-      aria-hidden
-      fetchPriority={priority ? "high" : undefined}
-      className={cn("size-8 shrink-0 object-contain", className)}
+      intrinsic={brand.logoSize}
+      size={size}
+      maxWidth={maxWidth}
+      className={className}
+      priority={priority}
     />
+  );
+}
+
+/**
+ * A partner's logo on a white tile.
+ *
+ * THE TILE IS WHAT MAKES IT READABLE. Logos are drawn for white paper, and the
+ * sidebar is painted in the class's own brand colour — usually the very colour
+ * of the logo's lettering, so Tesca's teal wordmark vanished into Tesca's teal
+ * sidebar. On white it reads on every chrome, light or dark.
+ *
+ * Exported for the admin form's preview, which draws a file not yet uploaded.
+ */
+export function LogoTile({
+  src,
+  intrinsic,
+  size,
+  maxWidth = size * 4,
+  className,
+  priority = false,
+}: {
+  src: string;
+  /** The image's pixel size, when known, so its width is reserved before it loads. */
+  intrinsic?: { width: number; height: number } | null;
+  size: number;
+  maxWidth?: number;
+  className?: string;
+  priority?: boolean;
+}) {
+  const pad = Math.max(2, Math.round(size * 0.1));
+  return (
+    <span
+      className={cn("inline-flex shrink-0 items-center justify-center bg-white ring-1 ring-black/5", className)}
+      style={{ height: size, padding: pad, borderRadius: Math.round(size * 0.22) }}
+    >
+      {/* A plain <img>: the logo is already a small, cached, same-origin file,
+          and next/image would need every query-string version allow-listed. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={src}
+        // Decorative, as with LogoMark: the name is always typed beside it.
+        alt=""
+        aria-hidden
+        width={intrinsic?.width}
+        height={intrinsic?.height}
+        fetchPriority={priority ? "high" : undefined}
+        className="block w-auto object-contain"
+        style={{ height: size - 2 * pad, maxWidth: maxWidth - 2 * pad }}
+      />
+    </span>
   );
 }
 

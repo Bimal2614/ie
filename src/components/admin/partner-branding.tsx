@@ -4,6 +4,7 @@ import { useRef, useState, useTransition } from "react";
 import { ExternalLink, ImageUp, Loader2, RefreshCw, Save, Trash2 } from "lucide-react";
 
 import { checkPartnerDomainAction, savePartnerBrandingAction } from "@/app/actions/admin-partners";
+import { LogoTile } from "@/components/ui/brand-mark";
 import { LogoMark } from "@/components/ui/logo";
 import type { DomainResult } from "@/lib/partner-domains";
 import { isHexColor, readableOn } from "@/lib/partner-brand";
@@ -85,6 +86,8 @@ export function PartnerBranding({
       if (!result.ok) return setError(result.error);
       setSaved(true);
       setDomain(result.domain);
+      // Show the stored logo, trimmed, in place of the file as it was picked.
+      if (result.logoUrl !== undefined) setLogoPreview(result.logoUrl);
       if (fileRef.current) fileRef.current.value = "";
       setRemoveLogo(false);
     });
@@ -195,7 +198,9 @@ export function PartnerBranding({
                   <Trash2 className="size-4" /> Remove
                 </button>
               )}
-              <span className="text-xs text-ink-muted">PNG, JPG or WebP, under 512 KB. Square works best.</span>
+              <span className="text-xs text-ink-muted">
+                PNG, JPG or WebP, under 512 KB. Empty space around it is trimmed when you save.
+              </span>
               <input
                 ref={fileRef}
                 type="file"
@@ -224,8 +229,7 @@ export function PartnerBranding({
           >
             <div className="flex items-center gap-2.5">
               {logoPreview ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={logoPreview} alt="" className="size-9 shrink-0 object-contain" />
+                <LogoTile src={logoPreview} size={36} maxWidth={120} />
               ) : (
                 <LogoMark className="size-9" />
               )}

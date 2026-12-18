@@ -73,7 +73,7 @@ export function Topbar({ user, plan, aiCredits, brand, onOpenSidebar, logoutActi
         </button>
         <div className="hidden min-w-0 items-center gap-2 text-sm text-ink-muted sm:flex">
           <Link href="/dashboard" className="flex items-center gap-1.5 hover:text-ink-soft">
-            <BrandLogo brand={brand} className="h-6 w-6" priority />
+            <BrandLogo brand={brand} size={24} maxWidth={96} priority />
             <span className="font-semibold text-ink-strong" style={{ fontFamily: "var(--font-heading)" }}>
               {brandName(brand)}
             </span>

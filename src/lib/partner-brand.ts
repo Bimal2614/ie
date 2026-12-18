@@ -21,6 +21,8 @@ export type PartnerBrand = {
   subdomain: string | null;
   /** Same-origin URL of the logo, or null to draw the IELTSVega mark. */
   logoUrl: string | null;
+  /** The logo's pixel size, so its shape is known before it loads. Null for logos uploaded before it was recorded. */
+  logoSize: { width: number; height: number } | null;
   tagline: string | null;
   /** `#rrggbb` or null for the IELTSVega chrome. */
   color: string | null;
@@ -57,6 +59,7 @@ export function brandFrom(p: BrandColumns): PartnerBrand | null {
     name: p.name,
     subdomain: p.subdomain,
     logoUrl: p.logoKey ? logoUrl(p.id, p.logoKey) : null,
+    logoSize: p.logoKey ? logoSize(p.logoKey) : null,
     tagline: p.tagline?.trim() || null,
     color,
     // A text colour on its own has nothing to sit on, so it only counts with a
@@ -75,6 +78,14 @@ export function brandFrom(p: BrandColumns): PartnerBrand | null {
 function logoUrl(partnerId: string, logoKey: string): string {
   const version = logoKey.split("/").pop()?.split(".")[0] ?? "0";
   return `/api/partner-logo/${partnerId}?v=${version}`;
+}
+
+/** The `-{width}x{height}` the upload writes into the key's file name. */
+function logoSize(logoKey: string): { width: number; height: number } | null {
+  const m = /-(\d+)x(\d+)\.[a-z]+$/.exec(logoKey);
+  if (!m) return null;
+  const [width, height] = [Number(m[1]), Number(m[2])];
+  return width > 0 && height > 0 ? { width, height } : null;
 }
 
 /* ------------------------------------------------------------------ *

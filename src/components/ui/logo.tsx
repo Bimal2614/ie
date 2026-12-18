@@ -21,10 +21,13 @@ export const LOGO_SRC = "/brand/logo-128.png";
 
 export function LogoMark({
   className,
+  style,
   priority = false,
 }: {
   /** Sizes the mark — pass a Tailwind size utility. Defaults to `size-8`. */
   className?: string;
+  /** For a size computed at runtime, as BrandLogo's is. */
+  style?: React.CSSProperties;
   /** Set on above-the-fold marks (nav, sidebar, auth) to skip lazy-loading. */
   priority?: boolean;
 }) {
@@ -39,6 +42,7 @@ export function LogoMark({
       height={128}
       priority={priority}
       className={cn("size-8 shrink-0 object-contain", className)}
+      style={style}
     />
   );
 }
