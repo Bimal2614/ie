@@ -36,6 +36,8 @@ import {
   buildTimeline,
   lapsedBetween,
   parseTimeline,
+  closeListeningAt,
+  moduleSeconds,
   rebaseTimeline,
   resolveTimeline,
   timelineEnd,
@@ -652,6 +654,9 @@ export type AdvanceResult =
  * Finishing early rebases the rest of the plan to start now, so the wait is
  * given back but never the time.
  */
+/** How late a bell-driven advance can land and still count as "on the bell". */
+const BELL_GRACE_MS = 90_000;
+
 export async function advanceMockModule(
   sessionId: string,
   fromIndex: number,
@@ -681,6 +686,15 @@ export async function advanceMockModule(
   // Nothing lapsed if the candidate is handing this module in themselves; the
   // roll-over branch below leaves this as the modules the bell closed for them.
   let lapsed: number[] = lapsedBetween(from, position.index);
+  // The player's own bell lands a moment AFTER the deadline it is ringing for
+  // (a tick late, a background tab throttled, the request in flight). That
+  // module was not lost while the candidate was away: they were on it when the
+  // bell went. Warning "ran out of time" there would greet every candidate who
+  // sits Listening's 2-minute check to the end.
+  const fromSlot = timeline.find((s) => s.index === from);
+  if (fromSlot && Date.now() - Date.parse(fromSlot.endsAt) < BELL_GRACE_MS) {
+    lapsed = lapsed.filter((i) => i !== from);
+  }
 
   if (position.index <= from) {
     // The candidate is finishing the module they are actually in.
@@ -691,7 +705,7 @@ export async function advanceMockModule(
     }
     plan = rebaseTimeline(timeline, index, new Date());
     const next = resolveTimeline(plan);
-    remainingSeconds = next?.remainingSeconds ?? MOCK_MODULE_MINUTES[outline.modules[index].section] * 60;
+    remainingSeconds = next?.remainingSeconds ?? moduleSeconds(outline.modules[index].section);
     lapsed = [];
   }
 
@@ -721,6 +735,54 @@ export async function advanceMockModule(
     },
     remainingSeconds,
     lapsedIndexes: lapsed,
+  };
+}
+
+/**
+ * The Listening recording has ended: give the candidate 2 minutes to check,
+ * then close the module.
+ *
+ * A claim from the client, but one that can only cost the candidate time, never
+ * hand it back: `closeListeningAt` shortens the slot and never lengthens it. So
+ * there is nothing to verify beyond "this is the Listening module the clock is
+ * in". Fired again on a resume after the tape had already ended, it changes
+ * nothing.
+ *
+ * Returns the seconds left on the module, or null when there is nothing to
+ * close (wrong module, paper over); the player keeps its own clock then.
+ */
+export async function endListeningTape(
+  sessionId: string,
+  index: number,
+): Promise<{ remainingSeconds: number } | null> {
+  if (!isUuid(sessionId)) return null;
+  const user = await requireUser();
+
+  const loaded = await loadSitting(sessionId, user.id);
+  if (!loaded) return null;
+  const { session, timeline } = loaded;
+  if (session.status !== "in_progress") return null;
+
+  const now = new Date();
+  const position = resolveTimeline(timeline, now);
+  if (!position || position.expired) return null;
+  if (position.index !== index || position.section !== "listening") return null;
+
+  const plan = closeListeningAt(timeline, index, now);
+  const slot = plan.find((s) => s.index === index);
+  if (!slot) return null;
+
+  await db
+    .update(mockTestSessions)
+    .set({
+      timeline: plan,
+      currentSectionEndsAt: new Date(Date.parse(slot.endsAt)),
+      expiresAt: timelineEnd(plan),
+    })
+    .where(eq(mockTestSessions.id, sessionId));
+
+  return {
+    remainingSeconds: Math.max(0, Math.round((Date.parse(slot.endsAt) - now.getTime()) / 1000)),
   };
 }
 

@@ -9,6 +9,7 @@ import { answerKey, anyUploadPending, isAnswered, type Answer } from "@/lib/ques
 import { MOCK_MODULE_NOTE, moduleSeconds } from "@/lib/mock-timing";
 import {
   advanceMockModule,
+  endListeningTape,
   finishMock,
   recordMockSpeakingTake,
   saveMockProgress,
@@ -86,10 +87,28 @@ export function MockPlayer({ sitting }: Props) {
   // Modules the clock closed rather than the candidate handing them in. Kept in
   // state so the warning clears once they move on under their own steam.
   const [lapsed, setLapsed] = useState(sitting.lapsedIndexes);
-  // Whether the Listening recording has run out. Only affects what the footer
-  // says — the module still runs to its own clock, which is what gives the
-  // candidate the paper exam's ten minutes to transfer answers.
+  // Whether the Listening recording has run out. From then on the module has
+  // 2 minutes to check answers, as on the computer-delivered test.
   const [tapeFinished, setTapeFinished] = useState(false);
+
+  /**
+   * The recording has ended: the server closes Listening 2 minutes from now and
+   * moves the rest of the paper up, and the countdown takes its figure.
+   *
+   * Only ever lowers the clock. If the request fails, the module keeps its
+   * ceiling and the bell still moves the candidate on, so nothing is lost but
+   * the shortcut.
+   */
+  const sessionId = sitting.sessionId;
+  const moduleIndex = module.index;
+  const onTapeFinished = useCallback(() => {
+    setTapeFinished(true);
+    endListeningTape(sessionId, moduleIndex)
+      .then((res) => {
+        if (res) setRemaining((s) => Math.min(s, res.remainingSeconds));
+      })
+      .catch(() => {});
+  }, [sessionId, moduleIndex]);
 
   /** One sitting's working notes, kept apart from practice and from other sittings. */
   const annotationScope = `mock:${sitting.sessionId}`;
@@ -761,7 +780,7 @@ export function MockPlayer({ sitting }: Props) {
             tracks={tracks}
             elapsedSeconds={enteredAt.current}
             onTrackChange={onTrackChange}
-            onFinished={() => setTapeFinished(true)}
+            onFinished={onTapeFinished}
           />
         )}
         {stimulus}
@@ -1007,11 +1026,15 @@ function FooterNote({
   return (
     <>
       {answered} / {total} answered ·{" "}
-      <span className="hidden sm:inline">
-        {tapeFinished
-          ? "The recording has finished — check and transfer your answers. "
-          : `${MOCK_MODULE_NOTE[section]} `}
-      </span>
+      {/* The check window is shown at every width: it is the one note that
+          explains why the clock just dropped to two minutes. */}
+      {tapeFinished ? (
+        <span className="font-medium text-ink-soft">
+          Recording finished: 2 minutes to check your answers.{" "}
+        </span>
+      ) : (
+        <span className="hidden sm:inline">{MOCK_MODULE_NOTE[section]} </span>
+      )}
       {isLastModule ? "Finishing hands in the whole paper." : "You can't come back to this module."}
     </>
   );

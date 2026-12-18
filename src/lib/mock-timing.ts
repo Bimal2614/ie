@@ -25,26 +25,47 @@ import { SECTION_ORDER, type SectionKey } from "@/lib/ielts";
  * ------------------------------------------------------------------ */
 
 /**
- * Minutes each module is allowed in a mock sitting.
+ * Minutes each module is quoted at: what the catalogue, the progress rail and
+ * the paper's total tell the candidate.
  *
  * Deliberately NOT `SECTIONS[x].durationMin`, which is the officially quoted
  * figure used in marketing copy. Two of them differ from what a candidate
  * actually sits:
  *
- *  - Listening is quoted as 30 minutes because that is the length of the
- *    recording; the paper-based test then gives 10 minutes to transfer answers,
- *    so the module is 40.
+ *  - Listening is the recording (about 30 minutes) plus the 2-minute check the
+ *    computer-delivered test gives at the end. There is no 10-minute transfer
+ *    window on computer, so the mock does not give one either. The clock itself
+ *    follows the recording, not this figure: see LISTENING_CHECK_SECONDS.
  *  - Speaking is quoted as "11-14 minutes", so a fixed clock has to pick the
  *    top of the range plus a little, or a candidate mid-answer is cut off. It
  *    then carries the set-up minute in front of the interview — see
  *    SPEAKING_PREP_SECONDS.
  */
 export const MOCK_MODULE_MINUTES: Record<SectionKey, number> = {
-  listening: 40, // 30 min recording + 10 min transfer
+  listening: 32, // ~30 min recording + 2 min check, as on the computer test
   reading: 60,
   writing: 60, // Task 1 ~20 + Task 2 ~40, sat as one 60-minute block
   speaking: 16, // 1 min set-up + an 11-14 minute interview, with a margin
 };
+
+/**
+ * Time to check answers once the Listening recording ends.
+ *
+ * Listening is not a fixed slot. The recordings run from about 25 to 32
+ * minutes, and a flat 40 left a candidate whose tape ended at minute 25 staring
+ * at 15 empty minutes, which no candidate gets on test day. So the slot is
+ * planned at LISTENING_CEILING_MINUTES and, when the recording ends, the player
+ * reports it and the server closes the module this many seconds later
+ * (`closeListeningAt`). The rest of the paper moves up with it.
+ */
+export const LISTENING_CHECK_SECONDS = 120;
+
+/**
+ * The longest a Listening slot can run: the bell for a recording that never
+ * reports its end (audio blocked, tab closed mid-tape). Long enough that no
+ * recording is cut off before its last question.
+ */
+export const LISTENING_CEILING_MINUTES = 40;
 
 /**
  * The set-up window in front of the interview, spent on <SpeakingPrep/>.
@@ -65,14 +86,20 @@ export const SPEAKING_PREP_SECONDS = 60;
 /** One line of exam-hall guidance per module, shown before it starts. */
 export const MOCK_MODULE_NOTE: Record<SectionKey, string> = {
   listening:
-    "The recording plays once. The last 10 minutes are for checking and transferring your answers.",
+    "The recording plays once. When it ends you get 2 minutes to check your answers, as on the computer-delivered test.",
   reading: "60 minutes for all three passages. No extra transfer time.",
   writing: "Spend about 20 minutes on Task 1 and 40 on Task 2. Task 2 is worth twice as much.",
   speaking:
     "Starts with a set-up minute, then the interview. Answer out loud — Part 2 gives you 1 minute to prepare.",
 };
 
+/**
+ * How long a module's slot is PLANNED for when the timeline is built. The same
+ * as the quoted minutes except Listening, which is planned at its ceiling and
+ * shortened when the recording ends.
+ */
 export function moduleSeconds(section: SectionKey): number {
+  if (section === "listening") return LISTENING_CEILING_MINUTES * 60;
   return MOCK_MODULE_MINUTES[section] * 60;
 }
 
@@ -156,6 +183,27 @@ export function rebaseTimeline(
       endsAt: new Date(cursor).toISOString(),
     };
   });
+}
+
+/**
+ * Close a Listening module 2 minutes after its recording ended.
+ *
+ * Shortens, never extends: a slot already due to end sooner keeps its end, so a
+ * repeated or late report cannot hand back time. Every later module moves up to
+ * start at the new end, exactly as an early hand-in would move them.
+ */
+export function closeListeningAt(
+  timeline: MockTimeline,
+  index: number,
+  tapeEndedAt: Date = new Date(),
+): MockTimeline {
+  const slot = timeline.find((s) => s.index === index);
+  if (!slot) return timeline;
+  const at = Math.min(
+    Date.parse(slot.endsAt),
+    tapeEndedAt.getTime() + LISTENING_CHECK_SECONDS * 1000,
+  );
+  return rebaseTimeline(timeline, index + 1, new Date(at));
 }
 
 export type TimelinePosition = {
