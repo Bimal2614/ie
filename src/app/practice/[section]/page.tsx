@@ -120,6 +120,39 @@ export default async function SectionPracticePage({ params }: { params: Promise<
           );
         })}
       </div>
+
+      {/* Writing only: mark a question the candidate brings themselves. */}
+      {secKey === "writing" && (
+        <Link
+          href="/practice/check-writing"
+          className={cn(
+            "group flex flex-col gap-4 rounded-xl border border-dashed bg-section-writing-soft/40 p-5 transition-all hover:-translate-y-0.5 hover:shadow-[var(--shadow-md)] sm:flex-row sm:items-center",
+            frame.border,
+            frame.hoverBorder,
+          )}
+        >
+          <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-section-writing text-white">
+            <PenLine className="h-5 w-5" />
+          </div>
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <h3 className="font-display text-base font-semibold leading-tight text-ink-strong">Check your own essay</h3>
+              <span className="chip chip-accent">
+                <Sparkles className="h-3 w-3" />
+                AI scored
+              </span>
+            </div>
+            <p className="mt-1 text-sm text-ink-muted">
+              Have a Task 2 question from a book, your class or a recent exam? Paste it with your essay and get a band and
+              examiner-style feedback.
+            </p>
+          </div>
+          <span className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-lg bg-brand px-3 py-1.5 text-sm font-semibold text-white shadow-sm transition-all group-hover:translate-x-0.5 group-hover:bg-brand-hover sm:self-center">
+            Check my essay
+            <ArrowRight className="h-3.5 w-3.5" />
+          </span>
+        </Link>
+      )}
     </div>
   );
 }

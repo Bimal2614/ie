@@ -15,6 +15,7 @@ type TopbarUser = { name: string; email: string; targetModule: "academic" | "gen
 
 const ROUTE_LABELS: { match: RegExp; label: (m: RegExpMatchArray) => string }[] = [
   { match: /^\/dashboard/, label: () => "Dashboard" },
+  { match: /^\/practice\/check-writing/, label: () => "Writing · Check your essay" },
   { match: /^\/practice\/([^/]+)/, label: (m) => `Practice · ${cap(m[1])}` },
   { match: /^\/practice/, label: () => "Practice" },
   { match: /^\/mock-tests/, label: () => "Mock Tests" },

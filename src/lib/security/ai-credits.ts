@@ -122,3 +122,22 @@ export async function hasSpentAiCredits(userId: string): Promise<boolean> {
     .limit(1);
   return Boolean(row);
 }
+
+/**
+ * Give back a credit spent on work that never got marked.
+ *
+ * For "Check your own essay", which scores on the spot and stores nothing: the
+ * credit is spent BEFORE the scorer is called (so two quick submits cannot share
+ * one credit), and returned here when the scorer fails, so a provider outage
+ * never costs the candidate a credit.
+ */
+export async function refundAiCredit(userId: string, spendId: string): Promise<void> {
+  await db.transaction(async (tx) => {
+    const removed = await tx
+      .delete(aiCreditSpends)
+      .where(and(eq(aiCreditSpends.userId, userId), eq(aiCreditSpends.attemptId, spendId)))
+      .returning({ id: aiCreditSpends.id });
+    if (removed.length === 0) return;
+    await tx.update(users).set({ aiCredits: sql`${users.aiCredits} + 1` }).where(eq(users.id, userId));
+  });
+}
