@@ -171,19 +171,21 @@ export const QUESTION_TYPES: Record<QuestionTypeKey, QuestionTypeMeta> = {
 /**
  * How much of a Writing response is actually graded.
  *
- * Twice the task minimum: 300 words for a 150-word Task 1, 500 for a 250-word
- * Task 2. A real response never needs more than that, and the AI examiner is
- * billed per word, so a candidate who pastes three thousand words is graded on
- * the first 300 or 500 and the rest is cut. The editor stops accepting input at
- * the same number, so nobody is silently marked on half of what they wrote.
+ * 500 words for both tasks: twice the 250-word Task 2 minimum, and the floor
+ * below lifts a 150-word Task 1 to the same 500. A real response never needs
+ * more than that, and the AI examiner is billed per word, so a candidate who
+ * pastes three thousand words is graded on the first 500 and the rest is cut.
+ * The editor stops accepting input at the same number, so nobody is silently
+ * marked on half of what they wrote.
  */
 export const WRITING_WORD_CAP_FACTOR = 2;
 /**
- * No task is capped below this, whatever it was authored with. A section saved
- * with a small or mistyped minimum would otherwise cut real essays in half, and
- * a wrong number in the CMS should not quietly change how anyone is marked.
+ * No task is capped below this, whatever it was authored with. It also sets
+ * Task 1's cap (150 × 2 would be only 300). A section saved with a small or
+ * mistyped minimum would otherwise cut real essays in half, and a wrong number
+ * in the CMS should not quietly change how anyone is marked.
  */
-export const WRITING_WORD_CAP_FLOOR = 300;
+export const WRITING_WORD_CAP_FLOOR = 500;
 
 /** The graded ceiling for one writing task, honouring an authored minimum. */
 export function writingWordCap(
