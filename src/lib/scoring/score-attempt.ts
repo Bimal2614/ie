@@ -1,6 +1,6 @@
 import "server-only";
 
-import { and, eq, isNotNull, isNull } from "drizzle-orm";
+import { and, eq, isNotNull, isNull, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { userResponses } from "@/db/schema";
 import { QUESTION_TYPES, type QuestionTypeKey } from "@/lib/ielts";
@@ -82,10 +82,15 @@ export async function scoreAttemptSpeakingFor(
         // No recording, nothing to score — and audioUrl is what carries it,
         // whether the row came from a question set or a section document.
         isNotNull(userResponses.audioUrl),
-        // Bandless but WITH feedback means we already established this recording
-        // can never be scored (no speech in it). Re-calling the API on every
-        // retry would spend a real request to be told the same thing again.
-        isNull(userResponses.aiFeedback),
+        // Skip only recordings already judged unscorable (no speech in it):
+        // re-calling the API would spend a request to be told the same thing.
+        //
+        // THE VERDICT, NOT THE COLUMN — the same test as `scorableResponse` in
+        // pending.ts. This used to be `ai_feedback IS NULL`, but a transient
+        // failure writes a `lastError` breadcrumb there, so every answer caught
+        // in an outage was selected by the sweeper and then skipped here, until
+        // it aged out of the retry window unscored (46 answers, 28 Sep 2026).
+        sql`${userResponses.aiFeedback} -> 'unscorable' is null`,
       ),
     );
   if (rows.length === 0) return { scored: 0, failed: 0 };

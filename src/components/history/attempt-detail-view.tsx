@@ -66,6 +66,8 @@ export function AttemptDetailView({
           graded={a.graded}
           items={a.items.length}
           bands={a.items.map((i) => i.band)}
+          settled={a.items.filter((i) => settledUnscored(i, a.section)).length}
+          section={a.section}
         />
         <div className="flex flex-wrap gap-x-6 gap-y-1 text-sm">
           <span className="text-ink-muted">
@@ -221,18 +223,42 @@ function ProseReview({ attempt: a, responder }: { attempt: AttemptDetail; respon
   );
 }
 
+/**
+ * An answer that will never get a band and is not waiting for one: a recording
+ * judged to hold no speech, a speaking answer whose upload never arrived, a
+ * writing task left blank. Mirrors `scorableResponse` in scoring/pending.ts —
+ * calling these "awaiting" promised the candidate a band that was not coming.
+ */
+function settledUnscored(i: AttemptDetail["items"][number], section: string): boolean {
+  if (i.band !== null) return false;
+  const fb = i.aiFeedback;
+  if (typeof fb === "object" && fb !== null && "unscorable" in fb) return true;
+  if (section === "speaking") return !i.audioUrl;
+  if (section === "writing") {
+    const r = i.response as { text?: unknown } | null;
+    return typeof r?.text !== "string" || r.text.trim() === "";
+  }
+  return false;
+}
+
 function AttemptScore({
   correct,
   graded,
   items,
   bands,
+  settled,
+  section,
 }: {
   correct: number;
   graded: number;
   items: number;
   /** Per-response bands. Writing/Speaking are scored here, not by right/wrong. */
   bands: (string | null)[];
+  /** Answers that will never be scored (no speech, no recording, blank). */
+  settled: number;
+  section: string;
 }) {
+  const noScoreLabel = section === "speaking" ? "no speech detected" : "nothing to score";
   // graded counts objective marks, and Writing/Speaking deliberately leave
   // is_correct NULL — so it is ALWAYS 0 for them. Reporting "awaiting" off that
   // alone told a candidate their band hadn't arrived when it was already stored
@@ -243,22 +269,35 @@ function AttemptScore({
       .map(Number)
       .filter(Number.isFinite);
 
+    const pending = items - scored.length - settled;
+
     if (scored.length === 0) {
+      // Nothing is coming: say why and what to do, not "awaiting".
+      if (pending <= 0) {
+        return (
+          <span className="inline-flex items-center gap-2 rounded-lg bg-warning-soft px-3 py-1.5 text-sm font-semibold text-warning">
+            {section === "speaking"
+              ? "No speech detected · check your microphone and try again"
+              : "Nothing to score · try again"}
+          </span>
+        );
+      }
       return (
         <span className="inline-flex items-center gap-2 rounded-lg bg-info-soft px-3 py-1.5 text-sm font-semibold text-info">
-          {items} response{items !== 1 ? "s" : ""} awaiting AI band score
+          {pending} response{pending !== 1 ? "s" : ""} awaiting AI band score
+          {settled > 0 && ` · ${settled} ${noScoreLabel}`}
         </span>
       );
     }
 
     // Mean of the answers, to the nearest half band — the IELTS convention.
     const mean = Math.round((scored.reduce((t, b) => t + b, 0) / scored.length) * 2) / 2;
-    const pending = items - scored.length;
     return (
       <span className="inline-flex items-center gap-2 rounded-lg bg-brand-soft px-3 py-1.5 text-sm font-semibold text-brand">
         Band {mean.toFixed(1)}
         {scored.length > 1 && ` · mean of ${scored.length}`}
         {pending > 0 && ` · ${pending} still scoring`}
+        {settled > 0 && ` · ${settled} ${noScoreLabel}`}
       </span>
     );
   }

@@ -262,6 +262,8 @@ function SectionBlock({ row, date, tz }: { row: SectionRow; date: string; tz: nu
               attempted={t.attempted}
               correct={t.correct}
               graded={t.graded}
+              avgBand={t.avgBand}
+              pending={t.pending}
               date={date}
               tz={tz}
             />
@@ -326,6 +328,8 @@ function TypeRowBlock({
   attempted,
   correct,
   graded,
+  avgBand,
+  pending,
   date,
   tz,
 }: {
@@ -334,6 +338,8 @@ function TypeRowBlock({
   attempted: number;
   correct: number;
   graded: number;
+  avgBand: number | null;
+  pending: number;
   date: string;
   tz: number;
 }) {
@@ -373,9 +379,16 @@ function TypeRowBlock({
             </span>
           </>
         ) : (
-          // Writing/speaking carry no marks until AI band scoring exists.
+          // Writing/speaking carry no marks — a band, or why there is none.
           <span className="shrink-0 text-xs text-ink-muted">
-            {attempted} answered · awaiting score
+            {attempted} answered ·{" "}
+            {avgBand !== null
+              ? `band ${(Math.round(avgBand * 2) / 2).toFixed(1)}`
+              : pending > 0
+                ? "awaiting score"
+                : section === "speaking"
+                  ? "no speech detected"
+                  : "not scored"}
           </span>
         )}
       </button>
@@ -405,7 +418,13 @@ function TypeRowBlock({
                   · {a.questions} question{a.questions !== 1 ? "s" : ""}
                 </span>
               </span>
-              <AttemptScoreChip correct={a.correct} graded={a.graded} avgBand={a.avgBand} />
+              <AttemptScoreChip
+                correct={a.correct}
+                graded={a.graded}
+                avgBand={a.avgBand}
+                pending={a.pending}
+                section={a.section}
+              />
               <span className="font-mono text-[11px] tabular-nums text-ink-muted">
                 {a.createdAt.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" })}
               </span>

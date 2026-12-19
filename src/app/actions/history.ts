@@ -15,6 +15,7 @@ import {
 } from "@/lib/attempts";
 import { responseFor } from "@/lib/record-viewer";
 import { isUuid } from "@/lib/uuid";
+import { scorableResponse } from "@/lib/scoring/pending";
 
 /*
  * The attempt types live with their loaders in src/lib/attempts.ts — that file
@@ -60,8 +61,10 @@ export type TypeRow = {
   /** Objective questions only — writing/speaking are graded by band. */
   graded: number;
   accuracy: number | null;
-  /** Mean band for AI-scored types, once scoring is wired. */
+  /** Mean band for AI-scored types. */
   avgBand: number | null;
+  /** AI-scored answers a scorer can still band (excludes no-speech / blank). */
+  pending: number;
 };
 
 export type SectionRow = {
@@ -100,6 +103,7 @@ export async function getDaySummary(date: string, tzOffsetMinutes: number): Prom
       correct: sql<number>`count(*) filter (where ${userResponses.isCorrect} = true)`,
       graded: sql<number>`count(*) filter (where ${userResponses.isCorrect} is not null)`,
       avgBand: sql<number | null>`avg(${userResponses.band})`,
+      pending: sql<number>`count(*) filter (where ${userResponses.band} is null and ${scorableResponse})`,
     })
     .from(userResponses)
     .where(inDay)
@@ -131,6 +135,7 @@ export async function getDaySummary(date: string, tzOffsetMinutes: number): Prom
       graded: g,
       accuracy: g > 0 ? Math.round((c / g) * 100) : null,
       avgBand: r.avgBand === null ? null : Number(r.avgBand),
+      pending: Number(r.pending),
     });
     bySection.set(r.section as SectionKey, list);
   }

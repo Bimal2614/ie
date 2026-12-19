@@ -320,6 +320,16 @@ function AnswerCard({
           correct={answer.isCorrect === true ? 1 : 0}
           graded={answer.isCorrect === null ? 0 : 1}
           avgBand={answer.band}
+          // Settled unscored: no recording, or one already judged to hold no speech.
+          pending={
+            answer.audioUrl === null ||
+            (typeof answer.aiFeedback === "object" &&
+              answer.aiFeedback !== null &&
+              "unscorable" in answer.aiFeedback)
+              ? 0
+              : 1
+          }
+          section="speaking"
           className="shrink-0"
         />
         <ChevronRight
@@ -420,6 +430,8 @@ function AttemptCard({ row, showTitle }: { row: AttemptRow; showTitle: boolean }
           correct={row.correct}
           graded={row.graded}
           avgBand={row.avgBand}
+          pending={row.pending}
+          section={row.section}
           className="shrink-0"
         />
         <ChevronRight

@@ -8,6 +8,7 @@ import type { SetLayout, QuestionGroup, QuestionItem } from "@/lib/question-cont
 import { mediaUrl, safeQuestionContent } from "@/lib/media-urls";
 import { feedbackFor, responseFor, type RecordViewer } from "@/lib/record-viewer";
 import { isUuid } from "@/lib/uuid";
+import { scorableResponse } from "@/lib/scoring/pending";
 
 /**
  * A candidate's practice attempts, read by user id.
@@ -42,6 +43,12 @@ export type AttemptRow = {
   graded: number;
   /** Mean band across AI-scored questions in the attempt, if any. */
   avgBand: number | null;
+  /**
+   * AI-scored answers still waiting for a band that a scorer CAN produce. Zero
+   * with no band means the attempt is settled unscored (no speech in the
+   * recording, no recording, nothing written), not "awaiting".
+   */
+  pending: number;
   /** Focus time across the attempt's answers; null when none was recorded. */
   timeSpentSec: number | null;
   createdAt: Date;
@@ -99,6 +106,9 @@ export async function rollUpAttempts(
         "attempt_graded",
       ),
       avgBand: sql<number | null>`avg(${userResponses.band})`.as("attempt_avg_band"),
+      pending: sql<number>`count(*) filter (where ${userResponses.band} is null and ${scorableResponse})`.as(
+        "attempt_pending",
+      ),
       timeSpentSec: sql<number | null>`sum(${userResponses.timeSpentSec})`.as(
         "attempt_time_spent",
       ),
@@ -145,6 +155,7 @@ export async function rollUpAttempts(
       correct: attempts.correct,
       graded: attempts.graded,
       avgBand: attempts.avgBand,
+      pending: attempts.pending,
       timeSpentSec: attempts.timeSpentSec,
       createdAt: attempts.createdAt,
     })
@@ -170,6 +181,7 @@ export async function rollUpAttempts(
     correct: Number(r.correct),
     graded: Number(r.graded),
     avgBand: r.avgBand === null ? null : Number(r.avgBand),
+    pending: Number(r.pending),
     timeSpentSec: r.timeSpentSec === null ? null : Number(r.timeSpentSec),
     createdAt: new Date(r.createdAt),
   }));

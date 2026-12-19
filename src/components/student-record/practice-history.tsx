@@ -86,7 +86,14 @@ function AttemptRowItem({ attempt: a, href }: { attempt: AttemptRow; href: strin
             {spent ? ` · ${spent}` : ""} · <LocalTime value={a.createdAt.toISOString()} />
           </span>
         </span>
-        <AttemptScoreChip correct={a.correct} graded={a.graded} avgBand={a.avgBand} className="shrink-0" />
+        <AttemptScoreChip
+          correct={a.correct}
+          graded={a.graded}
+          avgBand={a.avgBand}
+          pending={a.pending}
+          section={a.section}
+          className="shrink-0"
+        />
         <ChevronRight className="size-4 shrink-0 text-ink-muted" />
       </Link>
     </li>

@@ -38,6 +38,7 @@ export function MockSectionReviewBlock({
   accent,
   band,
   pending,
+  unscored = false,
   raw,
   total,
   answered,
@@ -51,6 +52,8 @@ export function MockSectionReviewBlock({
   accent: string;
   band: string | null;
   pending: boolean;
+  /** No band and none coming: every answer held no speech or was never recorded. */
+  unscored?: boolean;
   raw?: number | null;
   total?: number | null;
   /** Writing and Speaking: how much of the module came back with a band. */
@@ -89,7 +92,11 @@ export function MockSectionReviewBlock({
         <span className="min-w-0 flex-1">
           <span className="block text-sm font-semibold text-ink">{label}</span>
           <span className="block text-xs text-ink-muted">
-            {pending
+            {unscored
+              ? section === "speaking"
+                ? "No speech detected · check your microphone and try again"
+                : "Nothing to score · tap to review"
+              : pending
               ? "Awaiting AI band score"
               : raw !== null && raw !== undefined && total
                 ? `${raw} of ${total} marks · tap to review`

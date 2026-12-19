@@ -15,6 +15,7 @@ import { openMockModule } from "@/lib/mock-tests";
 import { mediaUrl } from "@/lib/media-urls";
 import { feedbackFor, responseFor, type RecordViewer } from "@/lib/record-viewer";
 import { isUuid } from "@/lib/uuid";
+import { scorableMockAnswer } from "@/lib/scoring/pending";
 
 /**
  * A finished mock sitting's report and its per-module drill-down, read by user
@@ -189,6 +190,12 @@ export type MockResultData = {
      */
     answered: number | null;
     asked: number | null;
+    /**
+     * Writing and Speaking only: answers a scorer can still produce a band for.
+     * 0 with no module band means nothing is coming — every recording held no
+     * speech or never arrived — so the report must say that, not "awaiting".
+     */
+    pending: number | null;
   }[];
 };
 
@@ -236,6 +243,7 @@ export async function mockResultFor(
       .select({
         section: mockTestAnswers.section,
         n: sql<number>`count(*) filter (where ${mockTestAnswers.band} is not null)::int`,
+        pending: sql<number>`count(*) filter (where ${mockTestAnswers.band} is null and ${scorableMockAnswer})::int`,
       })
       .from(mockTestAnswers)
       .where(
@@ -249,9 +257,11 @@ export async function mockResultFor(
 
   const askedBy = new Map(asked.map((a) => [a.section, Number(a.n)]));
   const answeredBy = new Map(answered.map((a) => [a.section, Number(a.n)]));
+  const pendingBy = new Map(answered.map((a) => [a.section, Number(a.pending)]));
   const coverage = (sec: "writing" | "speaking") => ({
     answered: answeredBy.get(sec) ?? 0,
     asked: askedBy.get(sec) ?? null,
+    pending: pendingBy.get(sec) ?? 0,
   });
 
   return {
@@ -268,6 +278,7 @@ export async function mockResultFor(
         raw: row.r.listeningRaw,
         total: totalOf("listening"),
         answered: null,
+        pending: null,
         asked: null,
       },
       {
@@ -276,6 +287,7 @@ export async function mockResultFor(
         raw: row.r.readingRaw,
         total: totalOf("reading"),
         answered: null,
+        pending: null,
         asked: null,
       },
       { section: "writing", band: row.r.writingBand, raw: null, total: null, ...coverage("writing") },

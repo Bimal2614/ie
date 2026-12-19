@@ -79,7 +79,10 @@ export function MockResultView({
               label={sec.label}
               accent={sec.accent}
               band={b.band}
-              pending={b.band === null}
+              // Writing/Speaking with nothing left to score (no speech, no
+              // recording) are settled, not pending.
+              pending={b.band === null && b.pending !== 0}
+              unscored={b.band === null && b.pending === 0}
               raw={b.raw}
               total={b.total}
               answered={b.answered}
