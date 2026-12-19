@@ -63,7 +63,10 @@ jobs:
           jq '{ok, passed, failed, tookMs, commit, emailed}' report.json 2>/dev/null || true
 
       - name: Post the report to Slack
-        if: always()
+        # Not on cancel: a newer deploy cancels this run (concurrency above) and
+        # tests a build that contains this commit, so a "could not run · HTTP
+        # 000" alert from the cancelled run is a false alarm.
+        if: ${{ !cancelled() }}
         env:
           HTTP: ${{ steps.smoke.outputs.http }}
         run: |
