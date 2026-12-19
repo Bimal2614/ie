@@ -121,7 +121,7 @@ export function PartnerLogo({
 }
 
 /**
- * Puts the partner's name in the browser tab and its logo in the favicon.
+ * Puts the partner's name in the browser tab, and its icon in the favicon.
  *
  * Page titles are written as "Practice · IELTSVega" in some forty files; this
  * rewrites the brand half on the client rather than threading a name through
@@ -133,6 +133,13 @@ export function PartnerLogo({
  * so without remembering what we set, it rewrote its own output forever
  * ("Test Test Test …") and the tab never finished loading.
  *
+ * THE FAVICON IS LEFT ALONE ON THE CLASS'S OWN ADDRESS. There the server
+ * already answers the icon URLs with the class's icons — its favicon, or its
+ * logo made square (src/lib/partner-icon.ts) — and pointing the links at the
+ * raw logo here would cover them up. Anywhere else (a class's student signed
+ * in on the main site) the links are pointed at those same icons by the
+ * class's subdomain, or at the logo itself for a class without one.
+ *
  * The favicon links are Next's own (favicon.ico, icon.png, apple-icon), so they
  * are re-pointed in place rather than removed — React owns those nodes — and
  * re-pointed again whenever Next puts them back.
@@ -140,7 +147,8 @@ export function PartnerLogo({
 export function BrandDocument({ brand }: { brand: PartnerBrand | null | undefined }) {
   const pathname = usePathname();
   const name = brand?.name;
-  const logo = brand?.logoUrl;
+  const logo = brand?.logoUrl ?? null;
+  const subdomain = brand?.subdomain ?? null;
 
   useEffect(() => {
     if (!name) return;
@@ -157,14 +165,21 @@ export function BrandDocument({ brand }: { brand: PartnerBrand | null | undefine
   }, [name, pathname]);
 
   useEffect(() => {
-    if (!logo) return;
+    // The class's own address: the server's icons are already the class's.
+    if (subdomain && window.location.hostname.startsWith(`${subdomain}.`)) return;
+    if (!subdomain && !logo) return;
+    const iconFor = (link: HTMLLinkElement) =>
+      subdomain
+        ? `/api/partner-icon/${subdomain}/${link.rel === "apple-touch-icon" ? "apple-icon.png" : "icon.png"}`
+        : logo!;
     const apply = () => {
       document.head
         .querySelectorAll<HTMLLinkElement>('link[rel~="icon"], link[rel="apple-touch-icon"]')
         .forEach((link) => {
-          if (link.getAttribute("href") === logo) return;
-          link.href = logo;
-          // The sizes and type described IELTSVega's files, not the class's logo.
+          const href = iconFor(link);
+          if (link.getAttribute("href") === href) return;
+          link.href = href;
+          // The sizes and type described IELTSVega's files, not the class's icon.
           link.removeAttribute("sizes");
           link.removeAttribute("type");
         });
@@ -173,7 +188,7 @@ export function BrandDocument({ brand }: { brand: PartnerBrand | null | undefine
     const observer = new MutationObserver(apply);
     observer.observe(document.head, { childList: true, subtree: true, attributes: true, attributeFilter: ["href"] });
     return () => observer.disconnect();
-  }, [logo, pathname]);
+  }, [subdomain, logo, pathname]);
 
   return null;
 }
