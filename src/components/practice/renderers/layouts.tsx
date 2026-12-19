@@ -274,7 +274,13 @@ function TableCompletion({ layout, resolve, run }: LayoutProps<TableLayout>) {
                       {...span}
                       className={`${cell} ${v} bg-paper-sunken/60 font-semibold text-ink-strong`}
                     >
-                      <AnnotatedText run={`${run}:r${ri}.${ci}`} text={c.text} />
+                      {/* A row label can itself be the gap ("[[4]]" for a
+                          restaurant's name), so it gets an input like any cell. */}
+                      {/\[\[\d+\]\]/.test(c.text) ? (
+                        <GapText text={c.text} resolve={resolve} width="sm" run={`${run}:r${ri}.${ci}`} />
+                      ) : (
+                        <AnnotatedText run={`${run}:r${ri}.${ci}`} text={c.text} />
+                      )}
                     </th>
                   ) : (
                     <td key={ci} {...span} className={`${cell} ${v} text-ink-soft`}>
