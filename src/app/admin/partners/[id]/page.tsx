@@ -116,6 +116,7 @@ export default async function AdminPartnerPage({
             brandColor: partner.brandColor,
             brandTextColor: partner.brandTextColor,
             logoUrl: brandFrom(partner)?.logoUrl ?? null,
+            logoShape: brandFrom(partner)?.logoShape ?? null,
           }}
         />
       </section>

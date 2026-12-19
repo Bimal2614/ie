@@ -10,7 +10,7 @@ import { auditLog, coupons, partnerCoupons, partners, users } from "@/db/schema"
 import { isUniqueViolation } from "@/lib/db-errors";
 import { env } from "@/lib/env";
 import { prepareLogo } from "@/lib/logo-image";
-import { RESERVED_SUBDOMAINS, brandFrom, isAllowedSubdomain, isHexColor } from "@/lib/partner-brand";
+import { RESERVED_SUBDOMAINS, brandFrom, isAllowedSubdomain, isHexColor, type LogoShape } from "@/lib/partner-brand";
 import {
   attachSubdomain,
   detachSubdomain,
@@ -378,8 +378,8 @@ function sniffImage(bytes: Uint8Array): { ext: "png" | "jpg" | "webp"; contentTy
 }
 
 export type BrandingResult =
-  /** `logoUrl` is the stored logo as it will be drawn: trimmed, so the form can preview that. */
-  | { ok: true; domain: DomainResult | null; logoUrl?: string | null }
+  /** `logo` is the stored logo as it will be drawn — trimmed — so the form can preview that. */
+  | { ok: true; domain: DomainResult | null; logo?: { url: string; shape: LogoShape | null } | null }
   | { ok: false; error: string };
 
 /**
@@ -437,9 +437,9 @@ export async function savePartnerBrandingAction(
     if (!kind) return { ok: false, error: "Upload the logo as a PNG, JPG or WebP." };
     const prepared = await prepareLogo(bytes, kind.ext);
     if (!prepared) return { ok: false, error: "That image couldn't be read. Try exporting it again as a PNG." };
-    // The size rides in the name so the shells can reserve the logo's shape
-    // before it loads (see logoSize in partner-brand.ts).
-    const name = `${randomUUID()}-${prepared.width}x${prepared.height}.${kind.ext}`;
+    // Its size and backdrop ride in the name, so the shells know the logo's
+    // shape before it loads (see logoShape in partner-brand.ts).
+    const name = `${randomUUID()}-${prepared.width}x${prepared.height}${prepared.ownBackdrop ? "-bg" : ""}.${kind.ext}`;
     const key = `${env.S3_FOLDER_PREFIX ?? ""}partner-logos/${partnerId}/${name}`;
     if (!(await putObject(key, prepared.bytes, kind.contentType))) {
       return { ok: false, error: "The logo couldn't be stored. Check the S3 settings and try again." };
@@ -468,10 +468,11 @@ export async function savePartnerBrandingAction(
   const domain = subdomain ? await attachSubdomain(subdomain) : null;
 
   revalidatePath(`/admin/partners/${partnerId}`);
+  const saved = logoKey ? brandFrom({ id: partnerId, name: "", subdomain, logoKey, tagline, brandColor, brandTextColor }) : null;
   return {
     ok: true,
     domain,
-    logoUrl: logoKey ? brandFrom({ id: partnerId, name: "", subdomain, logoKey, tagline, brandColor, brandTextColor })?.logoUrl : null,
+    logo: saved?.logoUrl ? { url: saved.logoUrl, shape: saved.logoShape } : null,
   };
 }
 

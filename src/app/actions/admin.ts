@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
 import { db } from "@/db";
-import { users, auditLog } from "@/db/schema";
+import { users, auditLog, partners } from "@/db/schema";
 import { requireAdmin } from "@/lib/dal";
 import { destroyAllSessions } from "@/lib/session";
 import { isUuid } from "@/lib/uuid";
@@ -337,6 +337,72 @@ export async function removeStudentFromPartner(userId: string): Promise<AdminOpR
   });
 
   revalidatePath(`/admin/partners/${target.partnerId}`);
+  revalidateStudentScreens();
+  return { ok: true };
+}
+
+/**
+ * Put a student in a class, moving them out of any other — the reverse of
+ * `removeStudentFromPartner`.
+ *
+ * MAINLY SO WE CAN SEE A CLASS'S WHITE LABEL FROM THE INSIDE. A class's
+ * subdomain signs in only its own students (src/lib/session.ts), so the way to
+ * check one is to put a test account in it, sign in there, and take it out
+ * again. It also covers support: someone who signed up on the main site but
+ * belongs to a class.
+ *
+ * `users.partner_id` is the whole link, so setting it is the whole operation,
+ * and everything else follows from it: the class sees the student in its list
+ * and their record, the student wears the class's brand, and a session on the
+ * OLD class's subdomain reads as signed out on its next request. Nobody is
+ * emailed. As with a detach, nothing billed is touched — an order the old class
+ * placed stays on its books.
+ */
+export async function assignStudentToPartner(
+  userId: string,
+  partnerId: string,
+): Promise<AdminOpResult> {
+  const admin = await requireAdmin();
+  if (!isUuid(userId) || !isUuid(partnerId)) return { ok: false, error: "That request wasn't valid." };
+
+  const [[target], [partner]] = await Promise.all([
+    db
+      .select({ role: users.role, partnerId: users.partnerId })
+      .from(users)
+      .where(eq(users.id, userId))
+      .limit(1),
+    db
+      .select({ name: partners.name, status: partners.status })
+      .from(partners)
+      .where(eq(partners.id, partnerId))
+      .limit(1),
+  ]);
+  if (!target) return { ok: false, error: "That account no longer exists." };
+  // An admin is sent to /admin and a class's login to its panel, so neither
+  // could use the class's app as a student; a class login moved here would also
+  // stop running its own class. See `removeStudentFromPartner`.
+  if (target.role !== "user") {
+    return { ok: false, error: "Only a student account can be put in a class." };
+  }
+  if (!partner) return { ok: false, error: "That class no longer exists." };
+  if (partner.status !== "active") {
+    return { ok: false, error: `${partner.name} is suspended and takes no new students.` };
+  }
+  if (target.partnerId === partnerId) return { ok: false, error: `Already in ${partner.name}.` };
+
+  await db
+    .update(users)
+    .set({ partnerId, updatedAt: new Date() })
+    .where(eq(users.id, userId));
+
+  // The class they left, if any, is in the row too, so a move made in error
+  // can be undone from the ledger.
+  await db.insert(auditLog).values({
+    userId,
+    event: "partner.student.assigned",
+    metadata: { partnerId, previousPartnerId: target.partnerId, by: admin.id, via: "admin" },
+  });
+
   revalidateStudentScreens();
   return { ok: true };
 }

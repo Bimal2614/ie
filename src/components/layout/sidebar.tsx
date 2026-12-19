@@ -160,7 +160,7 @@ export function Sidebar({ onNavigate, showCloseButton, onClose, plan, brand }: S
     <aside className="sidebar-shell w-full" style={chromeStyle(brand)}>
       <div className="flex items-center justify-between px-4 pt-5 pb-4">
         <Link href="/dashboard" className="flex min-w-0 items-center gap-2.5 text-(--chrome-fg)" onClick={onNavigate}>
-          <BrandLogo brand={brand} size={36} maxWidth={120} priority />
+          <BrandLogo brand={brand} size={36} maxWidth={120} tile priority />
           <span className="flex min-w-0 flex-col leading-tight">
             {/* A class's name is often longer than "IELTSVega": it wraps to a
                 second line, a size down, rather than being cut mid-word. */}

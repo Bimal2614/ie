@@ -175,7 +175,7 @@ function PartnerShowcase({ brand }: { brand: PartnerBrand }) {
           className="flex h-14 shrink-0 overflow-hidden rounded-2xl"
           style={{ boxShadow: "0 0 0 1px color-mix(in srgb, var(--fg) 25%, transparent), 0 14px 30px -12px rgb(0 0 0 / 0.4)" }}
         >
-          <BrandLogo brand={brand} size={56} maxWidth={224} priority />
+          <BrandLogo brand={brand} size={56} maxWidth={224} tile priority />
         </span>
         <div className="min-w-0">
           <h2 className="truncate text-[1.75rem] font-semibold leading-tight tracking-tight">{brand.name}</h2>

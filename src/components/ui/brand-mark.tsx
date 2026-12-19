@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
 import { LogoMark } from "@/components/ui/logo";
-import type { PartnerBrand } from "@/lib/partner-brand";
+import type { LogoShape, PartnerBrand } from "@/lib/partner-brand";
 import { cn } from "@/lib/utils";
 
 /**
@@ -17,11 +17,16 @@ import { cn } from "@/lib/utils";
  * often a wordmark three times as wide as it is tall, and squeezing that into
  * a square box shrank it to a sliver. So a partner logo keeps its own shape,
  * up to `maxWidth`.
+ *
+ * `tile` is for dark and coloured surfaces — the sidebar, the sign-in panel, a
+ * coloured header: see PartnerLogo. The IELTSVega mark is drawn for those
+ * already and never gets one.
  */
 export function BrandLogo({
   brand,
   size,
-  maxWidth = size * 4,
+  maxWidth,
+  tile = false,
   className,
   priority = false,
 }: {
@@ -30,6 +35,7 @@ export function BrandLogo({
   size: number;
   /** The widest a partner's logo may grow, in px. */
   maxWidth?: number;
+  tile?: boolean;
   className?: string;
   priority?: boolean;
 }) {
@@ -37,11 +43,12 @@ export function BrandLogo({
     return <LogoMark className={className} style={{ width: size, height: size }} priority={priority} />;
   }
   return (
-    <LogoTile
+    <PartnerLogo
       src={brand.logoUrl}
-      intrinsic={brand.logoSize}
+      shape={brand.logoShape}
       size={size}
       maxWidth={maxWidth}
+      tile={tile}
       className={className}
       priority={priority}
     />
@@ -49,51 +56,66 @@ export function BrandLogo({
 }
 
 /**
- * A partner's logo on a white tile.
+ * A partner's logo, on a white tile when `tile` is set.
  *
- * THE TILE IS WHAT MAKES IT READABLE. Logos are drawn for white paper, and the
- * sidebar is painted in the class's own brand colour — usually the very colour
- * of the logo's lettering, so Tesca's teal wordmark vanished into Tesca's teal
- * sidebar. On white it reads on every chrome, light or dark.
+ * THE TILE IS WHAT MAKES IT READABLE on a coloured surface. Logos are drawn
+ * for white paper, and the sidebar is painted in the class's own brand colour
+ * — usually the very colour of the logo's lettering, so Tesca's teal wordmark
+ * vanished into Tesca's teal sidebar. On a light surface it would only be a
+ * box around a box, so it is left off there.
  *
- * Exported for the admin form's preview, which draws a file not yet uploaded.
+ * A logo that brings its own coloured backdrop — a badge, white letters on a
+ * blue block — never gets the tile: around one of those it is only a white
+ * frame. The upload decides which (src/lib/logo-image.ts), so it is known
+ * before the image loads and nothing flickers.
+ *
+ * Exported for the admin form's preview, which also draws a file not yet
+ * uploaded (no `shape`: tiled, until the save says otherwise).
  */
-export function LogoTile({
+export function PartnerLogo({
   src,
-  intrinsic,
+  shape,
   size,
   maxWidth = size * 4,
+  tile = false,
   className,
   priority = false,
 }: {
   src: string;
-  /** The image's pixel size, when known, so its width is reserved before it loads. */
-  intrinsic?: { width: number; height: number } | null;
+  shape?: LogoShape | null;
   size: number;
   maxWidth?: number;
+  tile?: boolean;
   className?: string;
   priority?: boolean;
 }) {
+  const image = (height: number, widest: number, extra?: string) => (
+    // A plain <img>: the logo is already a small, cached, same-origin file, and
+    // next/image would need every query-string version allow-listed.
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={src}
+      // Decorative, as with LogoMark: the name is always typed beside it.
+      alt=""
+      aria-hidden
+      // The stored size reserves the logo's width before it loads.
+      width={shape?.width}
+      height={shape?.height}
+      fetchPriority={priority ? "high" : undefined}
+      className={cn("block w-auto shrink-0 object-contain", extra)}
+      style={{ height, maxWidth: widest }}
+    />
+  );
+
+  if (!tile || shape?.ownBackdrop) return image(size, maxWidth, className);
+
   const pad = Math.max(2, Math.round(size * 0.1));
   return (
     <span
       className={cn("inline-flex shrink-0 items-center justify-center bg-white ring-1 ring-black/5", className)}
       style={{ height: size, padding: pad, borderRadius: Math.round(size * 0.22) }}
     >
-      {/* A plain <img>: the logo is already a small, cached, same-origin file,
-          and next/image would need every query-string version allow-listed. */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={src}
-        // Decorative, as with LogoMark: the name is always typed beside it.
-        alt=""
-        aria-hidden
-        width={intrinsic?.width}
-        height={intrinsic?.height}
-        fetchPriority={priority ? "high" : undefined}
-        className="block w-auto object-contain"
-        style={{ height: size - 2 * pad, maxWidth: maxWidth - 2 * pad }}
-      />
+      {image(size - 2 * pad, maxWidth - 2 * pad)}
     </span>
   );
 }

@@ -4,10 +4,10 @@ import { useRef, useState, useTransition } from "react";
 import { ExternalLink, ImageUp, Loader2, RefreshCw, Save, Trash2 } from "lucide-react";
 
 import { checkPartnerDomainAction, savePartnerBrandingAction } from "@/app/actions/admin-partners";
-import { LogoTile } from "@/components/ui/brand-mark";
+import { PartnerLogo } from "@/components/ui/brand-mark";
 import { LogoMark } from "@/components/ui/logo";
 import type { DomainResult } from "@/lib/partner-domains";
-import { isHexColor, readableOn } from "@/lib/partner-brand";
+import { isHexColor, readableOn, type LogoShape } from "@/lib/partner-brand";
 import { cn } from "@/lib/utils";
 
 /**
@@ -51,6 +51,7 @@ export function PartnerBranding({
     brandColor: string | null;
     brandTextColor: string | null;
     logoUrl: string | null;
+    logoShape: LogoShape | null;
   };
 }) {
   const [pending, startTransition] = useTransition();
@@ -62,7 +63,9 @@ export function PartnerBranding({
   const [tagline, setTagline] = useState(initial.tagline ?? "");
   const [color, setColor] = useState(initial.brandColor ?? "");
   const [textColor, setTextColor] = useState(initial.brandTextColor ?? "");
-  const [logoPreview, setLogoPreview] = useState<string | null>(initial.logoUrl);
+  const [logoPreview, setLogoPreview] = useState<{ src: string; shape: LogoShape | null } | null>(
+    initial.logoUrl ? { src: initial.logoUrl, shape: initial.logoShape } : null,
+  );
   const [removeLogo, setRemoveLogo] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
 
@@ -87,7 +90,7 @@ export function PartnerBranding({
       setSaved(true);
       setDomain(result.domain);
       // Show the stored logo, trimmed, in place of the file as it was picked.
-      if (result.logoUrl !== undefined) setLogoPreview(result.logoUrl);
+      if (result.logo !== undefined) setLogoPreview(result.logo && { src: result.logo.url, shape: result.logo.shape });
       if (fileRef.current) fileRef.current.value = "";
       setRemoveLogo(false);
     });
@@ -209,7 +212,7 @@ export function PartnerBranding({
                 onChange={(e) => {
                   const file = e.target.files?.[0];
                   if (!file) return;
-                  setLogoPreview(URL.createObjectURL(file));
+                  setLogoPreview({ src: URL.createObjectURL(file), shape: null });
                   setRemoveLogo(false);
                 }}
               />
@@ -229,7 +232,7 @@ export function PartnerBranding({
           >
             <div className="flex items-center gap-2.5">
               {logoPreview ? (
-                <LogoTile src={logoPreview} size={36} maxWidth={120} />
+                <PartnerLogo src={logoPreview.src} shape={logoPreview.shape} size={36} maxWidth={120} tile />
               ) : (
                 <LogoMark className="size-9" />
               )}

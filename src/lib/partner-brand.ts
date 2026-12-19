@@ -21,14 +21,17 @@ export type PartnerBrand = {
   subdomain: string | null;
   /** Same-origin URL of the logo, or null to draw the IELTSVega mark. */
   logoUrl: string | null;
-  /** The logo's pixel size, so its shape is known before it loads. Null for logos uploaded before it was recorded. */
-  logoSize: { width: number; height: number } | null;
+  /** What the upload learned about the logo. Null for logos uploaded before it was recorded. */
+  logoShape: LogoShape | null;
   tagline: string | null;
   /** `#rrggbb` or null for the IELTSVega chrome. */
   color: string | null;
   /** Text on `color`. Always set when `color` is — see `readableOn`. */
   textColor: string | null;
 };
+
+/** A stored logo's size, and whether it brings its own coloured backdrop (src/lib/logo-image.ts). */
+export type LogoShape = { width: number; height: number; ownBackdrop: boolean };
 
 /** The partner columns a brand is built from. */
 export type BrandColumns = {
@@ -59,7 +62,7 @@ export function brandFrom(p: BrandColumns): PartnerBrand | null {
     name: p.name,
     subdomain: p.subdomain,
     logoUrl: p.logoKey ? logoUrl(p.id, p.logoKey) : null,
-    logoSize: p.logoKey ? logoSize(p.logoKey) : null,
+    logoShape: p.logoKey ? logoShape(p.logoKey) : null,
     tagline: p.tagline?.trim() || null,
     color,
     // A text colour on its own has nothing to sit on, so it only counts with a
@@ -80,12 +83,15 @@ function logoUrl(partnerId: string, logoKey: string): string {
   return `/api/partner-logo/${partnerId}?v=${version}`;
 }
 
-/** The `-{width}x{height}` the upload writes into the key's file name. */
-function logoSize(logoKey: string): { width: number; height: number } | null {
-  const m = /-(\d+)x(\d+)\.[a-z]+$/.exec(logoKey);
+/**
+ * What the upload wrote into the key's file name: `-{width}x{height}`, then
+ * `-bg` when the logo brings its own backdrop (savePartnerBrandingAction).
+ */
+function logoShape(logoKey: string): LogoShape | null {
+  const m = /-(\d+)x(\d+)(-bg)?\.[a-z]+$/.exec(logoKey);
   if (!m) return null;
   const [width, height] = [Number(m[1]), Number(m[2])];
-  return width > 0 && height > 0 ? { width, height } : null;
+  return width > 0 && height > 0 ? { width, height, ownBackdrop: Boolean(m[3]) } : null;
 }
 
 /* ------------------------------------------------------------------ *

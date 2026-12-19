@@ -1,6 +1,6 @@
 import "server-only";
 
-import { and, count, desc, eq, inArray, isNotNull, not, or, sql } from "drizzle-orm";
+import { and, asc, count, desc, eq, inArray, isNotNull, not, or, sql } from "drizzle-orm";
 
 import { db } from "@/db";
 import {
@@ -209,6 +209,8 @@ export type AdminStudentProfile = {
   deactivationReason: string | null;
   partnerId: string | null;
   partnerName: string | null;
+  /** The class's white-label host, for the link to sign in there. */
+  partnerSubdomain: string | null;
   razorpayCustomerId: string | null;
 };
 
@@ -310,6 +312,7 @@ export async function adminStudentDetail(
       deactivationReason: users.deactivationReason,
       partnerId: users.partnerId,
       partnerName: partners.name,
+      partnerSubdomain: partners.subdomain,
       razorpayCustomerId: users.razorpayCustomerId,
     })
     .from(users)
@@ -362,6 +365,21 @@ export async function adminStudentDetail(
     revenue,
     partnerOrders: orders.map((o) => ({ ...o, plan: toPlanKey(o.plan) })),
   };
+}
+
+/** A class a student can be put in from the console. */
+export type AdminClassChoice = { id: string; name: string };
+
+/**
+ * The classes the console can put a student in: active ones, by name. A
+ * suspended class takes nobody new — the same rule its signup page keeps.
+ */
+export async function adminClassChoices(): Promise<AdminClassChoice[]> {
+  return db
+    .select({ id: partners.id, name: partners.name })
+    .from(partners)
+    .where(eq(partners.status, "active"))
+    .orderBy(asc(partners.name));
 }
 
 /* ------------------------------------------------------------------ *

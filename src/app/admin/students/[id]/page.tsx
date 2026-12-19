@@ -2,13 +2,15 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { AdminStudentHeader } from "@/components/admin/admin-student-header";
+import { StudentClassControl } from "@/components/admin/student-class-control";
 import { StudentControls } from "@/components/admin/student-controls";
 import { cardClass, StatTile } from "@/components/dashboard/ui";
 import { ProgressOverview } from "@/components/student-record/progress-overview";
 import { RecordStats } from "@/components/student-record/record-stats";
-import { adminStudentDetail } from "@/lib/admin";
+import { adminClassChoices, adminStudentDetail } from "@/lib/admin";
 import { requireAdmin } from "@/lib/dal";
 import { formatDate, formatDateTime } from "@/lib/format-date";
+import { partnerOrigin } from "@/lib/partner-tenant";
 import { formatPrice, PLANS } from "@/lib/plans";
 import { cn } from "@/lib/utils";
 import { isUuid } from "@/lib/uuid";
@@ -69,7 +71,7 @@ export default async function AdminStudentPage({
   await requireAdmin();
   const { id } = await params;
   if (!isUuid(id)) notFound(); // see src/lib/uuid.ts
-  const detail = await adminStudentDetail(id);
+  const [detail, classes] = await Promise.all([adminStudentDetail(id), adminClassChoices()]);
   if (!detail) notFound();
 
   const { student, totals, progress, subscriptions, ledger, revenue, partnerOrders } = detail;
@@ -143,6 +145,29 @@ export default async function AdminStudentPage({
         <p className="mt-3 text-xs text-ink-muted">
           A grant here is the manual path — a payment made off-platform, a support credit, a class we
           invoiced directly. It records no money in the ledger.
+        </p>
+      </section>
+
+      <section className={cn(cardClass, "p-5")}>
+        <h2 className="mb-3 font-semibold text-ink">Class</h2>
+        <StudentClassControl
+          studentId={student.id}
+          current={
+            student.partnerId && student.partnerName
+              ? {
+                  id: student.partnerId,
+                  name: student.partnerName,
+                  siteUrl: student.partnerSubdomain ? partnerOrigin(student.partnerSubdomain) : null,
+                }
+              : null
+          }
+          choices={classes}
+        />
+        <p className="mt-3 text-xs text-ink-muted">
+          To see a class&apos;s white label as its students do, put a test account in it and sign in on
+          the class&apos;s site as that account. While it&apos;s in, the class sees it in its student list
+          and can open its record and pay for it, so use a clearly named test account and take it out
+          when you&apos;re done. Nobody is emailed.
         </p>
       </section>
 

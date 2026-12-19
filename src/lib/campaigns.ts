@@ -23,7 +23,8 @@ import { onAPlan } from "@/lib/partners";
  * someone who still has five is a mistake the screen should not be able to make.
  *
  * WHO IS NEVER EMAILED, whatever the campaign (`eligible`):
- *   - anyone a partner class has ever enrolled, referred or invited. A class's
+ *   - anyone a partner class has ever enrolled, referred or invited, or an
+ *     admin has put in a class. A class's
  *     student is the class's relationship, not a lead of ours, and that stays
  *     true after a student is detached — so the past events count as well as
  *     the current `partner_id`.
@@ -50,6 +51,7 @@ const PARTNER_EVENTS = [
   "partner.student.enrolled",
   "partner.student.referred",
   "partner.student.invited",
+  "partner.student.assigned",
   "partner.student.detached",
 ];
 
