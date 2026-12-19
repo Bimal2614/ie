@@ -297,9 +297,10 @@ async function scoreSpeakingRow(
  * and — since nothing is claimed on read — every one of them would pay for every
  * answer in it.
  *
- * THE MODULE BAND IS NOT TOUCHED HERE. `publishSpeakingBand` needs a report row
- * to write to and there is none until hand-in, where the batch path runs, finds
- * an empty queue and publishes.
+ * THE MODULE BAND IS PUBLISHED HERE TOO. Usually there is no report row yet and
+ * the publish is a no-op; hand-in publishes. But the final take can still be
+ * marking when the paper is handed in, and then only this path is left to
+ * publish — see the note at the end.
  */
 export async function scoreMockSpeakingAnswerFor(
   userId: string,
@@ -333,6 +334,15 @@ export async function scoreMockSpeakingAnswerFor(
     return null;
   });
   console.info(`[scoring] mock speaking live answer=${answer.id} band=${band ?? "-"}`);
+
+  // THE LAST TAKE CAN LAND AFTER HAND-IN. A candidate who submits seconds after
+  // their final answer reaches the hand-in publish while that answer is still
+  // being marked here; it sees one pending and withholds the band — and nothing
+  // published again, so a fully-marked module showed "no speech detected" with
+  // no Speaking band (9 sittings, Nov–Dec 2026). Publishing is idempotent and a
+  // no-op before hand-in (no report row yet), so it is always safe to try here,
+  // whatever this answer's outcome was.
+  await publishSpeakingBand(answer.sessionId);
   return { scored: band === null ? 0 : 1 };
 }
 
