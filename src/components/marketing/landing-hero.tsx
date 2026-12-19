@@ -39,7 +39,9 @@ export function LandingHero() {
           full-bleed background. One <Image> either way, so one download. */}
       <div className="relative order-last aspect-[4/3] w-full sm:absolute sm:inset-0 sm:order-none sm:aspect-auto">
         <Image
-          src="/hero-student.webp"
+          // New file name whenever the photo changes: /_next/image caches by
+          // URL, so reusing a name keeps serving the old picture until expiry.
+          src="/hero-student-2560.webp"
           alt=""
           aria-hidden
           fill
