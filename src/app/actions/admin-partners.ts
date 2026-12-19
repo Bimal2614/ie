@@ -10,7 +10,14 @@ import { auditLog, coupons, partnerCoupons, partners, users } from "@/db/schema"
 import { isUniqueViolation } from "@/lib/db-errors";
 import { env } from "@/lib/env";
 import { prepareLogo } from "@/lib/logo-image";
-import { RESERVED_SUBDOMAINS, brandFrom, isAllowedSubdomain, isHexColor, type LogoShape } from "@/lib/partner-brand";
+import {
+  RESERVED_SUBDOMAINS,
+  brandFrom,
+  faviconUrl,
+  isAllowedSubdomain,
+  isHexColor,
+  type LogoShape,
+} from "@/lib/partner-brand";
 import {
   attachSubdomain,
   detachSubdomain,
@@ -379,12 +386,19 @@ function sniffImage(bytes: Uint8Array): { ext: "png" | "jpg" | "webp"; contentTy
 
 export type BrandingResult =
   /** `logo` is the stored logo as it will be drawn — trimmed — so the form can preview that. */
-  | { ok: true; domain: DomainResult | null; logo?: { url: string; shape: LogoShape | null } | null }
+  | {
+      ok: true;
+      domain: DomainResult | null;
+      logo?: { url: string; shape: LogoShape | null } | null;
+      /** The stored favicon's URL, for the form's preview; null when there is none. */
+      favicon?: string | null;
+    }
   | { ok: false; error: string };
 
 /**
- * Save a class's white label: subdomain, logo, tagline, colours. Every field is
- * optional, and an empty one clears that piece back to the IELTSVega default.
+ * Save a class's white label: subdomain, logo, favicon, tagline, colours. Every
+ * field is optional, and an empty one clears that piece back to the IELTSVega
+ * default (an empty favicon falls back to the logo first).
  *
  * A FormData rather than an object because the logo travels with it. The row
  * is written first and the domain wired second: a Vercel or Hostinger outage
@@ -422,7 +436,7 @@ export async function savePartnerBrandingAction(
   }
 
   const [current] = await db
-    .select({ subdomain: partners.subdomain, logoKey: partners.logoKey })
+    .select({ subdomain: partners.subdomain, logoKey: partners.logoKey, faviconKey: partners.faviconKey })
     .from(partners)
     .where(eq(partners.id, partnerId))
     .limit(1);
@@ -447,10 +461,28 @@ export async function savePartnerBrandingAction(
     logoKey = key;
   }
 
+  // The tab icon: the same checks and trim as the logo, under its own name.
+  // Left out, the icons are made from the logo (src/lib/partner-icon.ts).
+  let faviconKey = form.get("removeFavicon") === "1" ? null : current.faviconKey;
+  const favicon = form.get("favicon");
+  if (favicon instanceof File && favicon.size > 0) {
+    if (favicon.size > MAX_LOGO_BYTES) return { ok: false, error: "The favicon must be under 512 KB." };
+    const bytes = new Uint8Array(await favicon.arrayBuffer());
+    const kind = sniffImage(bytes);
+    if (!kind) return { ok: false, error: "Upload the favicon as a PNG, JPG or WebP." };
+    const prepared = await prepareLogo(bytes, kind.ext);
+    if (!prepared) return { ok: false, error: "That favicon couldn't be read. Try exporting it again as a PNG." };
+    const key = `${env.S3_FOLDER_PREFIX ?? ""}partner-logos/${partnerId}/favicon-${randomUUID()}.${kind.ext}`;
+    if (!(await putObject(key, prepared.bytes, kind.contentType))) {
+      return { ok: false, error: "The favicon couldn't be stored. Check the S3 settings and try again." };
+    }
+    faviconKey = key;
+  }
+
   try {
     await db
       .update(partners)
-      .set({ subdomain, tagline, brandColor, brandTextColor, logoKey, updatedAt: new Date() })
+      .set({ subdomain, tagline, brandColor, brandTextColor, logoKey, faviconKey, updatedAt: new Date() })
       .where(eq(partners.id, partnerId));
   } catch (err) {
     if (isUniqueViolation(err)) return { ok: false, error: "Another class already has that subdomain." };
@@ -460,7 +492,13 @@ export async function savePartnerBrandingAction(
   await db.insert(auditLog).values({
     userId: admin.id,
     event: "partner.branding_updated",
-    metadata: { partnerId, subdomain, previousSubdomain: current.subdomain, logoChanged: logoKey !== current.logoKey },
+    metadata: {
+      partnerId,
+      subdomain,
+      previousSubdomain: current.subdomain,
+      logoChanged: logoKey !== current.logoKey,
+      faviconChanged: faviconKey !== current.faviconKey,
+    },
   });
 
   // A rename frees the old name — on Vercel and in DNS — before taking the new.
@@ -473,6 +511,7 @@ export async function savePartnerBrandingAction(
     ok: true,
     domain,
     logo: saved?.logoUrl ? { url: saved.logoUrl, shape: saved.logoShape } : null,
+    favicon: faviconKey ? faviconUrl(partnerId, faviconKey) : null,
   };
 }
 

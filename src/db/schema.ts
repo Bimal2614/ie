@@ -154,6 +154,12 @@ export const partners = pgTable("partners", {
   subdomain: text(),
   /** S3 key of the uploaded logo. Served by /api/partner-logo/[id]. */
   logoKey: text(),
+  /**
+   * S3 key of a separate icon for the browser tab and the home screen, for a
+   * class whose logo is too wide to read at 16px. NULL makes the icons from the
+   * logo. Only seen on the class's subdomain. See src/lib/partner-icon.ts.
+   */
+  faviconKey: text(),
   tagline: text(),
   /** `#rrggbb`. The class's colour for the app chrome (sidebar, header). */
   brandColor: text(),

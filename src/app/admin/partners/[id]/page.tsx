@@ -13,7 +13,7 @@ import { assignedCouponIds, couponOptions } from "@/lib/admin";
 import { requireAdmin } from "@/lib/dal";
 import { parsePageRequest } from "@/lib/pagination";
 import { referralLink } from "@/lib/partner-referral";
-import { brandFrom, partnerRootDomain } from "@/lib/partner-brand";
+import { brandFrom, faviconUrl, partnerRootDomain } from "@/lib/partner-brand";
 import { partnerOrigin } from "@/lib/partner-tenant";
 import { describeRate } from "@/lib/partner-pricing";
 import { partnerForAdmin, rateOf, STUDENT_LIST_DEFAULTS } from "@/lib/partners";
@@ -117,6 +117,7 @@ export default async function AdminPartnerPage({
             brandTextColor: partner.brandTextColor,
             logoUrl: brandFrom(partner)?.logoUrl ?? null,
             logoShape: brandFrom(partner)?.logoShape ?? null,
+            faviconUrl: partner.faviconKey ? faviconUrl(partner.id, partner.faviconKey) : null,
           }}
         />
       </section>

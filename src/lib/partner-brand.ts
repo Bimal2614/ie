@@ -84,6 +84,16 @@ function logoUrl(partnerId: string, logoKey: string): string {
 }
 
 /**
+ * The uploaded favicon as it was stored, versioned the same way — for the
+ * admin form's preview. Browsers get the class's icons from
+ * /api/partner-icon instead (src/lib/partner-icon.ts).
+ */
+export function faviconUrl(partnerId: string, faviconKey: string): string {
+  const version = faviconKey.split("/").pop()?.split(".")[0] ?? "0";
+  return `/api/partner-logo/${partnerId}?kind=favicon&v=${version}`;
+}
+
+/**
  * What the upload wrote into the key's file name: `-{width}x{height}`, then
  * `-bg` when the logo brings its own backdrop (savePartnerBrandingAction).
  */

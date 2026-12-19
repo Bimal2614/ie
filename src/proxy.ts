@@ -112,6 +112,13 @@ const PARTNER_HOST_PREFIXES = [
 ];
 
 /**
+ * The icon and manifest URLs every page links (from the files in src/app),
+ * which a class's subdomain answers with the class's own. The three images
+ * are also the third matcher entry in `config` below, kept to class hosts.
+ */
+const PARTNER_ICON_PATHS = new Set(["/favicon.ico", "/icon.png", "/apple-icon.png", "/manifest.webmanifest"]);
+
+/**
  * The analytics bootstraps the root layout renders inline, trusted on strict
  * routes by hash — the layout cannot read the nonce without making every route
  * dynamic. Computed once per instance from the same strings the page renders.
@@ -265,6 +272,15 @@ export function proxy(request: NextRequest): NextResponse {
       headers: { "Content-Type": "text/plain", "Cache-Control": "public, max-age=3600" },
     });
   }
+  /*
+   * The class's own tab icon, home-screen icons and app name. The pages link
+   * the same URLs on every host, so they stay prerendered; only here, on a
+   * class's subdomain, do those URLs answer with the class's version. See
+   * src/lib/partner-icon.ts.
+   */
+  if (partnerHost && PARTNER_ICON_PATHS.has(pathname)) {
+    return NextResponse.rewrite(new URL(`/api/partner-icon/${partnerHost}${pathname}`, request.url));
+  }
   if (partnerHost && pathname !== "/" && !matchesPrefix(pathname, PARTNER_HOST_PREFIXES)) {
     // Same host, so the class's brand stays on screen. Only the cookie's
     // presence is checked: a stale one costs a hop through /dashboard's own
@@ -354,6 +370,17 @@ export const config = {
       source: "/((?!api|_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)",
       has: [
         { type: "header", key: "next-router-prefetch" },
+        { type: "header", key: "host", value: "^(?!www\\.)[a-z0-9-]+\\.(?:ieltsvega\\.com|localhost)(?::\\d+)?$" },
+      ],
+    },
+    /*
+     * The tab and home-screen icons, which the first entry skips as static
+     * files — on a class's host only, so www's icons still never run the proxy.
+     * The manifest needs no entry: the first one already covers it.
+     */
+    {
+      source: "/(favicon\\.ico|icon\\.png|apple-icon\\.png)",
+      has: [
         { type: "header", key: "host", value: "^(?!www\\.)[a-z0-9-]+\\.(?:ieltsvega\\.com|localhost)(?::\\d+)?$" },
       ],
     },

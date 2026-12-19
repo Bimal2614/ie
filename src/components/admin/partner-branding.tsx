@@ -52,6 +52,8 @@ export function PartnerBranding({
     brandTextColor: string | null;
     logoUrl: string | null;
     logoShape: LogoShape | null;
+    /** The uploaded favicon, if any; without one the icons are made from the logo. */
+    faviconUrl: string | null;
   };
 }) {
   const [pending, startTransition] = useTransition();
@@ -68,6 +70,9 @@ export function PartnerBranding({
   );
   const [removeLogo, setRemoveLogo] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
+  const [faviconPreview, setFaviconPreview] = useState<string | null>(initial.faviconUrl);
+  const [removeFavicon, setRemoveFavicon] = useState(false);
+  const faviconRef = useRef<HTMLInputElement>(null);
 
   const validColor = isHexColor(color) ? color : null;
   const autoText = validColor ? readableOn(validColor) : null;
@@ -84,6 +89,9 @@ export function PartnerBranding({
     if (removeLogo) form.set("removeLogo", "1");
     const file = fileRef.current?.files?.[0];
     if (file) form.set("logo", file);
+    if (removeFavicon) form.set("removeFavicon", "1");
+    const faviconFile = faviconRef.current?.files?.[0];
+    if (faviconFile) form.set("favicon", faviconFile);
     startTransition(async () => {
       const result = await savePartnerBrandingAction(partnerId, form);
       if (!result.ok) return setError(result.error);
@@ -93,6 +101,9 @@ export function PartnerBranding({
       if (result.logo !== undefined) setLogoPreview(result.logo && { src: result.logo.url, shape: result.logo.shape });
       if (fileRef.current) fileRef.current.value = "";
       setRemoveLogo(false);
+      if (result.favicon !== undefined) setFaviconPreview(result.favicon);
+      if (faviconRef.current) faviconRef.current.value = "";
+      setRemoveFavicon(false);
     });
   };
 
@@ -214,6 +225,58 @@ export function PartnerBranding({
                   if (!file) return;
                   setLogoPreview({ src: URL.createObjectURL(file), shape: null });
                   setRemoveLogo(false);
+                }}
+              />
+            </div>
+          </div>
+
+          <div>
+            <p className={label}>Favicon</p>
+            <div className="mt-1.5 flex flex-wrap items-center gap-2">
+              {faviconPreview && (
+                // As small as a browser tab draws it, so a mark that will not
+                // read there shows up here first.
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={faviconPreview}
+                  alt="Favicon"
+                  className="size-9 rounded-lg border border-line bg-paper-elev object-contain p-1.5"
+                />
+              )}
+              <button
+                type="button"
+                onClick={() => faviconRef.current?.click()}
+                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-line bg-paper-elev px-3 text-sm font-medium text-ink hover:bg-paper-sunken"
+              >
+                <ImageUp className="size-4" /> {faviconPreview ? "Replace" : "Upload"}
+              </button>
+              {faviconPreview && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setFaviconPreview(null);
+                    setRemoveFavicon(true);
+                    if (faviconRef.current) faviconRef.current.value = "";
+                  }}
+                  className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-line px-3 text-sm font-medium text-danger hover:bg-danger-soft"
+                >
+                  <Trash2 className="size-4" /> Remove
+                </button>
+              )}
+              <span className="text-xs text-ink-muted">
+                Optional. The browser-tab and home-screen icon on the class&apos;s own address. Use a square
+                mark with no text. Left empty, it&apos;s made from the logo.
+              </span>
+              <input
+                ref={faviconRef}
+                type="file"
+                accept="image/png,image/jpeg,image/webp"
+                className="hidden"
+                onChange={(e) => {
+                  const file = e.target.files?.[0];
+                  if (!file) return;
+                  setFaviconPreview(URL.createObjectURL(file));
+                  setRemoveFavicon(false);
                 }}
               />
             </div>

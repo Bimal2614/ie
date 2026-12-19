@@ -225,6 +225,13 @@
       "when": 1797231094178,
       "tag": "0031_coupon_plan",
       "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1797663013707,
+      "tag": "0032_partner_favicon",
+      "breakpoints": true
     }
   ]
 }

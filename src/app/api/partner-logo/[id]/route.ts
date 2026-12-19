@@ -18,18 +18,22 @@ import { isUuid } from "@/lib/uuid";
  * the URL carries the object key's uuid as `?v=` (see brandFrom), and every
  * upload writes a new key — a new logo is a new URL.
  */
-export async function GET(_req: Request, { params }: { params: Promise<{ id: string }> }) {
+export async function GET(req: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   if (!isUuid(id)) return new Response(null, { status: 404 });
+  // `?kind=favicon` is the class's uploaded favicon, for the admin form's
+  // preview (faviconUrl in partner-brand.ts). Versioned the same way.
+  const favicon = new URL(req.url).searchParams.get("kind") === "favicon";
 
   const [row] = await db
-    .select({ logoKey: partners.logoKey })
+    .select({ logoKey: partners.logoKey, faviconKey: partners.faviconKey })
     .from(partners)
     .where(eq(partners.id, id))
     .limit(1);
-  if (!row?.logoKey) return new Response(null, { status: 404 });
+  const key = favicon ? row?.faviconKey : row?.logoKey;
+  if (!key) return new Response(null, { status: 404 });
 
-  const object = await getObjectStream(row.logoKey);
+  const object = await getObjectStream(key);
   if (!object) return new Response(null, { status: 404 });
 
   return new Response(object.body, {
