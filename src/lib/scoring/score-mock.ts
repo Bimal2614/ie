@@ -134,7 +134,10 @@ export async function scoreMockSpeakingFor(
     `[scoring] mock speaking run session=${sessionId} scored=${scored} failed=${rows.length - scored}`,
   );
 
-  if (scored > 0) await publishSpeakingBand(sessionId);
+  // Even when this run scored nothing: finding that the last open answer holds
+  // no speech SETTLES the module, and takes the row out of the sweeper's queue,
+  // so no later run would publish the answers already marked.
+  await publishSpeakingBand(sessionId);
 
   return { scored };
 }
@@ -653,30 +656,36 @@ async function recomputeOverall(
   section: "writing" | "speaking",
   band: number,
 ): Promise<void> {
-  const [result] = await db
-    .select()
-    .from(mockTestResults)
-    .where(eq(mockTestResults.sessionId, sessionId))
-    .limit(1);
-  if (!result) return;
+  // Locked for the read-then-write: the last Speaking take can publish while
+  // hand-in is publishing Writing, and each would otherwise save an overall that
+  // had not seen the other's band.
+  await db.transaction(async (tx) => {
+    const [result] = await tx
+      .select()
+      .from(mockTestResults)
+      .where(eq(mockTestResults.sessionId, sessionId))
+      .limit(1)
+      .for("update");
+    if (!result) return;
 
-  const num = (b: string | null) => (b === null ? null : Number(b));
-  const writingBand = section === "writing" ? band : num(result.writingBand);
-  const speakingBand = section === "speaking" ? band : num(result.speakingBand);
+    const num = (b: string | null) => (b === null ? null : Number(b));
+    const writingBand = section === "writing" ? band : num(result.writingBand);
+    const speakingBand = section === "speaking" ? band : num(result.speakingBand);
 
-  const present = [num(result.listeningBand), num(result.readingBand), writingBand, speakingBand]
-    .filter((b): b is number => b !== null);
+    const present = [num(result.listeningBand), num(result.readingBand), writingBand, speakingBand]
+      .filter((b): b is number => b !== null);
 
-  const overall =
-    present.length > 0
-      ? Math.round((present.reduce((a, b) => a + b, 0) / present.length) * 2) / 2
-      : null;
+    const overall =
+      present.length > 0
+        ? Math.round((present.reduce((a, b) => a + b, 0) / present.length) * 2) / 2
+        : null;
 
-  await db
-    .update(mockTestResults)
-    .set({
-      ...(section === "writing" ? { writingBand: band.toFixed(1) } : { speakingBand: band.toFixed(1) }),
-      overallBand: overall === null ? null : overall.toFixed(1),
-    })
-    .where(eq(mockTestResults.sessionId, sessionId));
+    await tx
+      .update(mockTestResults)
+      .set({
+        ...(section === "writing" ? { writingBand: band.toFixed(1) } : { speakingBand: band.toFixed(1) }),
+        overallBand: overall === null ? null : overall.toFixed(1),
+      })
+      .where(eq(mockTestResults.sessionId, sessionId));
+  });
 }

@@ -795,12 +795,6 @@ export async function finishMock(
   const user = await requireUser();
   await guardGeneral(user.id);
   await submitSitting(sessionId, user.id, answers, timings);
-  // Scored after the response goes out, not from the report page. The trigger
-  // there used to be the ONLY path: hand the paper in, close the tab, and the
-  // Writing and Speaking bands were never computed at all. See
-  // scheduleMockScoring — and the sweeper cron behind it, for a batch too long
-  // to finish inside this invocation.
-  scheduleMockScoring(user.id, sessionId);
   redirect(`/results/${sessionId}`);
 }
 
@@ -954,6 +948,14 @@ async function submitSitting(
       sectionBreakdown: tally,
     })
     .onConflictDoNothing();
+
+  // SCHEDULED HERE, NOT BY THE CALLER, so every way a paper is handed in gets
+  // it. Only `finishMock` used to: a sitting whose clock ran out was submitted
+  // with its Speaking answers already marked live, so the sweeper had nothing to
+  // pick up, nothing published, and the report said "No speech detected" over a
+  // module of banded answers. Runs after the response goes out; the claim at the
+  // top means it is scheduled once per sitting.
+  scheduleMockScoring(userId, sessionId);
 }
 
 /* ------------------------------------------------------------------ *

@@ -122,14 +122,14 @@ export function scheduleMockScoring(userId: string, sessionId: string): void {
           ),
         );
       // NOTHING TO SCORE IS NOT NOTHING TO DO. Takes are marked as they are
-      // given (see scoreMockSpeakingAnswerFor), so a sitting often arrives here
+      // given (see scoreMockSpeakingAnswerFor), so a module often arrives here
       // already complete — and returning without publishing is how a
       // fully-marked module ends up with no band on the report. Publishing
-      // spends no provider call and no budget token.
-      if (pending.length === 0) {
-        await publishMockBands(sessionId);
-        return;
-      }
+      // spends no provider call and no budget token, so it comes before the plan
+      // and allowance checks: `pending` also counts silent answers and blank
+      // tasks, and a spent allowance must not withhold a band already earned.
+      await publishMockBands(sessionId);
+      if (pending.length === 0) return;
 
       // The last check before money is spent — this callback outlives the
       // request that scheduled it, and a plan can lapse in between.

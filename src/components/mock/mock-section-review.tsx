@@ -52,7 +52,7 @@ export function MockSectionReviewBlock({
   accent: string;
   band: string | null;
   pending: boolean;
-  /** No band and none coming: every answer held no speech or was never recorded. */
+  /** No module band and nothing left to score. */
   unscored?: boolean;
   raw?: number | null;
   total?: number | null;
@@ -92,7 +92,10 @@ export function MockSectionReviewBlock({
         <span className="min-w-0 flex-1">
           <span className="block text-sm font-semibold text-ink">{label}</span>
           <span className="block text-xs text-ink-muted">
-            {unscored
+            {unscored && answered
+              ? // Some answers DO have bands, so "no speech" would be false.
+                `${answered}${asked ? ` of ${asked}` : ""} answers marked · tap to review each band`
+              : unscored
               ? section === "speaking"
                 ? "No speech detected · check your microphone and try again"
                 : "Nothing to score · tap to review"
