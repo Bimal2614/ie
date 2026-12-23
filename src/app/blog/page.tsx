@@ -1,7 +1,7 @@
-import Link from "next/link";
-import { ArrowRight, Clock } from "lucide-react";
 import { MarketingShell, PageHead } from "@/components/marketing/marketing-shell";
 import { Reveal } from "@/components/marketing/motion";
+import { BlogCard } from "@/components/marketing/blog-card";
+import { BLOG_IMAGE_SIZES } from "@/components/marketing/blog-cover";
 import { POSTS } from "@/lib/blog";
 import { pageMeta } from "@/lib/seo";
 
@@ -29,17 +29,7 @@ export default function BlogIndex() {
       <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {POSTS.map((p, i) => (
           <Reveal key={p.slug} delay={(i % 3) * 0.08} className="h-full">
-            <Link href={`/blog/${p.slug}`} className="flex h-full flex-col rounded-2xl border border-line bg-paper-elev p-6 transition-shadow hover:shadow-lg">
-              <div className="flex items-center gap-2 text-xs">
-                <span className="rounded-full bg-brand-soft px-2.5 py-0.5 font-medium text-brand">{p.category}</span>
-                <span className="flex items-center gap-1 text-ink-muted"><Clock className="size-3" /> {p.readMins} min</span>
-              </div>
-              <h2 className="mt-4 text-lg font-semibold leading-snug text-ink">{p.title}</h2>
-              <p className="mt-2 flex-1 text-sm text-ink-soft">{p.excerpt}</p>
-              <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-brand">
-                Read article <ArrowRight className="size-4" />
-              </span>
-            </Link>
+            <BlogCard post={p} heading="h2" sizes={BLOG_IMAGE_SIZES.card} />
           </Reveal>
         ))}
       </div>

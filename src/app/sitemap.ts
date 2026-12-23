@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { STUDY } from "@/lib/study-content";
 import { POSTS } from "@/lib/blog";
+import { blogImageUrl } from "@/lib/blog-images";
 import { BAND_SLUGS } from "@/lib/band-content";
 import { WRITING_GUIDES } from "@/lib/study-writing";
 import { SITE_URL as BASE } from "@/lib/site";
@@ -100,11 +101,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
      * date, because Google stops trusting the whole file.
      */
     const lastmod = p.updatedAt ?? p.publishedAt;
+    // The cover photo, as an image-sitemap entry: how Google Images finds it
+    // without having to render the page first.
+    const image = blogImageUrl(p.slug);
     return {
       url: `${BASE}/blog/${p.slug}`,
       ...(lastmod ? { lastModified: new Date(lastmod) } : {}),
       changeFrequency: "weekly" as const,
       priority: 0.7,
+      ...(image ? { images: [image] } : {}),
     };
   });
 

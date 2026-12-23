@@ -147,3 +147,6 @@ promo-video/
 AudioGeneration/
 .claude/agents/
 .mcp.json
+
+# Blog cover photo picking (scripts/blog-images.ts): contact sheets, candidates
+/.blog-images/

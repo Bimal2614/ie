@@ -60,6 +60,13 @@ const nextConfig: NextConfig = {
     root: projectRoot,
   },
   images: {
+    /**
+     * AVIF first, WebP for browsers without it. AVIF photos come out about a
+     * fifth smaller at the same visual quality; the cost is a slower first
+     * encode of each size, which is then cached. Blog covers are static
+     * imports (immutable cache), so each size is encoded once, not every 4h.
+     */
+    formats: ["image/avif", "image/webp"],
     remotePatterns: [
       { protocol: "https", hostname: "ptelistening.s3.eu-north-1.amazonaws.com" },
       // Real-results headshots — only the `students/` prefix is public (see

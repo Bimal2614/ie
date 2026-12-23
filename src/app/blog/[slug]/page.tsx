@@ -6,8 +6,10 @@ import { Fragment } from "react";
 import { ArrowLeft, Clock, ArrowRight } from "lucide-react";
 import { MarketingShell } from "@/components/marketing/marketing-shell";
 import { PracticeCta, practiceCtaKindFor } from "@/components/marketing/practice-cta";
+import { BlogCover, BLOG_IMAGE_SIZES } from "@/components/marketing/blog-cover";
 import { POSTS, POST_BY_SLUG, supersedingRecentPost } from "@/lib/blog";
 import type { BlogTable } from "@/lib/blog-types";
+import { UNSPLASH_LICENSE_URL, blogImage, blogImageUrl } from "@/lib/blog-images";
 import { SITE_URL } from "@/lib/site";
 
 type Params = { slug: string };
@@ -138,6 +140,8 @@ function monthYear(iso: string) {
  *  and no nonce is needed. */
 function ArticleJsonLd({ post }: { post: (typeof POSTS)[number] }) {
   const base = SITE_URL;
+  const photo = blogImage(post.slug);
+  const photoUrl = blogImageUrl(post.slug);
   const json = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -159,8 +163,36 @@ function ArticleJsonLd({ post }: { post: (typeof POSTS)[number] }) {
      * that is generated per build and cannot be reconstructed here. The bare
      * route serves the identical PNG — verified 200 image/png, 1200x630 — so
      * the un-suffixed URL is the stable one to publish.
+     *
+     * A post with a cover photo lists the photo first. Google's Article docs
+     * ask for several images, and it is the photo (1200px wide, no text on
+     * it) that qualifies for the large Discover and image-search treatments
+     * the text-heavy card is not chosen for.
+     *
+     * As a full ImageObject rather than a bare URL: the caption is the
+     * hand-written alt, and creator + creditText + license are the image
+     * metadata Google Images shows under a result. All of it is true — the
+     * photo is under the Unsplash License, and acquireLicensePage is its page.
      */
-    image: [`${base}/blog/${post.slug}/opengraph-image`],
+    image: [
+      ...(photo && photoUrl
+        ? [
+            {
+              "@type": "ImageObject",
+              url: photoUrl,
+              contentUrl: photoUrl,
+              width: photo.file.width,
+              height: photo.file.height,
+              caption: photo.alt,
+              creator: { "@type": "Person", name: photo.photographer },
+              creditText: `Photo by ${photo.photographer} on ${photo.source}`,
+              license: UNSPLASH_LICENSE_URL,
+              acquireLicensePage: photo.photoUrl,
+            },
+          ]
+        : []),
+      `${base}/blog/${post.slug}/opengraph-image`,
+    ],
     author: { "@type": "Organization", name: BRAND, url: base },
     publisher: {
       "@type": "Organization",
@@ -286,6 +318,7 @@ export default async function BlogArticle({ params }: { params: Promise<Params> 
    */
   const showInlineCta = post.category !== B2B_CATEGORY && post.sections.length >= 4;
   const superseding = supersedingRecentPost(post.slug);
+  const cover = blogImage(post.slug);
 
   return (
     <MarketingShell>
@@ -324,6 +357,26 @@ export default async function BlogArticle({ params }: { params: Promise<Params> 
 
         <h1 className="font-serif mt-4 text-4xl leading-tight tracking-tight sm:text-5xl">{post.title}</h1>
         <p className="mt-4 text-lg text-ink-soft">{post.excerpt}</p>
+
+        {cover && (
+          <figure className="mt-8">
+            <BlogCover
+              slug={post.slug}
+              sizes={BLOG_IMAGE_SIZES.cover}
+              eager
+              className="rounded-2xl border border-line"
+            />
+            {/* The Unsplash License needs no attribution; crediting the
+                photographer is the courtesy it asks for, in one line.
+                nofollow: a credit, not an endorsement, repeated on every post. */}
+            <figcaption className="mt-2 text-right text-xs text-ink-muted">
+              Photo:{" "}
+              <a href={cover.photoUrl} target="_blank" rel="nofollow noopener noreferrer" className="hover:text-ink-soft hover:underline">
+                {cover.photographer} on {cover.source}
+              </a>
+            </figcaption>
+          </figure>
+        )}
 
         {superseding ? (
           <Link
@@ -474,13 +527,22 @@ export default async function BlogArticle({ params }: { params: Promise<Params> 
               <Link
                 key={r.slug}
                 href={`/blog/${r.slug}`}
-                className="flex h-full flex-col rounded-2xl border border-line bg-paper-elev p-5 transition-shadow hover:shadow-lg"
+                className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-paper-elev transition-shadow hover:shadow-lg"
               >
-                <span className="text-xs font-medium text-brand">{r.category}</span>
-                <span className="mt-2 flex-1 text-sm font-semibold leading-snug text-ink">{r.title}</span>
-                <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-brand">
-                  Read <ArrowRight className="size-3.5" />
-                </span>
+                <BlogCover
+                  slug={r.slug}
+                  sizes={BLOG_IMAGE_SIZES.related}
+                  decorative
+                  className="border-b border-line"
+                  imageClassName="transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                />
+                <div className="flex flex-1 flex-col p-5">
+                  <span className="text-xs font-medium text-brand">{r.category}</span>
+                  <span className="mt-2 flex-1 text-sm font-semibold leading-snug text-ink">{r.title}</span>
+                  <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-brand">
+                    Read <ArrowRight className="size-3.5" />
+                  </span>
+                </div>
               </Link>
             ))}
           </div>
