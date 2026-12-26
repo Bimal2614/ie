@@ -15,6 +15,7 @@ import img_how_ielts_band_score_is_calculated from "@/assets/blog/how-ielts-band
 import img_how_much_ielts_practice_band_7 from "@/assets/blog/how-much-ielts-practice-band-7.webp";
 import img_how_to_book_ielts_test from "@/assets/blog/how-to-book-ielts-test.webp";
 import img_how_to_run_ielts_mock_tests_for_students from "@/assets/blog/how-to-run-ielts-mock-tests-for-students.webp";
+import img_how_to_set_up_computer_based_ielts_lab from "@/assets/blog/how-to-set-up-computer-based-ielts-lab.webp";
 import img_how_to_start_ielts_coaching_institute from "@/assets/blog/how-to-start-ielts-coaching-institute.webp";
 import img_ielts_4_week_study_plan from "@/assets/blog/ielts-4-week-study-plan.webp";
 import img_ielts_academic_practice_test_guide from "@/assets/blog/ielts-academic-practice-test-guide.webp";
@@ -38,6 +39,7 @@ import img_ielts_listening_practice_online from "@/assets/blog/ielts-listening-p
 import img_ielts_listening_strategies from "@/assets/blog/ielts-listening-strategies.webp";
 import img_ielts_matching_headings from "@/assets/blog/ielts-matching-headings.webp";
 import img_ielts_mock_test_online_free from "@/assets/blog/ielts-mock-test-online-free.webp";
+import img_ielts_mock_test_software_for_institutes from "@/assets/blog/ielts-mock-test-software-for-institutes.webp";
 import img_ielts_one_skill_retake_guide from "@/assets/blog/ielts-one-skill-retake-guide.webp";
 import img_ielts_online_vs_paper_based from "@/assets/blog/ielts-online-vs-paper-based.webp";
 import img_ielts_paraphrasing from "@/assets/blog/ielts-paraphrasing.webp";
@@ -107,6 +109,7 @@ export const BLOG_IMAGE_FILES: Record<string, StaticImageData> = {
   "how-much-ielts-practice-band-7": img_how_much_ielts_practice_band_7,
   "how-to-book-ielts-test": img_how_to_book_ielts_test,
   "how-to-run-ielts-mock-tests-for-students": img_how_to_run_ielts_mock_tests_for_students,
+  "how-to-set-up-computer-based-ielts-lab": img_how_to_set_up_computer_based_ielts_lab,
   "how-to-start-ielts-coaching-institute": img_how_to_start_ielts_coaching_institute,
   "ielts-4-week-study-plan": img_ielts_4_week_study_plan,
   "ielts-academic-practice-test-guide": img_ielts_academic_practice_test_guide,
@@ -130,6 +133,7 @@ export const BLOG_IMAGE_FILES: Record<string, StaticImageData> = {
   "ielts-listening-strategies": img_ielts_listening_strategies,
   "ielts-matching-headings": img_ielts_matching_headings,
   "ielts-mock-test-online-free": img_ielts_mock_test_online_free,
+  "ielts-mock-test-software-for-institutes": img_ielts_mock_test_software_for_institutes,
   "ielts-one-skill-retake-guide": img_ielts_one_skill_retake_guide,
   "ielts-online-vs-paper-based": img_ielts_online_vs_paper_based,
   "ielts-paraphrasing": img_ielts_paraphrasing,

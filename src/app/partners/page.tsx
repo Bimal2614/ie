@@ -11,6 +11,12 @@ import { pageMeta } from "@/lib/seo";
 /**
  * /partners — the public front door to the partner programme.
  *
+ * SEARCH TARGET (26 Dec 2026): "IELTS institute software". The live India SERP
+ * for it is all vendor product pages, and this page was titled "Partner
+ * Programme", which nobody searches for. It owns that term; the "best IELTS
+ * software for coaching institutes" post owns the comparison intent and links
+ * here. Keep every feature line below true of the panel as it ships today.
+ *
  * NOT /partner, which is the panel a class signs into. This page is for the
  * institutes that do not have one yet, so it is the only thing on the site that
  * explains what a partner IS before asking anyone to apply: the wholesale rate,
@@ -24,13 +30,16 @@ import { pageMeta } from "@/lib/seo";
  */
 
 export const metadata = pageMeta({
-  title: "IELTS Partner Programme for Coaching Institutes",
+  title: "IELTS Institute Software: Mock Tests & AI Scoring",
   description:
-    "Partner with IELTSVega: wholesale plan pricing for your coaching institute, one panel to enrol students and pay for them, and live band scores for each.",
+    "IELTS software for coaching institutes: computer-based mock tests, AI Writing and Speaking band scores, and one panel for every student. No joining fee.",
   path: "/partners",
   keywords: [
+    "IELTS institute software",
+    "IELTS software for coaching institutes",
+    "IELTS mock test software for institutes",
+    "white label IELTS software",
     "IELTS partner programme",
-    "IELTS coaching institute software",
     "IELTS platform for institutes",
     "bulk IELTS practice licences",
     "IELTS reseller",
@@ -60,10 +69,66 @@ const BENEFITS = [
   },
 ];
 
+/** What the software does, one line per job. Every line is live in the product. */
+const FEATURES = [
+  {
+    name: "Computer-based mock tests",
+    detail:
+      "Full timed mocks in Academic and General Training. Listening plays once, then students get two minutes to check, as in the real computer test.",
+  },
+  {
+    name: "Writing and Speaking band scores",
+    detail:
+      "AI scores every essay and recorded answer against the four official criteria, so feedback does not wait for a trainer's free evening.",
+  },
+  {
+    name: "Practice between classes",
+    detail: "15,000+ questions across all four skills, for students to work on at home or in your lab.",
+  },
+  {
+    name: "One roster for every student",
+    detail:
+      "Search and filter by plan, see who has never signed in, and open any student's answers and feedback.",
+  },
+  {
+    name: "Three ways to enrol",
+    detail: "Create the login yourself, send an email invitation, or share one link with a whole batch.",
+  },
+  {
+    name: "Your own branding",
+    detail:
+      "Your subdomain, logo and colours, and student emails in your institute's name. We set it up with you on an annual arrangement.",
+  },
+];
+
+/** Invented students. The caption on the page says so, and must keep saying so. */
+const SAMPLE_ROSTER = [
+  { name: "Aarav S.", plan: "Premium", attempts: 48, mocks: 4, band: "7.0" },
+  { name: "Diya P.", plan: "Premium", attempts: 31, mocks: 3, band: "6.5" },
+  { name: "Kunal M.", plan: "Pro", attempts: 12, mocks: 1, band: "5.5" },
+  { name: "Neha R.", plan: "Pro", attempts: 0, mocks: 0, band: null },
+];
+
 const FAQS = [
   {
-    q: "What does it cost to become a partner?",
-    a: "Nothing. There is no joining fee and no minimum. You pay only for the plans you buy for your students, at your partner rate.",
+    q: "What does IELTSVega's institute software include?",
+    a: "Computer-based mock tests, 15,000+ practice questions, AI band scores for Writing and Speaking, and a panel where you enrol students, buy their plans and follow their progress. It does not handle fee collection from students, attendance or enquiries, so keep the tool you already use for those.",
+  },
+  {
+    q: "Can we use our own institute's name and logo?",
+    a: "Yes. White-labelling gives your students your own subdomain, logo and colours, and their emails carry your institute's name. We set it up with each partner on an annual arrangement, so mention it when you apply.",
+  },
+  {
+    q: "Do we need to install anything?",
+    a: "No. It runs in the browser. Students need a computer, a headset with a microphone and an internet connection.",
+  },
+  {
+    q: "How much does the IELTS institute software cost?",
+    a: "There is no joining fee and no minimum. You pay only for the plans you buy for your students, at your partner rate, which we agree with you when you apply.",
+  },
+  {
+    q: "Can we look at it before paying?",
+    a: "Partly. A free account includes Reading and Listening practice, so you can see the question screens for yourself. Mock tests and AI scoring need a paid plan. With no minimum, you can buy a plan for one student and test everything before you enrol a batch.",
   },
   {
     q: "How long does approval take?",
@@ -79,14 +144,29 @@ const FAQS = [
   },
 ];
 
+/** FAQPage data built from the same array as the visible Q&A, so they cannot differ. */
+function FaqJsonLd() {
+  const json = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQS.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(json) }} />;
+}
+
 export default function PartnersPage() {
   return (
     <MarketingShell width="wide">
+      <FaqJsonLd />
       <Reveal>
         <PageHead
-          eyebrow="Partner programme"
-          title="Run your IELTS classes on our platform."
-          lead="Coaching institutes, tutors and study-abroad consultancies use IELTSVega to give every candidate exam-accurate practice and AI band scoring, at a rate built for buying in bulk. Tell us about your class and we'll set you up."
+          eyebrow="For institutes"
+          title="IELTS institute software that marks the mocks."
+          lead="Give every student computer-based mock tests and AI band scores for Writing and Speaking, and follow the whole batch from one panel. For coaching institutes, tutors and study-abroad consultancies. Tell us about your class and we'll set you up."
         />
       </Reveal>
 
@@ -149,6 +229,57 @@ export default function PartnersPage() {
           </div>
         </Reveal>
       </div>
+
+      {/* What it does, then what it looks like: the two questions a buyer has. */}
+      <section className="mt-20 lg:grid lg:grid-cols-[1.1fr_1fr] lg:items-start lg:gap-14">
+        <div>
+          <h2 className="font-serif text-balance text-2xl tracking-tight text-ink sm:text-3xl">
+            What the software does for your institute
+          </h2>
+          <dl className="mt-6 divide-y divide-line border-y border-line">
+            {FEATURES.map((f) => (
+              <div key={f.name} className="py-4 sm:grid sm:grid-cols-[11rem_1fr] sm:gap-6">
+                <dt className="font-medium text-ink">{f.name}</dt>
+                <dd className="mt-1 text-sm leading-relaxed text-ink-soft sm:mt-0.5">{f.detail}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        <figure className="mt-10 lg:sticky lg:top-28 lg:mt-0">
+          <div className="overflow-hidden rounded-2xl border border-line bg-paper-elev">
+            <table className="w-full text-left text-sm">
+              <thead className="border-b border-line bg-paper-sunken text-xs text-ink-soft">
+                <tr>
+                  <th scope="col" className="px-4 py-3 font-medium">Student</th>
+                  <th scope="col" className="px-2 py-3 text-right font-medium">Attempts</th>
+                  <th scope="col" className="px-2 py-3 text-right font-medium">Mocks</th>
+                  <th scope="col" className="px-4 py-3 text-right font-medium">Avg band</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-line">
+                {SAMPLE_ROSTER.map((s) => (
+                  <tr key={s.name} className={s.band ? undefined : "bg-warning-soft"}>
+                    <th scope="row" className="px-4 py-3 font-medium text-ink">
+                      {s.name}
+                      <span className="block text-xs font-normal text-ink-soft">
+                        {s.band ? s.plan : "Never signed in"}
+                      </span>
+                    </th>
+                    <td className="px-2 py-3 text-right tabular-nums text-ink-soft">{s.attempts}</td>
+                    <td className="px-2 py-3 text-right tabular-nums text-ink-soft">{s.mocks}</td>
+                    <td className="px-4 py-3 text-right font-semibold tabular-nums text-ink">{s.band ?? "–"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <figcaption className="mt-3 text-sm text-ink-soft">
+            Monday morning, one look: Neha has a plan but has never signed in. Sample data, simplified from the
+            partner panel.
+          </figcaption>
+        </figure>
+      </section>
 
       {/* Q&A, below the fold where a reader goes looking for it. */}
       <div className="mt-16">

@@ -24,18 +24,12 @@ import type { BlogPost } from "./blog-types";
  *    evaluation criteria — the questions a buyer should ask ANY vendor,
  *    including us — not by attacking named products.
  *
- * 2. WHITE-LABELLING IS ENQUIRY-GATED, AND THE COPY MUST SAY SO.
- *    Every serious competitor in this category sells white-label. We do not
- *    have it: on 15 Sep 2026 a grep for white-label, custom-domain, logo or
- *    brand fields across `src/` returned nothing, and `/partner` is
- *    IELTSVega-branded on every screen. The keyword demand is real and worth
- *    ranking for, so these posts DO discuss white-labelling — always as
- *    something a partner asks for and we scope with them, never as a feature
- *    that is live today. Use WHITE_LABEL_OFFER below verbatim rather than
- *    improvising, so one product decision lives in one place.
- *
- *    If white-labelling ever ships, change WHITE_LABEL_OFFER and the claim
- *    updates across all ten posts at once.
+ * 2. WHITE-LABELLING IS LIVE, AND SET UP BY US. It shipped on 24 Oct 2026:
+ *    subdomain, logo, favicon, tagline, colours, and the class's name on the
+ *    emails its students get. It is switched on per partner from /admin, not by
+ *    the partner, so copy says "we set it up with you". A partner's own root
+ *    domain is NOT supported. Use WHITE_LABEL_OFFER rather than improvising, so
+ *    one product decision lives in one place.
  *
  * CLAIMS ABOUT THE PRODUCT stay to what it actually does, exactly as in the
  * practice cluster: instant AI band scores on Writing and Speaking against the
@@ -52,11 +46,11 @@ import type { BlogPost } from "./blog-types";
 /**
  * The single source of truth for how white-labelling is described.
  *
- * It promises a conversation, not a product — which is the only honest thing to
- * publish while the capability does not exist. Do not paraphrase it per post.
+ * Describes what a white-labelled class really gets (see partner-tenant.ts and
+ * partner-brand.ts). Do not paraphrase it per post.
  */
 const WHITE_LABEL_OFFER =
-  "Want the platform under your own name? White-labelling — your logo, your colours and your own subdomain — is available to partners on an annual arrangement rather than as a self-serve switch, because each one is set up with you. Mention it on the partner application and we will scope it before you commit to anything.";
+  "Want the platform under your own name? White-labelling gives your students your own subdomain, your logo and your colours, and the emails they receive carry your institute's name. We set it up with each partner on an annual arrangement rather than as a self-serve switch. Mention it on the partner application and we will agree the details before you commit to anything.";
 
 export const PARTNER_POSTS: BlogPost[] = [
   /* ================================================================== *
@@ -67,107 +61,156 @@ export const PARTNER_POSTS: BlogPost[] = [
    * ================================================================== */
   {
     slug: "ielts-software-for-coaching-institutes",
-    seoTitle: "IELTS Software for Coaching Institutes (2026)",
-    title: "IELTS software for coaching institutes: what to look for in 2026",
+    seoTitle: "Best IELTS Software for Coaching Institutes (2027)",
+    title: "Best IELTS software for coaching institutes: how to choose in 2027",
     excerpt:
-      "What an IELTS institute actually needs from software: real mock delivery, AI band scores, a working roster, and the eight questions to ask any vendor first.",
+      "The best IELTS institute software depends on your bottleneck. Compare the four types, see which suits your centre, and ask vendors these nine questions.",
     category: "For institutes",
     date: "September 2026",
     publishedAt: "2026-09-15",
-    readMins: 11,
+    updatedAt: "2026-12-26",
+    readMins: 7,
     keywords: [
-      "ielts software for coaching institutes",
+      "best ielts software for coaching institutes",
+      "best ielts institute software",
       "ielts institute software",
       "ielts software for institutes",
-      "ielts platform for coaching centres",
-      "mock test software for ielts institute",
-      "ielts coaching software",
+      "ielts coaching management software",
       "ielts lms for institutes",
+      "ielts software for teachers and trainers",
       "software for ielts training centre",
     ],
     sections: [
       {
         paragraphs: [
-          "Most IELTS institutes buy software twice. The first purchase is made on a demo call, against a feature list, and it is abandoned within a year — not because the software was bad, but because it solved a problem the institute did not actually have. The second purchase is made after the owner has worked out what the bottleneck really is.",
-          "This article is an attempt to save you the first purchase. It sets out what an IELTS coaching institute genuinely needs from a platform, what is merely nice to have, and the questions worth asking every vendor — including us.",
+          "The best IELTS software for a coaching institute is the one that removes your current bottleneck. If trainers lose their evenings to marking, you need a mock test platform that scores Writing and Speaking. If enquiries go cold or fees are collected late, you need management software or a CRM. Very few products do both jobs well.",
+          "We sell one of these products, so read this as a vendor who has tried to be useful. We have not ranked competitors, because we have not run a batch through each of them. What follows is how to work out which type you need, and how to test any vendor's claims, including ours.",
         ],
       },
       {
-        heading: "First, separate the two products you are being sold",
+        heading: "The four types of IELTS institute software",
         paragraphs: [
-          "The phrase \"IELTS institute software\" covers two completely different categories, and buying the wrong one is the most common and most expensive mistake in this market.",
+          "Search for IELTS institute software and four different kinds of product come back under the same name. Buying the wrong kind is the most expensive mistake in this market.",
+        ],
+        table: {
+          caption: "What each type of IELTS software does, and what it leaves out",
+          headers: ["Type", "What it does", "What it usually lacks", "Best for"],
+          rows: [
+            ["Mock test and practice platform", "Computer-based mocks, question practice, band scores, student progress", "Fees, attendance, enquiries", "Institutes limited by marking or by a lack of test material"],
+            ["Institute management software", "Admissions, attendance, batches, fee collection, reminders", "IELTS questions and scoring", "Centres running several courses or branches"],
+            ["Coaching CRM", "Enquiries, follow-ups, counsellor pipeline, visa files", "Teaching and testing tools", "Study-abroad consultancies"],
+            ["Learning management system (LMS)", "Hosts your own videos, notes, quizzes and live classes", "Ready-made IELTS tests, unless you add them", "Institutes selling their own recorded course"],
+          ],
+        },
+      },
+      {
+        heading: "Which software is best for your institute?",
+        table: {
+          caption: "Match the problem to the product",
+          headers: ["If this is your problem", "Buy this first", "Leave this for later"],
+          rows: [
+            ["Essays take days to come back", "Mock test platform with Writing and Speaking scores", "CRM"],
+            ["Students practise on paper but sit the test on computer", "Computer-based mock test platform", "LMS"],
+            ["You cannot tell who is practising", "Platform with one roster for all students", "Custom app"],
+            ["Enquiries are not followed up", "CRM", "A bigger question bank"],
+            ["Fees and attendance live in notebooks", "Management software", "White-labelling"],
+            ["You are a solo trainer with a few students", "Practice platform with no minimum", "Everything else"],
+          ],
+        },
+        paragraphs: [
+          "Find your biggest problem in the first column. If two rows describe you, buy for the one that costs more hours each week. Most institutes end up with two tools: one for the business and one for the teaching. That is normal, and it is usually better than one product with a weak half.",
+        ],
+      },
+      {
+        heading: "Why marking is usually the real bottleneck",
+        paragraphs: [
+          "Ask an owner what limits their intake and they will often say classroom space. Ask where the trainers' hours go and the answer is marking.",
+          "A Task 2 essay marked properly against the four criteria takes ten to fifteen minutes. Thirty students writing two essays a week is ten to fifteen hours of marking for one batch. More question content does not change that number.",
+          "Listening and Reading can be marked by almost any platform. Judge a product on what happens to an essay and to a recorded Speaking answer.",
+        ],
+      },
+      {
+        heading: "Nine questions to ask any IELTS software vendor",
+        bullets: [
+          "Does it score Writing and Speaking, and against which criteria? \"AI feedback\" is not a band score. Ask to see all four official criteria on a real report.",
+          "What happens when a trainer disagrees with the AI score? Ask whether they can change it, or only comment on it in class.",
+          "Do the mocks behave like the computer test? Listening should play once, with two minutes at the end to check answers and no ten-minute transfer time.",
+          "Does it cover both Academic and General Training, with full mocks for each?",
+          "How does a student get an account? The fewer emails they have to find and click, the fewer you lose on day one.",
+          "Can you open one screen and see attempts, mocks and average band for every student?",
+          "What does it cost per student, and what happens to unused seats or credits when a batch ends?",
+          "Is your branding included, extra, or not possible? Ask which parts change: address, logo, emails.",
+          "What happens to your students' accounts and results if you leave?",
+        ],
+        links: [
+          { label: "What IELTS institute software should cost", href: "/blog/ielts-institute-software-pricing-guide" },
+          { label: "White-label IELTS platform: a buyer's guide", href: "/blog/white-label-ielts-platform" },
+        ],
+      },
+      {
+        heading: "How to test IELTS software before you pay",
+        paragraphs: [
+          "A sales demo shows the product on its best day. An hour of your own testing tells you more.",
         ],
         bullets: [
-          "Institute management software runs your business: enquiries, admissions, attendance, fee collection, reminders, staff. It does not teach anybody anything and it has no test content.",
-          "Test-delivery and practice software runs your teaching: exam-accurate mocks, sectional practice, automatic scoring, student progress. It does not collect your fees.",
-          "A few products claim both. Read the demo carefully and work out which half is mature and which half was bolted on, because one of them almost always was.",
+          "Sit one full mock yourself, on the kind of computer your students will use.",
+          "Submit three essays you have already marked: one weak, one average, one strong. Compare the bands with yours, criterion by criterion.",
+          "Submit a deliberately off-topic essay. A scorer that still gives a high Task Response band is not reading the question.",
+          "Record a Speaking answer on a cheap headset in a noisy room, because that is what your students will do.",
+          "Ask to see the roster with thirty students on it, not three.",
+          "Then give it to five real students for a week before you buy for the batch.",
+        ],
+        links: [
+          { label: "Where to trust AI band scoring, and where not to", href: "/blog/ai-ielts-writing-evaluation-for-institutes" },
         ],
       },
       {
-        heading: "The bottleneck is almost always marking, not content",
-        paragraphs: [
-          "Ask an institute owner what limits their intake and they will usually say classroom space or trainers. Ask them where their trainers' hours actually go and the answer is marking — specifically Writing and Speaking.",
-          "A trainer who marks a Task 2 essay properly against the four criteria spends ten to fifteen minutes on it. Thirty students, two essays a week, is ten to fifteen hours of marking for one batch. That is the real ceiling on how many students an institute can take, and no amount of extra question content moves it.",
-          "This is why automatic band scoring on the productive skills matters more than the size of a question bank. Reading and Listening mark themselves — every platform can do that, and a platform that boasts about it is telling you what it does not do. The question worth asking is what happens to an essay and a recorded Part 2 answer.",
-        ],
-      },
-      {
-        heading: "The eight questions to ask any IELTS platform vendor",
+        heading: "Mistakes institutes make when choosing",
         bullets: [
-          "Does it score Writing and Speaking automatically, and against which criteria? \"AI feedback\" is not a band score. Ask to see the four official criteria named on the report.",
-          "Can a trainer override an AI score? Your experienced trainers will disagree with the machine sometimes, and they should win.",
-          "Is the mock test timed and sectioned like the real computer-delivered exam, including the Listening transfer time and the Writing word counter?",
-          "Both Academic and General Training? A great many institutes teach both and discover too late that the platform only really covers one.",
-          "How does a student get an account? If the answer involves invite emails the student has to find and click, expect to lose a fifth of every batch to it.",
-          "What does one screen show you about a whole batch? If there is no single roster with attempts, mocks and average band per student, class reviews stay manual.",
-          "What does it cost per student, and what happens to unused seats when a batch ends?",
-          "Can you leave? Ask how you export student results, and in what format, before you have any.",
+          "Buying on question count. Large numbers often count every gap in every exercise. Ask how many full Academic and General Training mocks exist instead.",
+          "Paying for next year's student numbers. A discount on seats you do not fill is not a discount.",
+          "Branding first. Prove the platform helps one batch, then put your name on it.",
+          "Choosing a tool only the owner likes. If trainers do not open it on Monday morning, it will be abandoned.",
         ],
       },
       {
-        heading: "What a good roster actually looks like",
+        heading: "Where IELTSVega fits, and where it does not",
         paragraphs: [
-          "The difference between a platform an institute uses and one it pays for and forgets is almost always the roster. A trainer running a batch of thirty needs to answer one question at a glance on Monday morning: who has not practised, and who is stuck?",
-          "If answering that takes more than one screen — if it means opening each student in turn, or exporting to a spreadsheet — the feature exists on the pricing page but not in practice. Ask the vendor to show you the roster with thirty students on it, not three.",
-        ],
-      },
-      {
-        heading: "Content volume is the easiest number to inflate",
-        paragraphs: [
-          "Question counts are the least trustworthy figure in this category. A platform claiming a hundred thousand questions has usually counted every individual gap in every completion exercise, or recycled the same passages across modules.",
-          "A more useful test: ask how many full-length, four-section mock tests exist, how many are Academic versus General Training, and how often new ones are added. Those are harder to inflate and they are what a student actually sits.",
-        ],
-      },
-      {
-        heading: "How IELTSVega fits",
-        paragraphs: [
-          "We are the teaching half, not the fee-collection half — and we would rather say so than sell you a billing module we have not built. Institutes partner with us for exam-accurate practice and scoring, and keep whatever they already use for admissions and fees.",
-          "As a partner you get a wholesale rate on every plan, a panel where you create a student's account and hand them the login directly, a roster showing each student's plan, attempts, mock tests and average band, and the ability to buy a plan on a student's behalf so they never see a payment screen. There is no joining fee and no minimum — you pay for the plans you buy, at your rate.",
-          "Students get 15,000+ Academic and General Training questions, full timed mock tests, and instant AI band scores on Writing and Speaking against all four official criteria.",
+          "IELTSVega is a mock test and practice platform: the first row of the table above. Institutes get full timed mocks, 15,000+ Academic and General Training questions, and AI band scores for Writing and Speaking against all four official criteria. You enrol students from your own panel, by form, by email invitation or with one link you can share with a whole batch. The roster shows each student's plan, attempts, mocks and average band, and you can open any student's answers and feedback.",
+          "It does not collect fees, take attendance or manage enquiries, so keep the tool you use for that. Trainers can read every AI score but cannot change it inside the panel. If either of those is essential for you, we are not the right first purchase.",
+          "There is no joining fee and no minimum. You pay for the plans you buy for your students, at your partner rate.",
           WHITE_LABEL_OFFER,
         ],
         links: [
-          { label: "How to price IELTS institute software per student", href: "/blog/ielts-institute-software-pricing-guide" },
-          { label: "Running IELTS mock tests for a whole batch", href: "/blog/how-to-run-ielts-mock-tests-for-students" },
+          { label: "IELTSVega's IELTS institute software", href: "/partners" },
+          { label: "IELTS mock test software for institutes: what to check", href: "/blog/ielts-mock-test-software-for-institutes" },
         ],
       },
     ],
     faqs: [
       {
         q: "What is the best IELTS software for a coaching institute?",
-        a: "There is no single answer, and any vendor who gives you one is selling. The right platform depends on whether your bottleneck is marking, admissions or content. If trainers are drowning in essays, buy scoring. If you are losing enquiries, buy a management system — a practice platform will not help. Work out which hour of the week you want back before you look at a single demo.",
+        a: "It depends on your bottleneck. If marking takes too long, choose a mock test platform that gives band scores for Writing and Speaking. If you lose enquiries or collect fees late, choose a CRM or management system. Test your shortlist with essays you have already marked, and with five real students, before you buy for a full batch.",
       },
       {
-        q: "Do I need separate software for IELTS management and IELTS practice?",
-        a: "Usually yes, and that is fine. The products that do both well are rare, and most institutes end up running a management tool for fees and admissions alongside a practice platform for teaching. Trying to force one product to do both is how institutes end up with a billing system that has a weak test engine, or the reverse.",
+        q: "Do I need separate software for managing students and for IELTS practice?",
+        a: "Usually, yes. Management software handles fees, attendance and admissions but has no IELTS tests. Practice platforms handle mocks and scoring but do not collect fees. Many institutes run one of each. If a single product claims to do both, test each half separately, because one is often much weaker than the other.",
       },
       {
         q: "How much does IELTS institute software cost?",
-        a: "Most vendors price per active student per month, with the rate falling as your cohort grows, and many quote only after a demo. Expect roughly the price of a coffee per student per month at small volumes, less as you scale. Ask specifically what happens to seats when a batch finishes — whether they free up or you keep paying for them is worth more than the headline rate.",
+        a: "Vendors charge per active student each month, by test credits, or by annual licence, and many quote only after a demo. Compare them by working out the cost of putting one student through one full course. Ask what happens to unused seats and whether credits expire, because those two details change the real price most.",
       },
       {
-        q: "Can I put my own institute's branding on the platform?",
-        a: "With most vendors, on a paid tier. With IELTSVega, white-labelling — your logo, your colours and your own subdomain — is arranged with partners individually on an annual basis rather than switched on self-serve, so mention it when you apply and we will scope it with you first.",
+        q: "What is the best IELTS software for a small institute or solo trainer?",
+        a: "One with no minimum purchase and no annual commitment, so the cost follows your enrolment. With a small batch you can manage fees and attendance in a spreadsheet. Spend first on computer-based mocks and on scoring for Writing and Speaking, since that is where your own hours go.",
+      },
+      {
+        q: "Can I put my own institute's branding on IELTS software?",
+        a: "With most vendors, yes, though it is often a separate charge. With IELTSVega, white-labelling covers your own subdomain, logo and colours, and the emails your students receive. We set it up with each partner individually on an annual arrangement, so mention it when you apply.",
+      },
+      {
+        q: "Is AI scoring accurate enough for an IELTS institute?",
+        a: "It is useful for a fast, consistent first look at every script, and it is not an official IELTS score. Use it so each student gets feedback the same day, then have a trainer read the borderline cases. Before you rely on any tool, compare its bands with essays your own trainers have marked.",
       },
     ],
   },
@@ -187,6 +230,7 @@ export const PARTNER_POSTS: BlogPost[] = [
     category: "For institutes",
     date: "September 2026",
     publishedAt: "2026-09-15",
+    updatedAt: "2026-12-26",
     readMins: 9,
     keywords: [
       "white label ielts platform",
@@ -242,12 +286,12 @@ export const PARTNER_POSTS: BlogPost[] = [
       {
         heading: "Where IELTSVega stands on this",
         paragraphs: [
-          "We would rather tell you exactly where we are than imply more. Today the partner panel and the student app carry IELTSVega's branding.",
+          "Measured against the five layers above: a white-labelled class gets the visual layer (logo, colours and browser icon), its own subdomain, and emails sent under the class's name. It does not get its own root domain, so students sign in at an address like yourclass.ieltsvega.com, and the word ieltsvega is visible there. If hiding the vendor completely matters to you, that is the part to weigh.",
           WHITE_LABEL_OFFER,
-          "What is available immediately, without any annual arrangement, is everything underneath it: a wholesale rate per partner, student accounts you create yourself from the panel, a roster with attempts, mocks and average band per student, and plans you can buy on a student's behalf. No joining fee, no minimum. That is the part that changes what your trainers do on Monday morning — the branding changes what it looks like while they do it.",
+          "What is available to every partner, without any annual arrangement, is everything underneath it: a wholesale rate per partner, student accounts you create yourself from the panel, a roster with attempts, mocks and average band per student, and plans you can buy on a student's behalf. No joining fee, no minimum. That is the part that changes what your trainers do on Monday morning — the branding changes what it looks like while they do it.",
         ],
         links: [
-          { label: "IELTS software for coaching institutes: what to look for", href: "/blog/ielts-software-for-coaching-institutes" },
+          { label: "Best IELTS software for coaching institutes", href: "/blog/ielts-software-for-coaching-institutes" },
         ],
       },
     ],
@@ -266,7 +310,7 @@ export const PARTNER_POSTS: BlogPost[] = [
       },
       {
         q: "Does IELTSVega offer a white-label option?",
-        a: "It is arranged with partners individually on an annual basis rather than being a self-serve setting, and it is scoped with you before you commit. The wholesale rate, the student roster, panel enrolment and paying on a student's behalf are all available to every partner straight away, with no joining fee or minimum.",
+        a: "Yes. Your class gets its own subdomain, logo and colours, and student emails carry your institute's name. The address stays on ieltsvega.com, because your own root domain is not supported. We set it up with each partner on an annual arrangement. The wholesale rate, the student roster, panel enrolment and paying on a student's behalf are all available to every partner straight away, with no joining fee or minimum.",
       },
     ],
   },
@@ -499,6 +543,8 @@ export const PARTNER_POSTS: BlogPost[] = [
         ],
         links: [
           { label: "IELTS franchise cost compared with a partnership", href: "/blog/ielts-franchise-cost-vs-partnership" },
+          { label: "Best IELTS software for coaching institutes", href: "/blog/ielts-software-for-coaching-institutes" },
+          { label: "How to set up a computer-based IELTS lab", href: "/blog/how-to-set-up-computer-based-ielts-lab" },
           { label: "How to run IELTS mock tests for a batch", href: "/blog/how-to-run-ielts-mock-tests-for-students" },
         ],
       },
@@ -601,6 +647,8 @@ export const PARTNER_POSTS: BlogPost[] = [
           "There is no joining fee and no minimum, so you can run a first batch through it before committing to anything.",
         ],
         links: [
+          { label: "IELTS mock test software for institutes: what to check", href: "/blog/ielts-mock-test-software-for-institutes" },
+          { label: "How to set up a computer-based IELTS lab", href: "/blog/how-to-set-up-computer-based-ielts-lab" },
           { label: "AI band scoring for institutes, and where to trust it", href: "/blog/ai-ielts-writing-evaluation-for-institutes" },
         ],
       },
@@ -616,7 +664,7 @@ export const PARTNER_POSTS: BlogPost[] = [
       },
       {
         q: "Should mock tests be on computer or paper?",
-        a: "On computer, unless you know your students are sitting the paper-based test. The computer-delivered format is now the majority and it behaves differently in ways that cost marks: there is no ten-minute Listening transfer time, only two minutes to check, and Writing is typed with a word counter. Practising on paper for a computer test trains the wrong habits.",
+        a: "On computer. The IELTS partners announced that the paper-based test would end from mid-2026, with timing set by market, and the computer test behaves differently in ways that cost marks: there is no ten-minute Listening transfer time, only two minutes to check, and Writing is typed with a word counter. Practising on paper for a computer test trains the wrong habits.",
       },
       {
         q: "What should I do with mock test results?",
@@ -1022,7 +1070,7 @@ export const PARTNER_POSTS: BlogPost[] = [
           WHITE_LABEL_OFFER,
         ],
         links: [
-          { label: "IELTS software for coaching institutes: what to look for", href: "/blog/ielts-software-for-coaching-institutes" },
+          { label: "Best IELTS institute software: how to choose", href: "/blog/ielts-software-for-coaching-institutes" },
         ],
       },
     ],
@@ -1144,6 +1192,300 @@ export const PARTNER_POSTS: BlogPost[] = [
       {
         q: "Can an individual trainer get institute pricing on a platform?",
         a: "With IELTSVega, yes — the partner programme has no joining fee and no minimum, so it works with four students as well as four hundred. You get a wholesale rate on every plan, create student accounts yourself, and can buy a plan on a student's behalf so it forms part of your package rather than a separate purchase they have to make.",
+      },
+    ],
+  },
+
+  /* ================================================================== *
+   * 11. Mock test software (26 Dec 2026). The live India SERP for "ielts
+   *     mock test software for institutes" is served by dedicated pages
+   *     that do not rank for "ielts institute software", so it gets its
+   *     own post. Post 5 owns HOW to run a mock; this owns WHAT to buy.
+   * ================================================================== */
+  {
+    slug: "ielts-mock-test-software-for-institutes",
+    seoTitle: "IELTS Mock Test Software for Institutes: Checklist",
+    title: "IELTS mock test software for institutes: what to check before you buy",
+    excerpt:
+      "How to choose IELTS mock test software for your institute: a section-by-section checklist, software vs paper mocks, and a one-hour test to run before buying.",
+    category: "For institutes",
+    date: "December 2026",
+    publishedAt: "2026-12-26",
+    readMins: 6,
+    keywords: [
+      "ielts mock test software",
+      "ielts mock test software for institutes",
+      "computer based ielts mock test software",
+      "ielts exam software for coaching centres",
+      "online ielts mock test platform for institutes",
+      "cd ielts software for institutes",
+      "ielts test software with ai scoring",
+      "bulk ielts mock tests",
+    ],
+    sections: [
+      {
+        paragraphs: [
+          "IELTS mock test software lets an institute run full, timed IELTS tests on computer and get band scores back without marking everything by hand. Good software does three things: it behaves like the real computer test, it scores Writing and Speaking as well as Listening and Reading, and it shows you the whole batch on one screen.",
+          "Almost every product claims all three. This checklist helps you find out which ones deliver.",
+        ],
+      },
+      {
+        heading: "Why paper mocks no longer match the test",
+        paragraphs: [
+          "In March 2026 the IELTS partners announced that from mid-2026 they would stop offering IELTS as a paper-based test, with the timing set market by market. Some markets offer a Writing on Paper option, but Listening and Reading are on screen for everyone who books the standard test.",
+          "A student who has only practised on paper meets several new things at once: reading long passages on a monitor, typing an essay, and having two minutes to check Listening answers instead of ten minutes to copy them out. Those are problems to find in your classroom, not on test day.",
+        ],
+        links: [
+          { label: "IELTS on computer or paper: what is different", href: "/blog/ielts-online-vs-paper-based" },
+        ],
+      },
+      {
+        heading: "Software vs paper mocks for an institute",
+        table: {
+          caption: "What changes when a batch moves from paper to software",
+          headers: ["", "Paper mock", "Mock test software"],
+          rows: [
+            ["Match with the computer test", "Low: no screen, no typing", "High, if timing and audio rules are copied"],
+            ["Listening and Reading marking", "By hand with an answer key", "Automatic"],
+            ["Writing and Speaking marking", "Trainer marks every script", "AI band score first, trainer reviews"],
+            ["When results arrive", "Often days later", "Usually the same day"],
+            ["Batch overview", "A spreadsheet you maintain", "A roster that updates itself"],
+            ["What you need", "Printing and a speaker", "Computers, headsets and internet"],
+          ],
+        },
+      },
+      {
+        heading: "Checklist: what each section should do",
+        table: {
+          caption: "Check these by sitting one mock yourself",
+          headers: ["Section", "It should", "Warning sign"],
+          rows: [
+            ["Listening", "Play the recording once, then give two minutes to check answers", "A pause or replay button during a mock"],
+            ["Reading", "Show passage and questions side by side, 60 minutes, no extra time", "The passage scrolls away from the questions"],
+            ["Writing", "Count words live and score each task on four criteria", "One overall comment with no criterion bands"],
+            ["Speaking", "Ask Parts 1, 2 and 3 aloud and record each answer", "Typed answers, or no Speaking section"],
+            ["Whole test", "Keep the clock on the server, so closing the tab does not stop it", "Refreshing the page resets the time"],
+          ],
+        },
+        paragraphs: [
+          "Sit one mock yourself and tick these off. The last row, the clock, matters most when students sit mocks at home: if a refresh gives them more time, their score tells you nothing.",
+        ],
+      },
+      {
+        heading: "How Writing and Speaking should be scored",
+        paragraphs: [
+          "IELTS Writing is marked on four criteria: Task Achievement for Task 1 or Task Response for Task 2, Coherence and Cohesion, Lexical Resource, and Grammatical Range and Accuracy. Speaking uses Fluency and Coherence, Lexical Resource, Grammatical Range and Accuracy, and Pronunciation.",
+          "Ask for a sample report and look for a band beside each criterion, with the reason. A single number tells a student where they are. A criterion band with an example from their own essay tells them what to change.",
+          "No AI score is an official IELTS score, and no vendor should suggest that it is. Use it for speed and consistency, and keep a trainer's eye on borderline scripts.",
+        ],
+        links: [
+          { label: "AI IELTS writing evaluation: where to trust it", href: "/blog/ai-ielts-writing-evaluation-for-institutes" },
+        ],
+      },
+      {
+        heading: "What the institute's side should show",
+        bullets: [
+          "Every student on one list, with attempts, mocks taken and average band.",
+          "Who has never signed in. This is the most useful filter in the first week of a batch.",
+          "The student's real answers, not only the score, so a trainer can teach from them.",
+          "Quick enrolment: a form for a student sitting in front of you, and a link for a whole batch.",
+          "Whose plan is active and when it ends.",
+        ],
+      },
+      {
+        heading: "A one-hour test before you buy",
+        bullets: [
+          "Minutes 0 to 15: start a Listening section. Refresh the page halfway through and see what happens to the audio and the clock.",
+          "Minutes 15 to 35: submit an essay you have already marked, and compare the four criterion bands with yours.",
+          "Minutes 35 to 45: record a Speaking Part 2 answer on a classroom headset.",
+          "Minutes 45 to 60: open the institute panel. Time how long it takes to enrol a student and find their result.",
+        ],
+        paragraphs: [
+          "Work through this list with the real product in front of you. Some vendors offer a trial, some a live demo, and some let you buy a single seat. Any of the three is fine. Avoid committing to a full batch before you have done this once.",
+        ],
+      },
+      {
+        heading: "Running institute mocks on IELTSVega",
+        paragraphs: [
+          "IELTSVega mocks cover all four sections in Academic and General Training. Listening plays once and then gives two minutes to check. The clock runs on our server, so closing the tab does not pause the test. Speaking questions are asked aloud and answers are recorded. Writing and Speaking come back with AI band scores against the four official criteria.",
+          "In the partner panel you see every student's attempts, mocks and average band, and you can open a sitting to read the answers and the feedback. There is no joining fee and no minimum. You create the content of your lessons; we do not offer a tool for uploading your own test papers, so if you want to run your own material, look for software that does.",
+        ],
+        links: [
+          { label: "IELTS institute software from IELTSVega", href: "/partners" },
+          { label: "How to run IELTS mock tests for a whole batch", href: "/blog/how-to-run-ielts-mock-tests-for-students" },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What is IELTS mock test software?",
+        a: "It is software that runs a full IELTS test on computer under real timing: Listening, Reading, Writing and Speaking. For institutes, it also enrols students, marks Listening and Reading automatically, gives band estimates for Writing and Speaking, and shows results for the whole batch in one place.",
+      },
+      {
+        q: "Can software mark IELTS Writing and Speaking?",
+        a: "Yes, as an estimate. AI scoring can give a band for each of the official criteria within minutes, which means every student gets feedback while they still remember the test. It is not an official score. Ask a trainer to review borderline scripts, and compare the tool with your own marking before you rely on it.",
+      },
+      {
+        q: "Should an institute still run paper-based IELTS mocks?",
+        a: "Only for students who will use the Writing on Paper option where it is offered, and then only for Writing. The IELTS partners announced that the paper-based test would end from mid-2026, with timing set by market. Everyone else should practise on a computer with a keyboard and headset.",
+      },
+      {
+        q: "Do students need to install anything?",
+        a: "Not with browser-based software, which is what most vendors now offer. Students need a current browser, a stable connection, a headset, and microphone permission for Speaking. Check the microphone on your own classroom computers first, because blocked permissions are a common problem on the first day.",
+      },
+      {
+        q: "Can students take mock tests at home?",
+        a: "With browser-based software, yes. Choose one where the clock keeps running when the page is closed and Listening plays only once, or home scores will be too high to trust. Many institutes let students do section practice at home and hold full mocks in the classroom.",
+      },
+      {
+        q: "How many mock tests does one student need?",
+        a: "One in the first week as a baseline, then a full mock about every two weeks suits most eight-week courses, so four or five in total. More than that leaves too little time to work on what the last mock showed. Fill the weeks between with section practice.",
+      },
+    ],
+  },
+
+  /* ================================================================== *
+   * 12. Computer lab setup (26 Dec 2026). Prompted by paper IELTS ending.
+   *     The India SERP for this is generic school-lab guides plus one
+   *     mock-test post: nobody has written it for IELTS. No prices or
+   *     official hardware specs here, because none could be sourced.
+   * ================================================================== */
+  {
+    slug: "how-to-set-up-computer-based-ielts-lab",
+    seoTitle: "How to Set Up a Computer-Based IELTS Lab",
+    title: "How to set up a computer-based IELTS lab in your institute",
+    excerpt:
+      "Set up a computer-based IELTS practice lab: how many computers you need, headsets, room layout, internet, software, and a checklist for your first mock day.",
+    category: "For institutes",
+    date: "December 2026",
+    publishedAt: "2026-12-26",
+    readMins: 5,
+    keywords: [
+      "computer based ielts lab setup",
+      "ielts computer lab for coaching institute",
+      "how to set up ielts practice lab",
+      "cd ielts lab setup",
+      "computer delivered ielts practice for institutes",
+      "ielts mock test lab",
+      "ielts lab requirements",
+      "ielts on computer practice centre",
+    ],
+    sections: [
+      {
+        paragraphs: [
+          "To set up a computer-based IELTS lab you need a desktop or laptop for each seat, a wired headset with a microphone, a reliable internet connection, a quiet room, and mock test software that runs in a browser. Most institutes can start with fewer computers than students by running mocks in shifts.",
+          "This is a practice lab for your own students. An official IELTS test centre is a different thing, run through the IELTS partners, and nothing here makes you one.",
+        ],
+      },
+      {
+        heading: "Why institutes need a lab now",
+        paragraphs: [
+          "The IELTS partners announced in March 2026 that from mid-2026 they would no longer offer IELTS as a paper-based test. The timing varies by market, and some markets have a Writing on Paper option. For most students the test is now a screen, a keyboard and a headset.",
+          "Many students do most of their daily typing on a phone. Writing two tasks in 60 minutes on a full keyboard is a separate skill, and it improves only with practice on one.",
+        ],
+        links: [
+          { label: "Free IELTS typing test for your students", href: "/ielts-typing-test" },
+        ],
+      },
+      {
+        heading: "How many computers do you need?",
+        paragraphs: [
+          "Divide the number of students who need a full mock by the number of shifts you can run in a day. Listening, Reading and Writing take about two and a half hours together, so allow about three hours a shift with sign-in and a changeover.",
+        ],
+        table: {
+          caption: "Seats needed if every student sits one mock on the same day",
+          headers: ["Batch size", "One shift", "Two shifts", "Three shifts"],
+          rows: [
+            ["15 students", "15 seats", "8 seats", "5 seats"],
+            ["30 students", "30 seats", "15 seats", "10 seats"],
+            ["45 students", "45 seats", "23 seats", "15 seats"],
+            ["60 students", "60 seats", "30 seats", "20 seats"],
+          ],
+        },
+      },
+      {
+        heading: "Equipment for each seat",
+        table: {
+          caption: "A practical list for a practice lab, not an official specification",
+          headers: ["Item", "What to choose", "Why"],
+          rows: [
+            ["Computer", "Any desktop or laptop that runs a current browser smoothly", "The test is text and audio, so it does not need a powerful machine"],
+            ["Screen", "A full-size monitor, or a large laptop screen", "Reading shows the passage and questions side by side"],
+            ["Keyboard", "Full-size and wired", "Students must get used to typing on one"],
+            ["Headset", "Wired, over the ear, with a microphone", "It blocks other students' voices, and there is nothing to charge or pair"],
+            ["Mouse", "A basic wired mouse", "Highlighting and moving between questions is slow on a trackpad"],
+          ],
+        },
+        paragraphs: [
+          "You do not need powerful machines. Spend on the parts students touch, and buy one or two spare headsets, because they get the roughest use.",
+        ],
+      },
+      {
+        heading: "Room, power and internet",
+        bullets: [
+          "Seat students so they cannot read each other's screens. Simple dividers work if space is tight.",
+          "Record Speaking in a separate room, or in small groups with empty seats between students. Fifteen people talking at once will spoil the recordings.",
+          "Put the router in the lab, and use cables for desktops where you can.",
+          "Test the connection with every seat playing Listening audio at the same time. One computer working proves nothing.",
+          "Keep a backup, such as a mobile hotspot, and find out what your software does if the connection drops in the middle of a test.",
+          "If power cuts are common, laptops with charged batteries are safer than desktops.",
+        ],
+      },
+      {
+        heading: "Choosing software for the lab",
+        paragraphs: [
+          "Browser-based software is easiest to look after because there is nothing to install on each computer. Make sure Listening plays once, that the timer cannot be reset by refreshing the page, and that Writing and Speaking come back with a band for each criterion.",
+          "IELTS also publishes free familiarisation material for the computer test. Use it to teach the screen, then use full timed mocks to build stamina and get scores.",
+        ],
+        links: [
+          { label: "IELTS mock test software for institutes: the checklist", href: "/blog/ielts-mock-test-software-for-institutes" },
+          { label: "Best IELTS software for coaching institutes", href: "/blog/ielts-software-for-coaching-institutes" },
+        ],
+      },
+      {
+        heading: "Checklist for your first mock day",
+        bullets: [
+          "The day before: sign in on every computer, play audio through every headset, and make one test recording on each.",
+          "Allow microphone access in the browser on every seat, so the permission pop-up does not appear during Speaking.",
+          "Create student accounts in advance, and print each login on a slip.",
+          "Turn off automatic updates, sleep mode and notifications for the day.",
+          "Start with ten minutes on the screen layout: highlighting, moving between questions, and the word counter.",
+          "Start everyone together, and keep one trainer free for technical problems.",
+          "Afterwards, write down which seats had trouble and fix them before the next shift.",
+        ],
+      },
+      {
+        heading: "Starting small",
+        paragraphs: [
+          "You do not need thirty computers to begin. Five seats and three shifts cover a batch of fifteen. Students with their own laptops can bring them, which is a cheap way to see how much demand there is before you buy more.",
+          "IELTSVega runs in the browser, so a lab seat needs no installation. You enrol students from your own panel and pay only for the plans you buy, with no joining fee and no minimum. That lets you try one batch in a small lab before spending more on either.",
+        ],
+        links: [
+          { label: "IELTS institute software from IELTSVega", href: "/partners" },
+          { label: "How to start an IELTS coaching institute", href: "/blog/how-to-start-ielts-coaching-institute" },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "How many computers does an IELTS institute need?",
+        a: "Divide your batch by the number of mock shifts you can run in a day. A batch of thirty needs fifteen seats for two shifts, or ten for three. Allow about three hours per shift for Listening, Reading and Writing with a changeover. Many institutes start with five to ten seats.",
+      },
+      {
+        q: "What computer specification is needed for IELTS practice?",
+        a: "Nothing special. IELTS practice is text, audio and typing, so any computer that runs a current browser without lagging is enough. Spend on a comfortable screen size, a full keyboard and a good wired headset instead, because those are what students notice during a test of nearly three hours.",
+      },
+      {
+        q: "Does a practice lab make my institute an official IELTS test centre?",
+        a: "No. Official IELTS tests are delivered only through the IELTS partners and the centres they approve. A practice lab lets your students prepare in similar conditions. Make that clear in your advertising, because calling a practice lab a test centre would mislead students.",
+      },
+      {
+        q: "Can students use their own laptops for mock tests?",
+        a: "Yes, if the software runs in a browser. Check each laptop before the test: battery, browser version, headset and microphone permission. Own laptops are a good way to start without buying computers, though a full-size keyboard and monitor are closer to a test centre.",
+      },
+      {
+        q: "Do I need internet for a computer-based IELTS lab?",
+        a: "For browser-based software, yes. Test it with every seat playing audio together, not one computer at a time. Keep a mobile hotspot as a backup, and ask your vendor whether answers are saved during the test and what happens to the clock if the connection drops.",
       },
     ],
   },

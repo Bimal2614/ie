@@ -434,10 +434,9 @@ export const PRACTICE_MATERIAL_LONG_TAIL = [
  *     an IELTS business — published Indian franchise fees run ₹1.5-5 lakh on a
  *     ₹4-15 lakh total investment with three-year terms, and our partner
  *     programme has no joining fee at all. That comparison converts.
- *   - White-label terms are included deliberately even though the capability is
- *     enquiry-gated rather than built. Every competitor in the category sells
- *     it, so the demand is proven and worth ranking for — but read the rules at
- *     the top of `blog-partners.ts` before writing a word of that copy.
+ *   - White-label terms are included deliberately: every competitor in the
+ *     category sells it, and since Oct 2026 so do we, set up per partner. Read
+ *     the rules at the top of `blog-partners.ts` before writing that copy.
  *   - Do NOT add competitor brand names here. The house rule from
  *     `blog-practice.ts` applies with more force in B2B: we win these queries by
  *     publishing the buyer's evaluation criteria, not by ranking rivals.
@@ -451,7 +450,11 @@ export const INSTITUTE_LONG_TAIL = [
   "IELTS LMS for trainers and institutes",
   "online IELTS test platform for institutes",
   "IELTS exam software for training centres",
-  // White-label — enquiry-gated, see the note above.
+  "best IELTS software for coaching institutes",
+  "best IELTS institute software",
+  "IELTS coaching management software",
+  "computer based IELTS lab setup for institutes",
+  // White-label — live since Oct 2026, set up per partner by us.
   "white label IELTS platform for institutes",
   "white label IELTS mock test software",
   "branded IELTS platform with my own logo",

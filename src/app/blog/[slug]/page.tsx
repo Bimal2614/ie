@@ -34,7 +34,7 @@ const CTA_BY_AUDIENCE = {
     heading: "Run your classes on IELTSVega.",
     body: "Wholesale rates, a student roster and instant AI band scores. No joining fee, no minimum.",
     href: "/partners",
-    label: "Become a partner",
+    label: "See the institute software",
   },
 } as const;
 

@@ -162,7 +162,7 @@ export function PartnerApplicationForm() {
           title="Your institute"
           hint="How your class appears to us and to your students."
         />
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <AuthField
             label="Institute name"
             id="p-name"
@@ -214,7 +214,7 @@ export function PartnerApplicationForm() {
           title="Who we'll speak to"
           hint="We confirm your rate on this email and number."
         />
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <AuthField
             label="Your name"
             id="p-contact"
